@@ -4,6 +4,10 @@
 use ([PERFORMANCE.md](PERFORMANCE.md)). Can its front end (query validation, repair, typed plans,
 inference) sit on top of an existing embedded graph store instead, without losing correctness?
 
+> **Later work:** building the store layer found more LadybugDB differences that give wrong
+> answers without an error, which these queries did not reach. The full list, and the shipped
+> translator that replaces the prototype here, are in [GRAPH_STORES.md](GRAPH_STORES.md).
+
 **Answer: yes.** On all 2,348 CypherBench gold queries, against Neo4j's gold answers:
 
 | Engine | Strict (official) | Semantic | Errors | Wrong answers | Median query | Slowest query |

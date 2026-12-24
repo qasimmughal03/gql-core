@@ -62,6 +62,7 @@ from gql_core.query.planner import (
     plan as plan_query,
 )
 from gql_core.query.semantic import validate_query
+from gql_core.stores.base import GraphStore
 
 
 def _is_pipeline_query(query: Query) -> bool:
@@ -175,6 +176,10 @@ def run(
     """
     if not isinstance(source, str) and isinstance(graph, str):
         source, graph = graph, source
+    if isinstance(graph, GraphStore):
+        if schema_path is not None:
+            raise ValueError("schema_path is not supported with a graph store")
+        return graph.query(source)
     query = parse(source)
     validate_query(query, schema_path=schema_path)
     if _is_pipeline_query(query):

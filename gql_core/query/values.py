@@ -26,6 +26,7 @@ from lark import Token, Tree
 
 from gql_core.graph import PropertyGraph
 from gql_core.query.directions import _node_info, _parse_tree, _text
+from gql_core.stores.base import GraphStore
 
 
 def _norm(s: str) -> str:
@@ -44,9 +45,12 @@ class ValueIndex:
         key = (label, prop)
         exact: set[str] = set()
         folded: dict[str, set[str]] = {}
-        nodes = self.graph._nodes
-        for nid in self.graph._by_label.get(label, ()):
-            v = nodes[nid].props.get(prop)
+        if isinstance(self.graph, GraphStore):
+            values: Any = self.graph.string_values(label, prop)
+        else:
+            nodes = self.graph._nodes
+            values = (nodes[nid].props.get(prop) for nid in self.graph._by_label.get(label, ()))
+        for v in values:
             if isinstance(v, str):
                 exact.add(v)
                 folded.setdefault(_norm(v), set()).add(v)
@@ -70,8 +74,9 @@ _INDEXES: "weakref.WeakKeyDictionary[PropertyGraph, tuple[int, ValueIndex]]" = w
 def value_index(graph: PropertyGraph) -> ValueIndex:
     """Cached per graph; rebuilt when the node count changes."""
     cached = _INDEXES.get(graph)
-    if cached is None or cached[0] != len(graph._nodes):
-        cached = (len(graph._nodes), ValueIndex(graph))
+    version = graph.version if isinstance(graph, GraphStore) else len(graph._nodes)
+    if cached is None or cached[0] != version:
+        cached = (version, ValueIndex(graph))
         _INDEXES[graph] = cached
     return cached[1]
 

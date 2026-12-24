@@ -60,12 +60,15 @@ def schema_triples(schema: Any) -> set[Triple]:
     """Normalise a schema to ``{(rel_type, source_label, target_label)}``.
 
     Accepts a :class:`~gql_core.graph.PropertyGraph` (every edge is scanned, and every
-    label of each endpoint counts), a dict with a ``relations`` list of
+    label of each endpoint counts), a :class:`~gql_core.stores.GraphStore`, a dict with a ``relations`` list of
     ``{"label", "subj_label", "obj_label"}`` entries (the CypherBench schema format),
     or an iterable of triples.
     """
     from gql_core.graph import PropertyGraph
+    from gql_core.stores.base import GraphStore
 
+    if isinstance(schema, GraphStore):
+        return schema.triples()
     if isinstance(schema, PropertyGraph):
         out: set[Triple] = set()
         nodes = schema._nodes

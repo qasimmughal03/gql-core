@@ -8,9 +8,12 @@ Benchmark datasets, prompts and evaluation harnesses are versioned with their re
 commit stamped in each results file), not with the package: a new benchmark run does not by
 itself produce a new GQL-Core release.
 
-## Unreleased (benchmarks, documentation and examples only; the package is unchanged)
+## Unreleased
 
 ### Added
+- `gql_core.stores`: `RelateStore` and `LadybugStore` keep a graph in an embedded database on
+  disk. `run()` and `ask()` accept a store, and `store.query()` takes parameters. Install with
+  `gql-core[relate]` or `gql-core[ladybug]`. See `docs/GRAPH_STORES.md`.
 - `benchmark/run_published.py`: runs any harness against an installed `gql-core` and refuses to
   use this checkout's copy. Results files now record the engine (version, source, PyPI or not,
   SHA-256 of the installed files) in an `engine` field.
@@ -27,7 +30,16 @@ itself produce a new GQL-Core release.
   scaling. The 100k latency run is kept but marked invalid (machine memory pressure), and 300k
   latency was not completed.
 
+### Fixed
+- `WHERE` with a single comparison to an expression (`WHERE p.name = toLower('ANN')`,
+  `WHERE p.born > date('1980-01-01')`, `WHERE p.age = 30 + 4`), and an inline map with one
+  (`(p:Person {name: toLower('ANN')})`), returned no rows. The planner compared the stored value
+  with the unevaluated expression. 0.2.0a4 and earlier are affected.
+
 ### Found (not fixed; candidates for a later release)
+- Expression results that differ from openCypher: `list[-1]` is null, `-5 % 3` is 1 (should be
+  -2), `=~` matches part of a string, `round(2.5)` is 2 (should be 3.0), and `sum()` over no rows
+  is null (should be 0).
 - `InferenceEngine`'s default `max_facts=250_000` counts stored facts, so on larger graphs
   `infer()` stops after one derived fact, with no warning.
 - Rule evaluation scans every fact of a predicate when an index key is absent, which makes

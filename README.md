@@ -25,6 +25,9 @@ python -m pip install gql-core
 
 - **Property graph in memory:** labelled nodes (several labels per node), directed
   relationships, properties, label and adjacency indexes. Load from records, JSON or NetworkX.
+- **Graph stores (unreleased, on `main`):** keep the graph in an embedded database on disk,
+  Neo4j's Relate or LadybugDB, and run the same queries on it. See
+  [Graph stores](https://github.com/qasimmughal03/gql-core/blob/main/docs/GRAPH_STORES.md).
 - **Cypher queries:** `MATCH`, `OPTIONAL MATCH`, `WHERE`, `WITH`, `UNWIND`, aggregation,
   `ORDER BY`, `UNION`, `CALL { }` and `EXISTS { }` subqueries, variable-length paths, and
   selected updates. 3,879 of 3,879 supported openCypher TCK scenarios pass.
@@ -293,8 +296,9 @@ PYTHONHASHSEED=0 .venv-pub/bin/python benchmark/run_published.py benchmark.cyphe
 ## Limitations
 
 - **Alpha.** APIs can change between `0.x` releases.
-- **In memory only.** No durability, transactions or distributed execution; concurrent writes
-  need your own locking. The whole graph must fit in RAM.
+- **In memory by default.** A `PropertyGraph` has no durability, transactions or distributed execution; concurrent writes
+  need your own locking. The whole graph must fit in RAM. A graph store removes these limits for
+  queries and `ask()`, but not yet for typed plans or inference.
 - **A subset of Cypher.** Not an ISO/IEC 39075 (GQL) implementation and not certified
   openCypher. `EXISTS { MATCH … }` supports a single pattern; other unsupported forms raise
   `UnsupportedFeature` rather than answer wrongly. See the

@@ -1,0 +1,1804 @@
+{
+ "store": "relate",
+ "graph": "nba",
+ "load": {
+  "nodes": 4327,
+  "edges": 18991,
+  "seconds": 3.0
+ },
+ "gold": [
+  {
+   "qid": "2d5f1e6f-ae3c-4e71-8fbe-e05f69294e46",
+   "status": "match",
+   "ms": 54.89
+  },
+  {
+   "qid": "3f28fa8b-8b37-46ad-ab48-d4e573500312",
+   "status": "match",
+   "ms": 21.28
+  },
+  {
+   "qid": "0174ba44-5756-4cfd-9ff3-103a4b131721",
+   "status": "match",
+   "ms": 5.79
+  },
+  {
+   "qid": "8c2683f2-d6ec-491d-8200-d1019ce7afb2",
+   "status": "match",
+   "ms": 20.77
+  },
+  {
+   "qid": "829e543d-503e-45a1-aa9a-8a14ae871d47",
+   "status": "match",
+   "ms": 7.13
+  },
+  {
+   "qid": "e26821b6-6a22-4d03-8f13-5461db203d7c",
+   "status": "match",
+   "ms": 1.82
+  },
+  {
+   "qid": "0834680e-22f8-4e23-84e8-7807640928ab",
+   "status": "match",
+   "ms": 8.87
+  },
+  {
+   "qid": "5d04cdc7-8f1b-4d57-b469-d601bdc9806a",
+   "status": "match",
+   "ms": 12.94
+  },
+  {
+   "qid": "bbbf9f6d-0ccd-4e42-8b6b-20d2af3addd2",
+   "status": "match",
+   "ms": 3.59
+  },
+  {
+   "qid": "1f022688-7b01-4c44-a38f-96efdb8a25a5",
+   "status": "match",
+   "ms": 4.4
+  },
+  {
+   "qid": "590f51a4-1dae-412d-974b-d4113c8c20c3",
+   "status": "match",
+   "ms": 4.04
+  },
+  {
+   "qid": "7f7a952a-81e4-4c6a-b454-d8b53911f991",
+   "status": "match",
+   "ms": 2.14
+  },
+  {
+   "qid": "4a506094-e930-4c8f-be3e-a72b0d8b280b",
+   "status": "match",
+   "ms": 39.65
+  },
+  {
+   "qid": "5715c139-758a-48e4-af9f-dcebb56721d7",
+   "status": "match",
+   "ms": 3.57
+  },
+  {
+   "qid": "dc90d247-c0f6-4411-904a-33c6da3058ce",
+   "status": "match",
+   "ms": 4.72
+  },
+  {
+   "qid": "c7ccd057-43f3-482b-b78a-a176f92d9e16",
+   "status": "match",
+   "ms": 3.56
+  },
+  {
+   "qid": "eec765d7-ebd3-4828-8041-e698f81a9bab",
+   "status": "match",
+   "ms": 1.94
+  },
+  {
+   "qid": "1e60e349-2eb1-4da0-950b-2e0a5cf0f4d3",
+   "status": "match",
+   "ms": 1.8
+  },
+  {
+   "qid": "c1d20c6f-ee69-4307-ae76-d720a4fc27cb",
+   "status": "match",
+   "ms": 3.35
+  },
+  {
+   "qid": "e8ec051a-c81d-4675-96bf-2fde120a3078",
+   "status": "match",
+   "ms": 3.04
+  },
+  {
+   "qid": "f0052196-f3fa-4178-8063-2a5196717aa7",
+   "status": "match",
+   "ms": 2.93
+  },
+  {
+   "qid": "d6badaed-4add-4b95-a078-68bf10f3541f",
+   "status": "match",
+   "ms": 1.94
+  },
+  {
+   "qid": "048c39e7-9056-42b3-931a-d7016ed96490",
+   "status": "match",
+   "ms": 2.31
+  },
+  {
+   "qid": "9e194653-50e4-4ca2-8721-9b8a874679e3",
+   "status": "match",
+   "ms": 2.41
+  },
+  {
+   "qid": "58d1ad18-29ef-45bb-ad70-faf82dc5ac18",
+   "status": "match",
+   "ms": 1.36
+  },
+  {
+   "qid": "be667a90-0313-4806-a6ca-e7d1d69e5303",
+   "status": "match",
+   "ms": 4.38
+  },
+  {
+   "qid": "777d9ce9-a708-4eca-b669-526f54523d2f",
+   "status": "match",
+   "ms": 2.05
+  },
+  {
+   "qid": "61ff55fc-962f-42fb-8ddd-66791d0f75c8",
+   "status": "match",
+   "ms": 3.45
+  },
+  {
+   "qid": "3c61a785-dd4f-4246-8c10-937e21f19b72",
+   "status": "match",
+   "ms": 1.23
+  },
+  {
+   "qid": "8a980812-f705-434c-8917-990558916d43",
+   "status": "match",
+   "ms": 2.8
+  },
+  {
+   "qid": "da76e12b-4f31-496b-8575-4a4ed8c1d1f6",
+   "status": "match",
+   "ms": 4.24
+  },
+  {
+   "qid": "169efd3d-5147-4a6e-98c3-826eef355b3a",
+   "status": "match",
+   "ms": 2.24
+  },
+  {
+   "qid": "f1a0ab55-fdf4-4d8c-b5ef-ab2395fa4504",
+   "status": "match",
+   "ms": 4.17
+  },
+  {
+   "qid": "047e97cb-44fb-4148-b36e-c539e0340d16",
+   "status": "match",
+   "ms": 3.93
+  },
+  {
+   "qid": "93830abd-079d-43de-b596-3e3b98ab7fa7",
+   "status": "match",
+   "ms": 3.51
+  },
+  {
+   "qid": "4e5ed21a-4d0a-418d-98a9-cde47903857b",
+   "status": "match",
+   "ms": 1.74
+  },
+  {
+   "qid": "65b5ad24-2869-44ad-a5f9-18fdb2bf2a66",
+   "status": "match",
+   "ms": 3.92
+  },
+  {
+   "qid": "cb34bff2-f55d-4155-9cbb-723d9ba17ff2",
+   "status": "match",
+   "ms": 1.94
+  },
+  {
+   "qid": "26a87c72-1215-40a2-bf9e-393434267cf4",
+   "status": "mismatch",
+   "ms": 4.5,
+   "rows": 30,
+   "tie_only": true
+  },
+  {
+   "qid": "4c1e37f4-4105-4bb8-81e7-a9fcbad651c1",
+   "status": "match",
+   "ms": 10.01
+  },
+  {
+   "qid": "54f574bd-53ff-42cd-be6b-a2ffade30007",
+   "status": "match",
+   "ms": 1.72
+  },
+  {
+   "qid": "f6e463fd-b5da-40ff-ac8e-f92d6313894b",
+   "status": "match",
+   "ms": 1.35
+  },
+  {
+   "qid": "f070dc0e-8c06-437d-a889-5ef6008d5806",
+   "status": "match",
+   "ms": 6.33
+  },
+  {
+   "qid": "452aab89-80b8-4b69-8d1a-4cbfd98dc024",
+   "status": "match",
+   "ms": 4.08
+  },
+  {
+   "qid": "59cf99b7-51f8-4c7c-a7e7-9a58e5ce69a2",
+   "status": "match",
+   "ms": 35.27
+  },
+  {
+   "qid": "39425312-ac63-44c2-a8ae-bca437f11406",
+   "status": "match",
+   "ms": 4.46
+  },
+  {
+   "qid": "b08c1bf4-6125-4e60-b895-46488a92ab2c",
+   "status": "match",
+   "ms": 12.05
+  },
+  {
+   "qid": "ace37a08-2323-4bf0-9e5d-e0cc837dee05",
+   "status": "match",
+   "ms": 4.15
+  },
+  {
+   "qid": "1a0d94f4-f266-4645-8147-fdfae100b0de",
+   "status": "match",
+   "ms": 2.35
+  },
+  {
+   "qid": "27c8c0f4-feb3-4de2-b801-47b5af2020f3",
+   "status": "match",
+   "ms": 1.32
+  },
+  {
+   "qid": "e19cf399-3883-4d92-aded-88d82fb3ccfb",
+   "status": "match",
+   "ms": 27.36
+  },
+  {
+   "qid": "79ed0971-42c7-4a89-be4c-02b695b12f54",
+   "status": "match",
+   "ms": 2.52
+  },
+  {
+   "qid": "f0286ead-19cd-4a2b-80ac-45bf53611953",
+   "status": "match",
+   "ms": 3.68
+  },
+  {
+   "qid": "db8afe3d-a67c-4f78-9602-0cc823dc39d5",
+   "status": "match",
+   "ms": 18.68
+  },
+  {
+   "qid": "e0edce9f-b01e-4a89-ab2f-71a2ebf8360f",
+   "status": "match",
+   "ms": 4.39
+  },
+  {
+   "qid": "64b5710f-ef46-4e79-80ac-99660231cd2d",
+   "status": "match",
+   "ms": 7.7
+  },
+  {
+   "qid": "3c847c81-e000-4031-b1bc-d039f1594816",
+   "status": "match",
+   "ms": 5.08
+  },
+  {
+   "qid": "35d4cf0b-db94-4958-99a8-7e948aa4805d",
+   "status": "match",
+   "ms": 2.1
+  },
+  {
+   "qid": "98412f9e-dbff-45fd-8025-71659fe7cdb0",
+   "status": "match",
+   "ms": 3.6
+  },
+  {
+   "qid": "fa814366-30bf-4c2c-9edb-2fc947a82ef9",
+   "status": "match",
+   "ms": 10.9
+  },
+  {
+   "qid": "896b0995-efa7-4f6d-ac57-4993dac258a1",
+   "status": "match",
+   "ms": 5.0
+  },
+  {
+   "qid": "958ba905-ee0c-4a0f-8a5a-250fab423c92",
+   "status": "match",
+   "ms": 2.84
+  },
+  {
+   "qid": "3076cf23-5469-4453-b8a8-a3d09f6e255a",
+   "status": "match",
+   "ms": 2.24
+  },
+  {
+   "qid": "a9d24b7a-4f99-40b2-ac81-b63b3fc01bab",
+   "status": "match",
+   "ms": 11.43
+  },
+  {
+   "qid": "d70022fe-68d7-4f80-a2a6-8a821d06ee54",
+   "status": "match",
+   "ms": 2.87
+  },
+  {
+   "qid": "0480c6db-ae32-442b-97c8-9cd76c99b9fd",
+   "status": "match",
+   "ms": 2.11
+  },
+  {
+   "qid": "88ab24c3-8798-49a0-90e6-7143a5cb7370",
+   "status": "match",
+   "ms": 30.79
+  },
+  {
+   "qid": "2daca1ae-e59e-4241-8cf3-ba1cf07680aa",
+   "status": "match",
+   "ms": 1.97
+  },
+  {
+   "qid": "6b6c8c33-0bd8-4ad9-bd64-03239ef2548d",
+   "status": "match",
+   "ms": 4.16
+  },
+  {
+   "qid": "d4edad10-9ccb-49b2-a26d-e49e42452d1d",
+   "status": "match",
+   "ms": 3.87
+  },
+  {
+   "qid": "b9fd3905-8968-45ee-a3c0-e0609e6a82d8",
+   "status": "match",
+   "ms": 14.06
+  },
+  {
+   "qid": "64a7213d-069c-4ab2-98dd-a023d713a331",
+   "status": "match",
+   "ms": 3.09
+  },
+  {
+   "qid": "899a8595-8d60-47d6-ab37-ae3bd7a60909",
+   "status": "match",
+   "ms": 1.77
+  },
+  {
+   "qid": "6497340e-a859-4483-9ab6-ac83a0400b2a",
+   "status": "match",
+   "ms": 1.29
+  },
+  {
+   "qid": "bca2820b-7edb-4322-ba52-8bc894d4839e",
+   "status": "match",
+   "ms": 4.02
+  },
+  {
+   "qid": "543ea313-3750-42a7-b6cd-415cfc19469b",
+   "status": "match",
+   "ms": 17.3
+  },
+  {
+   "qid": "6cd21454-d5db-408f-9eb8-700c620efd7c",
+   "status": "match",
+   "ms": 4.19
+  },
+  {
+   "qid": "0486ad8d-495e-4116-b4b5-f0b38bf0914b",
+   "status": "match",
+   "ms": 4.66
+  },
+  {
+   "qid": "6b3e04ef-80e2-43e7-b7ea-fdcc0aaf11c9",
+   "status": "match",
+   "ms": 5.42
+  },
+  {
+   "qid": "da347316-e01c-4a00-a4da-8692aac8f881",
+   "status": "match",
+   "ms": 1.47
+  },
+  {
+   "qid": "a9ced4d1-6f09-42f3-beeb-1638eccea8d2",
+   "status": "match",
+   "ms": 4.24
+  },
+  {
+   "qid": "9a4685c2-cb2d-4ede-a508-ce077526051b",
+   "status": "match",
+   "ms": 2.43
+  },
+  {
+   "qid": "2342d395-d41a-49ad-ac01-0a095d805658",
+   "status": "match",
+   "ms": 1.84
+  },
+  {
+   "qid": "3dffa227-502f-42e3-bffb-09947424be00",
+   "status": "match",
+   "ms": 3.06
+  },
+  {
+   "qid": "b8e6e457-0c08-4b03-b922-f70dd4c696ee",
+   "status": "match",
+   "ms": 6.44
+  },
+  {
+   "qid": "81fbe95c-c86d-4ea4-a414-53dcc7c0aa81",
+   "status": "match",
+   "ms": 1.98
+  },
+  {
+   "qid": "b497abff-4bba-4f4d-a53b-dd3a35fc93ab",
+   "status": "match",
+   "ms": 3.39
+  },
+  {
+   "qid": "8b7627b8-30d3-4989-a8d4-cdda65f572f2",
+   "status": "match",
+   "ms": 3.29
+  },
+  {
+   "qid": "fc233aa5-328c-4f5a-a18e-19ee17dd24d6",
+   "status": "match",
+   "ms": 9.65
+  },
+  {
+   "qid": "9707e428-0375-4557-82fb-b527c34681d2",
+   "status": "match",
+   "ms": 1.19
+  },
+  {
+   "qid": "c960408d-76ca-492c-88d0-ea4088ea4e7b",
+   "status": "match",
+   "ms": 1.92
+  },
+  {
+   "qid": "0e2bba75-f73f-4cee-956a-687dd1142f2d",
+   "status": "match",
+   "ms": 4.27
+  },
+  {
+   "qid": "da96ea74-2f63-4d96-babe-ea303c02dae8",
+   "status": "match",
+   "ms": 3.62
+  },
+  {
+   "qid": "b99c2c82-5424-4fb2-95c9-b7dcbb87b8ab",
+   "status": "match",
+   "ms": 2.4
+  },
+  {
+   "qid": "7e3ede6f-663f-484f-a228-42593db7bd0b",
+   "status": "match",
+   "ms": 23.81
+  },
+  {
+   "qid": "0ca8e2d8-6c25-4108-a5aa-d5c2a83d711d",
+   "status": "match",
+   "ms": 4.92
+  },
+  {
+   "qid": "a0e95770-7dad-49a3-ba30-8be6b9e09c4c",
+   "status": "match",
+   "ms": 4.77
+  },
+  {
+   "qid": "4cbfd81b-f7d7-42df-b67a-9b3fc942c36f",
+   "status": "match",
+   "ms": 5.61
+  },
+  {
+   "qid": "6ca84420-ea44-44aa-b31f-d373bf45f0ae",
+   "status": "match",
+   "ms": 13.47
+  },
+  {
+   "qid": "3580a4db-292d-4dbe-906e-e00dfbaf0fb6",
+   "status": "match",
+   "ms": 3.9
+  },
+  {
+   "qid": "5257c6c3-779f-4b96-90d8-aaf6083d9e27",
+   "status": "match",
+   "ms": 2.45
+  },
+  {
+   "qid": "4ff544f2-5ff0-47fa-8ff3-818c73cd83e8",
+   "status": "match",
+   "ms": 2.78
+  },
+  {
+   "qid": "4bdecfd4-4b6c-4c70-a077-026ecb1989c3",
+   "status": "match",
+   "ms": 1.28
+  },
+  {
+   "qid": "110334f1-21c2-4784-b215-120b6383ac4e",
+   "status": "match",
+   "ms": 1.95
+  },
+  {
+   "qid": "6a803862-a32e-458d-b368-833fc7973c91",
+   "status": "match",
+   "ms": 1.47
+  },
+  {
+   "qid": "737d13a2-ac2b-49ff-b517-2f83d1745cc3",
+   "status": "match",
+   "ms": 1.6
+  },
+  {
+   "qid": "e15b64e4-7dd9-4b3c-ae55-b3ab0ad5f861",
+   "status": "match",
+   "ms": 2.5
+  },
+  {
+   "qid": "2583a5a3-b4e9-4334-a4e0-c75aa804a875",
+   "status": "match",
+   "ms": 3.02
+  },
+  {
+   "qid": "cda3e6ed-7ca2-43ac-80c8-e851b7116153",
+   "status": "match",
+   "ms": 3.96
+  },
+  {
+   "qid": "2e548453-7ec9-452d-aaf6-66847b9d242f",
+   "status": "match",
+   "ms": 31.1
+  },
+  {
+   "qid": "34f89205-bc56-4d35-942d-478b0ab73d1b",
+   "status": "match",
+   "ms": 1.9
+  },
+  {
+   "qid": "d182fb58-7cfe-4ade-8bc8-5c6ee29a711f",
+   "status": "match",
+   "ms": 24.19
+  },
+  {
+   "qid": "b0285463-0a21-4600-afc4-2d72c94e0efe",
+   "status": "match",
+   "ms": 9.07
+  },
+  {
+   "qid": "6f6470c7-185b-4331-a6e7-adc86dfbc523",
+   "status": "match",
+   "ms": 3.74
+  },
+  {
+   "qid": "77fe76ea-bccd-461e-82f8-40effb448738",
+   "status": "match",
+   "ms": 3.03
+  },
+  {
+   "qid": "cb5e298f-9275-42a8-a0a1-c3abeee8dc96",
+   "status": "match",
+   "ms": 1.99
+  },
+  {
+   "qid": "50c09ddc-f73d-4f75-b73b-7c9afa53ff5e",
+   "status": "match",
+   "ms": 2.64
+  },
+  {
+   "qid": "e3518c25-3bb1-41d3-b3f2-e1677096ee67",
+   "status": "match",
+   "ms": 3.6
+  },
+  {
+   "qid": "38066bd3-418d-4368-9d54-46461091f57a",
+   "status": "match",
+   "ms": 24.71
+  },
+  {
+   "qid": "032f1ce7-3acb-4de9-b37d-290c512a5c2f",
+   "status": "match",
+   "ms": 2.4
+  },
+  {
+   "qid": "ffee6402-a29f-498d-85d8-8c8669f2afa5",
+   "status": "match",
+   "ms": 2.45
+  },
+  {
+   "qid": "d837eba0-6d59-40a7-8f33-6e6facccea23",
+   "status": "match",
+   "ms": 2.26
+  },
+  {
+   "qid": "ddf26fab-79e3-43e7-80ba-7e9c62217385",
+   "status": "match",
+   "ms": 6.17
+  },
+  {
+   "qid": "092279f0-c321-4d43-86c3-61eb970139a9",
+   "status": "match",
+   "ms": 3.16
+  },
+  {
+   "qid": "5ce28bbd-d6c8-49e6-9d79-ddc07e77fa6c",
+   "status": "match",
+   "ms": 1.9
+  },
+  {
+   "qid": "84db92d8-6589-4714-9d29-72a4bfe23469",
+   "status": "match",
+   "ms": 5.15
+  },
+  {
+   "qid": "6b0ce2fe-f6ab-4f9a-89e6-53df6622c36a",
+   "status": "match",
+   "ms": 1.7
+  },
+  {
+   "qid": "f9f4c195-929a-4922-a5a0-e804df936190",
+   "status": "match",
+   "ms": 1.57
+  },
+  {
+   "qid": "25f770ce-ef0f-4c72-91cd-353fbaf1007d",
+   "status": "match",
+   "ms": 6.36
+  },
+  {
+   "qid": "9973aa44-a59a-4f3c-a664-eebe7794893e",
+   "status": "match",
+   "ms": 2.31
+  },
+  {
+   "qid": "cc4636c5-3c72-4dd7-8faa-20718aa96cbb",
+   "status": "match",
+   "ms": 14.39
+  },
+  {
+   "qid": "d94d0061-7000-4478-b913-15d833f73958",
+   "status": "match",
+   "ms": 7.4
+  },
+  {
+   "qid": "f58f6ea7-8297-45df-aae2-d3591e411e37",
+   "status": "match",
+   "ms": 2.51
+  },
+  {
+   "qid": "b297f41f-f097-46fb-9971-1390033e183e",
+   "status": "match",
+   "ms": 1.51
+  },
+  {
+   "qid": "2e2c70f0-7a57-4aa8-89d6-459d45cfb643",
+   "status": "match",
+   "ms": 1.1
+  },
+  {
+   "qid": "05885222-231e-47c3-a064-a713dab2a132",
+   "status": "match",
+   "ms": 1.13
+  },
+  {
+   "qid": "3b35e5ef-144d-4554-bbc4-ffee3a4bad1b",
+   "status": "match",
+   "ms": 2.34
+  },
+  {
+   "qid": "50d44b7a-64e6-49f6-8ba2-602c29e3ef9e",
+   "status": "match",
+   "ms": 3.32
+  },
+  {
+   "qid": "fe1bf035-136a-430d-b98c-3c5d5dfdb37d",
+   "status": "match",
+   "ms": 24.39
+  },
+  {
+   "qid": "76db58f6-8e70-42d7-9ab3-29660ba8b9ae",
+   "status": "match",
+   "ms": 5.06
+  },
+  {
+   "qid": "44e56e56-e9d2-4efb-87fa-1b9673e881e8",
+   "status": "match",
+   "ms": 3.78
+  },
+  {
+   "qid": "18201426-24e8-4c45-9b6f-8b12b7c4f5a3",
+   "status": "match",
+   "ms": 1.51
+  },
+  {
+   "qid": "3043b730-ff1a-4ecc-9970-aed55ba7512e",
+   "status": "match",
+   "ms": 3.06
+  },
+  {
+   "qid": "60f51daa-d6f7-4f29-a101-87cd09850353",
+   "status": "match",
+   "ms": 4.54
+  },
+  {
+   "qid": "d8947542-8e7d-4a1f-9513-b8576feccd26",
+   "status": "match",
+   "ms": 3.32
+  },
+  {
+   "qid": "eac8346f-ae9c-467a-a714-75484a454074",
+   "status": "match",
+   "ms": 10.57
+  },
+  {
+   "qid": "a45276ae-ac0b-43f9-a182-912eff75f6b1",
+   "status": "match",
+   "ms": 4.25
+  },
+  {
+   "qid": "69867d8c-6c35-4c3e-a1ae-d62bcde56b7a",
+   "status": "match",
+   "ms": 2.62
+  },
+  {
+   "qid": "e7d7ac09-21e7-4da8-b389-2d42d404bbf9",
+   "status": "match",
+   "ms": 0.91
+  },
+  {
+   "qid": "359697f9-878a-444a-b952-c43edfef5641",
+   "status": "match",
+   "ms": 2.19
+  },
+  {
+   "qid": "7ee9045b-2a28-48dd-82dd-9256673e3135",
+   "status": "match",
+   "ms": 3.6
+  },
+  {
+   "qid": "c21c5900-7028-4de2-a792-1459cf645449",
+   "status": "match",
+   "ms": 9.16
+  },
+  {
+   "qid": "34c88f84-1297-48aa-8f12-2a14ee597e19",
+   "status": "match",
+   "ms": 1.43
+  },
+  {
+   "qid": "29bb366e-8b46-48bf-a5b6-c9125bc7b64a",
+   "status": "match",
+   "ms": 2.81
+  },
+  {
+   "qid": "adc5d3af-fd77-4a53-af32-452d9c51f015",
+   "status": "match",
+   "ms": 27.12
+  },
+  {
+   "qid": "4e2dd668-77c3-4ad2-a5ad-7520194e8809",
+   "status": "match",
+   "ms": 3.09
+  },
+  {
+   "qid": "6a0e3125-a01a-4106-8bf8-5dedf4dad1a8",
+   "status": "match",
+   "ms": 1.98
+  },
+  {
+   "qid": "a9e50885-4a72-4f47-b146-c38f8f41e266",
+   "status": "match",
+   "ms": 1.9
+  },
+  {
+   "qid": "5be4f84c-fd63-4782-90bc-4c23634ffdef",
+   "status": "match",
+   "ms": 3.02
+  },
+  {
+   "qid": "1f38fc20-60f8-4f77-8555-50ba18a84f05",
+   "status": "match",
+   "ms": 3.04
+  },
+  {
+   "qid": "a550e214-eb55-452c-8416-75f3e9044d79",
+   "status": "match",
+   "ms": 2.21
+  },
+  {
+   "qid": "87016d06-6db8-47c8-be60-994f58d67561",
+   "status": "match",
+   "ms": 2.23
+  },
+  {
+   "qid": "930cb5de-91ac-4934-8b0d-dfd69fb7c5b9",
+   "status": "match",
+   "ms": 1.75
+  },
+  {
+   "qid": "9bfc2e59-1348-4667-90fc-779016840ec5",
+   "status": "match",
+   "ms": 1.61
+  },
+  {
+   "qid": "56e62758-4355-47e3-ab35-27f316d2a681",
+   "status": "match",
+   "ms": 1.39
+  },
+  {
+   "qid": "3d3b116c-6da1-4cce-9080-e08f1c4ba87a",
+   "status": "match",
+   "ms": 2.66
+  },
+  {
+   "qid": "1b62d569-60ef-422a-8d44-58d9fbd9b7be",
+   "status": "match",
+   "ms": 8.49
+  },
+  {
+   "qid": "99d50929-5675-4f6c-919c-f80f5241a955",
+   "status": "match",
+   "ms": 1.95
+  },
+  {
+   "qid": "6544cdcb-6324-4881-8e6b-0c1c07736b99",
+   "status": "match",
+   "ms": 1.99
+  },
+  {
+   "qid": "470cd22d-40b3-4459-9649-1ca3d6c47c13",
+   "status": "match",
+   "ms": 5.07
+  },
+  {
+   "qid": "57681808-232d-49c0-8d3f-452d7171c945",
+   "status": "match",
+   "ms": 1.41
+  },
+  {
+   "qid": "3dc0ecd4-6103-4db3-840e-906be0a25f44",
+   "status": "match",
+   "ms": 4.87
+  },
+  {
+   "qid": "cfcf8b07-15eb-4617-9096-23bbfb3b8d62",
+   "status": "match",
+   "ms": 3.67
+  },
+  {
+   "qid": "16725cad-e28c-4b23-8d61-c5c86740b740",
+   "status": "match",
+   "ms": 1.6
+  },
+  {
+   "qid": "673e5888-d9d9-4f05-b843-e8722712bd48",
+   "status": "match",
+   "ms": 12.21
+  },
+  {
+   "qid": "03f17d98-a4a9-4287-9f4c-217a37ba6b9e",
+   "status": "match",
+   "ms": 2.96
+  },
+  {
+   "qid": "b3ed9c15-8d20-401b-ab16-795eff573a2e",
+   "status": "match",
+   "ms": 1.84
+  },
+  {
+   "qid": "9949be94-04e8-4e5f-97a3-6b0337882684",
+   "status": "match",
+   "ms": 1.59
+  },
+  {
+   "qid": "df1a1489-cdae-457e-9d7c-accb98d9507c",
+   "status": "match",
+   "ms": 1.93
+  },
+  {
+   "qid": "254422cc-b184-4b01-a197-d41229f8f41d",
+   "status": "match",
+   "ms": 25.18
+  },
+  {
+   "qid": "6cfe27cd-d135-4369-879c-c22ca9a29755",
+   "status": "match",
+   "ms": 2.57
+  },
+  {
+   "qid": "d79d2251-db04-4a52-8de9-6752d8262ce2",
+   "status": "match",
+   "ms": 3.92
+  },
+  {
+   "qid": "6da9e493-aa84-4bf9-a7ca-3f2d6bb32379",
+   "status": "match",
+   "ms": 1.82
+  },
+  {
+   "qid": "c1985c8d-170e-414f-a2d9-58cd52ff5aca",
+   "status": "match",
+   "ms": 1.92
+  },
+  {
+   "qid": "7960644e-99f8-48c8-9b43-729dd97a0a3f",
+   "status": "match",
+   "ms": 14.1
+  },
+  {
+   "qid": "99689270-dae4-4a80-9991-b8a2b7248c5d",
+   "status": "match",
+   "ms": 2.4
+  },
+  {
+   "qid": "15cc498b-3256-4dae-8279-1b6a7a219240",
+   "status": "mismatch",
+   "ms": 30.57,
+   "rows": 2888,
+   "tie_only": true
+  },
+  {
+   "qid": "9a3be261-90d1-405a-adcc-d5b833ee5032",
+   "status": "match",
+   "ms": 1.89
+  },
+  {
+   "qid": "08bbf296-e39e-42d9-a650-53a8c33144ee",
+   "status": "match",
+   "ms": 2.71
+  },
+  {
+   "qid": "d775cbb0-4f5f-4217-b2f3-b8b0ae778a04",
+   "status": "match",
+   "ms": 3.13
+  },
+  {
+   "qid": "3b950840-1d21-4843-a82a-5a4102405a0c",
+   "status": "match",
+   "ms": 1.6
+  },
+  {
+   "qid": "362e614b-168a-478c-98db-a0fafce1b1e0",
+   "status": "match",
+   "ms": 3.89
+  },
+  {
+   "qid": "7def5609-998a-4326-b7a4-f1dba4a57e30",
+   "status": "match",
+   "ms": 1.48
+  },
+  {
+   "qid": "f9e315dc-8671-44a0-8c52-414533604dcb",
+   "status": "match",
+   "ms": 2.81
+  },
+  {
+   "qid": "7bd31ea5-9bdd-4733-af1a-29a164a5387a",
+   "status": "match",
+   "ms": 1.06
+  },
+  {
+   "qid": "f29c01d9-fb9f-4384-b5fa-77a0538d9943",
+   "status": "match",
+   "ms": 1.84
+  },
+  {
+   "qid": "a6530611-68f5-41b4-947e-df9599ef0401",
+   "status": "match",
+   "ms": 9.79
+  },
+  {
+   "qid": "0057ca47-ddfa-410f-9634-a4400849ee20",
+   "status": "match",
+   "ms": 2.84
+  },
+  {
+   "qid": "27225d97-4d5c-4b73-b28e-05520a7aa9f1",
+   "status": "match",
+   "ms": 1.99
+  },
+  {
+   "qid": "a922af23-a03c-4e4c-a267-f6e5535eea7f",
+   "status": "match",
+   "ms": 5.42
+  },
+  {
+   "qid": "e01ace2f-7bde-4e43-9d56-1d65f52ef670",
+   "status": "match",
+   "ms": 3.18
+  },
+  {
+   "qid": "d3827784-7139-4952-af2c-ce949e880ceb",
+   "status": "match",
+   "ms": 2.02
+  },
+  {
+   "qid": "e66f1f03-39da-426f-8b8e-158d804347a0",
+   "status": "match",
+   "ms": 2.56
+  },
+  {
+   "qid": "9e00c9ea-7cd4-4e44-8934-3656a6498bb4",
+   "status": "match",
+   "ms": 3.27
+  },
+  {
+   "qid": "92ad9905-dbac-47b8-9d19-bab0ee2316fe",
+   "status": "match",
+   "ms": 8.16
+  },
+  {
+   "qid": "df3389b0-1ba2-4dea-9216-b1c5eabd79e8",
+   "status": "match",
+   "ms": 2.31
+  },
+  {
+   "qid": "c00cad2c-7c11-40de-8f19-fc661b304f8e",
+   "status": "match",
+   "ms": 2.25
+  },
+  {
+   "qid": "d946ab81-43b7-4b81-9db6-345deffac0fe",
+   "status": "match",
+   "ms": 3.14
+  },
+  {
+   "qid": "d1187032-d527-4f03-9db9-2b8ee7056acf",
+   "status": "match",
+   "ms": 2.87
+  },
+  {
+   "qid": "0f76e925-cb2e-46c6-8a73-cdb9478a6df1",
+   "status": "match",
+   "ms": 2.6
+  },
+  {
+   "qid": "9d779813-fa5d-4d4a-9760-d5465e5cd6b2",
+   "status": "match",
+   "ms": 15.15
+  },
+  {
+   "qid": "65eb9ed3-3ad2-4438-99fe-76f8fbbdc1d4",
+   "status": "match",
+   "ms": 33.31
+  },
+  {
+   "qid": "5c4218c5-4f9e-435b-8f09-af57060e9ad7",
+   "status": "match",
+   "ms": 10.02
+  },
+  {
+   "qid": "fa32b281-08f9-4efa-808a-44fe04d081a5",
+   "status": "match",
+   "ms": 2.04
+  },
+  {
+   "qid": "eed738c7-f7f7-4058-b8b9-27c70431015d",
+   "status": "match",
+   "ms": 2.85
+  },
+  {
+   "qid": "048783df-791f-494d-a6a7-9d20529f9559",
+   "status": "match",
+   "ms": 3.66
+  },
+  {
+   "qid": "10bd954c-faad-48fc-bba8-93c7ab8e7fed",
+   "status": "match",
+   "ms": 1.81
+  },
+  {
+   "qid": "62fa1d94-cc62-461e-aaef-2d0e7e56e32c",
+   "status": "match",
+   "ms": 2.58
+  },
+  {
+   "qid": "1299c4cf-de88-4603-95b0-1dc278bb66ee",
+   "status": "match",
+   "ms": 17.95
+  },
+  {
+   "qid": "2eae7020-d970-42fb-9f2a-8308e63eec8f",
+   "status": "match",
+   "ms": 25.57
+  },
+  {
+   "qid": "4615e1e9-a9be-49ac-8aee-0085570c7a7a",
+   "status": "match",
+   "ms": 18.42
+  },
+  {
+   "qid": "7535ba70-b009-43a3-8eab-3f6fac5d8edd",
+   "status": "match",
+   "ms": 1.45
+  },
+  {
+   "qid": "b36d681d-2911-4d69-8e69-d03cb5570de8",
+   "status": "match",
+   "ms": 11.73
+  },
+  {
+   "qid": "c4e0c873-fc3b-4a28-88fa-ba111e2e9256",
+   "status": "match",
+   "ms": 1.52
+  },
+  {
+   "qid": "104ae671-8b3d-47eb-affd-070ec693f1e5",
+   "status": "match",
+   "ms": 2.06
+  },
+  {
+   "qid": "9bf0c917-b7a2-4c1e-9b3e-9661030b372f",
+   "status": "match",
+   "ms": 1.41
+  },
+  {
+   "qid": "37442066-46ba-4366-8fc1-554ebd96a739",
+   "status": "match",
+   "ms": 2.62
+  },
+  {
+   "qid": "c6c6699e-c63a-4c0d-87d8-6efc71b8c2fa",
+   "status": "match",
+   "ms": 2.14
+  },
+  {
+   "qid": "75362c1e-12f9-4b88-8550-56f9e878c525",
+   "status": "match",
+   "ms": 2.52
+  },
+  {
+   "qid": "b8db7ffe-dc7b-4fc0-836c-3535b1f4ca16",
+   "status": "match",
+   "ms": 1.92
+  },
+  {
+   "qid": "3f18ff61-188a-448c-a377-f6cdb283f964",
+   "status": "match",
+   "ms": 2.03
+  },
+  {
+   "qid": "77741715-db78-4186-a03b-146bfce2ba79",
+   "status": "match",
+   "ms": 3.42
+  },
+  {
+   "qid": "d0fae0dc-8ab8-4c35-a1c2-79c6bebe4a0d",
+   "status": "match",
+   "ms": 2.2
+  },
+  {
+   "qid": "2066785e-837a-4e4d-871b-a483636f6deb",
+   "status": "match",
+   "ms": 3.57
+  },
+  {
+   "qid": "f0824791-26e5-46e3-8d92-609937ab1af9",
+   "status": "match",
+   "ms": 1.81
+  },
+  {
+   "qid": "a535cd95-402c-429b-8939-68d143eaa700",
+   "status": "match",
+   "ms": 4.81
+  },
+  {
+   "qid": "8ace4649-473b-4df5-a0d1-500e4bc0d51c",
+   "status": "match",
+   "ms": 1.84
+  },
+  {
+   "qid": "ccfadb00-96aa-42bb-bbb3-d3b0ee64a2f9",
+   "status": "match",
+   "ms": 0.82
+  },
+  {
+   "qid": "4f663af5-dab4-4246-bd48-df2f50302e4f",
+   "status": "match",
+   "ms": 1.2
+  },
+  {
+   "qid": "5169000c-5ebe-4757-a5b5-3920ad6241e2",
+   "status": "match",
+   "ms": 2.56
+  },
+  {
+   "qid": "a6d6ac03-64e2-4625-be95-9e77b57d461e",
+   "status": "match",
+   "ms": 11.87
+  },
+  {
+   "qid": "c3de4204-22b3-4a1e-bd43-99fb555b8900",
+   "status": "match",
+   "ms": 3.36
+  },
+  {
+   "qid": "66818788-9342-460b-9a4b-7d26cc3f73bc",
+   "status": "match",
+   "ms": 1.34
+  },
+  {
+   "qid": "7117ce19-29c8-45ae-8b6d-f02c7f5149f9",
+   "status": "mismatch",
+   "ms": 5.62,
+   "rows": 1,
+   "tie_only": true
+  },
+  {
+   "qid": "9e9c32cf-8e1c-460d-8d9c-8a6b2b53696f",
+   "status": "match",
+   "ms": 12.69
+  },
+  {
+   "qid": "06435451-b21c-4944-a27f-94078c07e06b",
+   "status": "match",
+   "ms": 3.77
+  },
+  {
+   "qid": "ddea610c-00bc-444c-85b0-a5b15b93ac4c",
+   "status": "match",
+   "ms": 3.2
+  },
+  {
+   "qid": "49b5b6a9-b72d-4152-a7d0-edd85bdf301d",
+   "status": "match",
+   "ms": 9.77
+  },
+  {
+   "qid": "75295cc6-0576-4131-9226-11efc882228d",
+   "status": "match",
+   "ms": 3.25
+  },
+  {
+   "qid": "d332a07b-c0a7-4b9c-985d-e1aedfffc886",
+   "status": "match",
+   "ms": 4.78
+  },
+  {
+   "qid": "a657a788-c2d4-4eb0-aeac-066c20685ad8",
+   "status": "match",
+   "ms": 2.67
+  },
+  {
+   "qid": "1d1022b9-209b-4f78-84c9-8784e8dc22de",
+   "status": "match",
+   "ms": 6.17
+  },
+  {
+   "qid": "f7ab951c-44d8-4085-8d0c-f8ce94fdbef8",
+   "status": "match",
+   "ms": 2.78
+  },
+  {
+   "qid": "1149e1e6-a5af-4763-8fbc-ca4b18764859",
+   "status": "match",
+   "ms": 2.52
+  },
+  {
+   "qid": "d92ea44f-f80c-4ed2-b662-3653600af70c",
+   "status": "match",
+   "ms": 1.55
+  },
+  {
+   "qid": "7427da01-2c98-4f7e-9d27-774839ca147c",
+   "status": "match",
+   "ms": 7.38
+  },
+  {
+   "qid": "f0519f0b-778e-42b3-bbba-6787e29d0e9b",
+   "status": "match",
+   "ms": 13.68
+  },
+  {
+   "qid": "5687cb19-549e-4111-94e9-d23594a7f7e1",
+   "status": "match",
+   "ms": 2.81
+  },
+  {
+   "qid": "a7bfa0a6-69dc-4639-bccf-6ff8dafc2b6b",
+   "status": "match",
+   "ms": 2.1
+  },
+  {
+   "qid": "c2cc845c-b8ed-40ae-867d-7b3260a00962",
+   "status": "match",
+   "ms": 1.7
+  },
+  {
+   "qid": "70338d8d-1a76-44bd-911d-413d96a0972e",
+   "status": "mismatch",
+   "ms": 7.99,
+   "rows": 39,
+   "tie_only": true
+  },
+  {
+   "qid": "26414c4a-54c7-4266-8f15-f7854fd714cb",
+   "status": "match",
+   "ms": 24.51
+  },
+  {
+   "qid": "72441cdf-1658-4aec-9a74-58d51653b9bc",
+   "status": "match",
+   "ms": 2.38
+  },
+  {
+   "qid": "6392f8db-296a-48dd-892e-72d3e4e371dc",
+   "status": "match",
+   "ms": 8.52
+  },
+  {
+   "qid": "b5c759bb-c89b-4d32-b063-4909efc645dd",
+   "status": "match",
+   "ms": 2.05
+  },
+  {
+   "qid": "2a814f17-2928-47ff-a560-d6894ca3e414",
+   "status": "match",
+   "ms": 2.55
+  },
+  {
+   "qid": "ac5fae91-630e-4df7-aaf1-070cede1c006",
+   "status": "match",
+   "ms": 3.28
+  },
+  {
+   "qid": "7950c517-8360-4905-879b-3b987f68a48a",
+   "status": "match",
+   "ms": 3.59
+  },
+  {
+   "qid": "e7a681b6-d97e-46bf-a413-f354f7784ff9",
+   "status": "match",
+   "ms": 2.46
+  },
+  {
+   "qid": "63f60dba-c276-412c-9f8a-45d9aa6d3b28",
+   "status": "match",
+   "ms": 2.13
+  }
+ ],
+ "generated": {
+  "seed0": [
+   {
+    "qid": "032f1ce7-3acb-4de9-b37d-290c512a5c2f",
+    "query": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE p.name = 'Robert Rose' RETURN pos.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 1.36
+   },
+   {
+    "qid": "0174ba44-5756-4cfd-9ff3-103a4b131721",
+    "query": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: 'ACB Most Valuable Player Award'}), (p)-[:playsPosition]->(pos:Position) RETURN pos.name, count(DISTINCT p)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 1.65
+   },
+   {
+    "qid": "f070dc0e-8c06-437d-a889-5ef6008d5806",
+    "query": "MATCH (p1:Player)-[:playsPosition]->(pos:Position)<-[:playsPosition]-(p2:Player) WHERE p1.name = 'Bulbs Ehlers' AND p2.name = 'Derek Anderson' RETURN pos.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 3.56
+   },
+   {
+    "qid": "c1985c8d-170e-414f-a2d9-58cd52ff5aca",
+    "query": "MATCH (v:Venue)<-[r:hasHomeVenue]-(t:Team) WHERE t.name = 'Brooklyn Nets' AND r.start_year <= 1972 AND (r.end_year >= 1972 OR r.end_year IS NULL) RETURN v.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.63
+   },
+   {
+    "qid": "4a506094-e930-4c8f-be3e-a72b0d8b280b",
+    "query": "MATCH (p:Player {name: 'Howard Eisley'})-[:playsFor]->(t:Team)-[:partOfDivision]->(d:Division) RETURN count(DISTINCT d.name)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.19
+   },
+   {
+    "qid": "dc90d247-c0f6-4411-904a-33c6da3058ce",
+    "query": "MATCH (p1:Player)-[:draftedBy]->(t:Team)<-[:draftedBy]-(p2:Player) WHERE p1.name = 'James Ray' RETURN p2.name ORDER BY p2.date_of_birth DESC",
+    "gql_core": false,
+    "status": "match",
+    "ms": 6.32
+   },
+   {
+    "qid": "cb5e298f-9275-42a8-a0a1-c3abeee8dc96",
+    "query": "MATCH (p:Player)-[:draftedBy]->(t:Team {name: 'Brooklyn Nets'}), (p)-[:playsPosition]->(pos:Position) RETURN pos.name, count(DISTINCT p)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.21
+   },
+   {
+    "qid": "d946ab81-43b7-4b81-9db6-345deffac0fe",
+    "query": "MATCH (p:Player)-[:playsFor]->(t:Team) WHERE p.name IN ['Bob Christian', 'Dwight Jones'] RETURN DISTINCT t.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 5.27
+   },
+   {
+    "qid": "d332a07b-c0a7-4b9c-985d-e1aedfffc886",
+    "query": "MATCH (p:Player)-[:draftedBy]->(t:Team)-[:hasHomeVenue]->(v:Venue) WHERE p.date_of_birth < date('1950-01-22') AND v.name = 'Hy-Vee Arena' RETURN p.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.61
+   },
+   {
+    "qid": "e19cf399-3883-4d92-aded-88d82fb3ccfb",
+    "query": "MATCH (p:Player) WHERE EXISTS { (p)-[:playsPosition]->(:Position {name: 'shooting guard'}) } OR EXISTS { (p)-[:receivesAward]->(:Award {name: 'Merited Master of Sports of the USSR'}) } RETURN count(DISTINCT p.name)",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 58.43,
+    "rows": 1
+   },
+   {
+    "qid": "048c39e7-9056-42b3-931a-d7016ed96490",
+    "query": "MATCH (p:Player)-[:draftedBy]->(t_draft:Team {name: 'Utah Jazz'}), (p)-[:playsFor]->(t_plays:Team) RETURN t_plays.name, count(DISTINCT p)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.42
+   },
+   {
+    "qid": "6da9e493-aa84-4bf9-a7ca-3f2d6bb32379",
+    "query": "MATCH (p:Player)-[:receivesAward]->(a:Award) WHERE p.name = 'Clyde Drexler' RETURN DISTINCT a.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.25
+   },
+   {
+    "qid": "3c847c81-e000-4031-b1bc-d039f1594816",
+    "query": "MATCH (p:Player)-[:draftedBy]->(t:Team {name: 'New Orleans Pelicans'}), (p)-[:playsPosition]->(pos:Position) RETURN p.name, count(DISTINCT pos)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 1.88
+   },
+   {
+    "qid": "6f6470c7-185b-4331-a6e7-adc86dfbc523",
+    "query": "MATCH (p:Player)-[:playsFor]->(t:Team)-[:partOfDivision]->(d:Division) WHERE p.name = 'Cheick Diallo' AND d.name = 'Pacific Division' RETURN t.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 5.56
+   },
+   {
+    "qid": "7950c517-8360-4905-879b-3b987f68a48a",
+    "query": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE pos.name = 'swingman' WITH p MATCH (p)-[:playsPosition]->(allPos:Position) RETURN p.name, COUNT(DISTINCT allPos)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.38
+   },
+   {
+    "qid": "c2cc845c-b8ed-40ae-867d-7b3260a00962",
+    "query": "MATCH (a:Award) RETURN count(DISTINCT a.name)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 1.31
+   },
+   {
+    "qid": "470cd22d-40b3-4459-9649-1ca3d6c47c13",
+    "query": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE pos.name = 'power forward' AND p.date_of_death IS NOT NULL RETURN MIN(p.date_of_death.year)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.92
+   },
+   {
+    "qid": "452aab89-80b8-4b69-8d1a-4cbfd98dc024",
+    "query": "MATCH (p:Player)-[:playsFor]->(t:Team) WHERE t.name = 'Atlanta Hawks' AND p.date_of_death IS NULL RETURN DISTINCT p.name",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 3.5,
+    "rows": 331
+   },
+   {
+    "qid": "0834680e-22f8-4e23-84e8-7807640928ab",
+    "query": "MATCH (t:Team) WHERE (t)-[:partOfDivision]->(:Division {name: 'Southwest Division'}) OR (t)<-[:draftedBy]-(:Player {name: 'Lucious Harris'}) RETURN count(DISTINCT t.name)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 5.78
+   },
+   {
+    "qid": "fc233aa5-328c-4f5a-a18e-19ee17dd24d6",
+    "query": "MATCH (p:Player)-[:playsFor]->(t:Team)-[:partOfDivision]->(d:Division) WHERE d.name = 'Northwest Division' RETURN DISTINCT p.gender",
+    "gql_core": true,
+    "status": "match",
+    "ms": 6.89
+   },
+   {
+    "qid": "0ca8e2d8-6c25-4108-a5aa-d5c2a83d711d",
+    "query": "MATCH (p:Player)-[r:receivesAward]->(a:Award) WHERE a.name = 'Sports Illustrated Sportsperson of the Year' RETURN p.name, count(r)",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 1.33,
+    "rows": 9
+   },
+   {
+    "qid": "50c09ddc-f73d-4f75-b73b-7c9afa53ff5e",
+    "query": "MATCH (p:Player)-[:playsPosition]->(pos1:Position), (p)-[:playsPosition]->(pos2:Position) WHERE pos2.name = 'center' AND pos1.name <> 'center' RETURN pos1.name, count(DISTINCT p) ORDER BY count(DISTINCT p) DESC",
+    "gql_core": true,
+    "status": "match",
+    "ms": 4.37
+   },
+   {
+    "qid": "81fbe95c-c86d-4ea4-a414-53dcc7c0aa81",
+    "query": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: 'German Sportspersonality of the Year'}), (p)-[:playsPosition]->(pos:Position) RETURN DISTINCT pos.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 1.53
+   },
+   {
+    "qid": "98412f9e-dbff-45fd-8025-71659fe7cdb0",
+    "query": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: 'Kareem Abdul-Jabbar Award'}), (p)-[:playsPosition]->(pos:Position) RETURN pos.name, count(DISTINCT p)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 1.43
+   },
+   {
+    "qid": "3c61a785-dd4f-4246-8c10-937e21f19b72",
+    "query": "MATCH (t:Team)-[:hasHomeVenue]->(v:Venue) WHERE v.name = 'Toyota Coliseum' RETURN t.name, t.owners",
+    "gql_core": true,
+    "status": "match",
+    "ms": 1.56
+   },
+   {
+    "qid": "cb34bff2-f55d-4155-9cbb-723d9ba17ff2",
+    "query": "MATCH (p:Player)-[r:playsFor]->(t:Team) WHERE p.name = 'LeBron James' AND r.end_year IS NULL RETURN t.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 1.46
+   },
+   {
+    "qid": "4e5ed21a-4d0a-418d-98a9-cde47903857b",
+    "query": "MATCH (p1:Player {name: 'JaVale McGee'}), (p2:Player {name: 'Kevin Grevey'}) RETURN CASE WHEN p1.mass_kg > p2.mass_kg THEN p1.name WHEN p2.mass_kg > p1.mass_kg THEN p2.name ELSE 'They weigh the same' END",
+    "gql_core": true,
+    "status": "match",
+    "ms": 1.69
+   },
+   {
+    "qid": "1f022688-7b01-4c44-a38f-96efdb8a25a5",
+    "query": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE p.name IN ['Buddy Hield', 'John Laskowski'] RETURN count(DISTINCT pos.name)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 1.61
+   },
+   {
+    "qid": "f7ab951c-44d8-4085-8d0c-f8ce94fdbef8",
+    "query": "MATCH (t:Team) OPTIONAL MATCH (t)-[:hasHomeVenue]->(v:Venue) WHERE v.name = 'International Amphitheatre' OPTIONAL MATCH (p:Player)-[:playsFor]->(t) WHERE p.name = 'Barney Cable' WITH t, v, p WHERE v IS NOT NULL OR p IS NOT NULL RETURN count(DISTINCT t.name)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 18.26
+   },
+   {
+    "qid": "0486ad8d-495e-4116-b4b5-f0b38bf0914b",
+    "query": "MATCH (p:Player)-[:playsFor]->(t:Team) WHERE p.name = 'Jumaine Jones' OPTIONAL MATCH (t)-[:hasHomeVenue]->(v:Venue) RETURN t.name, count(v)",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 2.92,
+    "rows": 6
+   }
+  ],
+  "seed1": [
+   {
+    "qid": "f0286ead-19cd-4a2b-80ac-45bf53611953",
+    "query": "MATCH (p:Player)-[:draftedBy]->(t1:Team {name: 'Philadelphia 76ers'}), (p)-[:playsFor]->(t2:Team {name: 'Chicago Bulls'}) RETURN p.name ORDER BY p.mass_kg",
+    "gql_core": false,
+    "status": "match",
+    "ms": 2.93
+   },
+   {
+    "qid": "f58f6ea7-8297-45df-aae2-d3591e411e37",
+    "query": "MATCH (t:Team)-[:hasHomeVenue]->(v:Venue), (p:Player)-[:playsFor]->(t) WHERE v.name = 'Spectrum' AND p.name = 'Toni Kukoč' RETURN t.name, t.head_coach",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.67
+   },
+   {
+    "qid": "da76e12b-4f31-496b-8575-4a4ed8c1d1f6",
+    "query": "MATCH (p:Player)-[:draftedBy]->(t:Team {name: 'Indiana Pacers'}) OPTIONAL MATCH (p)-[:playsPosition]->(pos:Position) RETURN p.name, count(pos)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 3.25
+   },
+   {
+    "qid": "4bdecfd4-4b6c-4c70-a077-026ecb1989c3",
+    "query": "MATCH (t:Team)-[:hasHomeVenue]->(v:Venue) WHERE v.name = 'Denver Coliseum' RETURN t.name, t.owners",
+    "gql_core": true,
+    "status": "match",
+    "ms": 1.74
+   },
+   {
+    "qid": "737d13a2-ac2b-49ff-b517-2f83d1745cc3",
+    "query": "MATCH (p:Player)-[:receivesAward]->(a:Award) WHERE \"L'Équipe Champion of Champions\" IN p.nicknames RETURN a.name, count(DISTINCT p.name)",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 3.67,
+    "rows": 0
+   },
+   {
+    "qid": "5169000c-5ebe-4757-a5b5-3920ad6241e2",
+    "query": "MATCH (p:Player)-[:draftedBy]->(t:Team)-[:hasHomeVenue]->(v:Venue) WHERE p.name = 'Bo Erias' RETURN DISTINCT v.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 1.65
+   },
+   {
+    "qid": "104ae671-8b3d-47eb-affd-070ec693f1e5",
+    "query": "MATCH (v:Venue)<-[r:hasHomeVenue]-(t:Team) WHERE t.name = 'Atlanta Hawks' AND r.start_year <= 1946 AND (r.end_year >= 1946 OR r.end_year IS NULL) RETURN v.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 1.51
+   },
+   {
+    "qid": "61ff55fc-962f-42fb-8ddd-66791d0f75c8",
+    "query": "MATCH (t:Team) OPTIONAL MATCH (t)-[:partOfDivision]->(d:Division) OPTIONAL MATCH (p:Player)-[:playsFor]->(t) WHERE p.name = 'Jim McMillian' WITH t, d, p WHERE d.name = 'Atlantic Division' OR p IS NOT NULL RETURN count(DISTINCT t)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 15.71
+   },
+   {
+    "qid": "6b6c8c33-0bd8-4ad9-bd64-03239ef2548d",
+    "query": "MATCH (p:Player)-[:draftedBy]->(t:Team) WHERE p.name = 'Sidney Wicks' RETURN t.name, t.owners",
+    "gql_core": true,
+    "status": "match",
+    "ms": 5.84
+   },
+   {
+    "qid": "e3518c25-3bb1-41d3-b3f2-e1677096ee67",
+    "query": "MATCH (p:Player)-[:playsPosition]->(pos:Position {name: 'center'}), (p)-[:receivesAward]->(a:Award) RETURN a.name, COUNT(DISTINCT p)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.84
+   },
+   {
+    "qid": "d92ea44f-f80c-4ed2-b662-3653600af70c",
+    "query": "MATCH (c:Conference) RETURN c.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 0.77
+   },
+   {
+    "qid": "35d4cf0b-db94-4958-99a8-7e948aa4805d",
+    "query": "MATCH (p:Player {name: \"Scott Padgett\"}) RETURN p.country_of_citizenship",
+    "gql_core": true,
+    "status": "match",
+    "ms": 0.98
+   },
+   {
+    "qid": "44e56e56-e9d2-4efb-87fa-1b9673e881e8",
+    "query": "MATCH (p:Player)-[:playsFor]->(t:Team {name: 'Atlanta Hawks'}), (p)-[:playsPosition]->(pos:Position) RETURN pos.name, COUNT(DISTINCT p)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 1.96
+   },
+   {
+    "qid": "26a87c72-1215-40a2-bf9e-393434267cf4",
+    "query": "MATCH (p:Player)-[:playsFor]->(t:Team {name: 'Brooklyn Nets'}), (p)-[:draftedBy]->(dt:Team) RETURN DISTINCT dt.name, dt.inception_year ORDER BY dt.inception_year ASC",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 5.64,
+    "rows": 30
+   },
+   {
+    "qid": "169efd3d-5147-4a6e-98c3-826eef355b3a",
+    "query": "MATCH (p1:Player)-[:receivesAward]->(a:Award)<-[:receivesAward]-(p2:Player) WHERE p1.name = 'Buddy Hield' AND p2.name <> 'Buddy Hield' RETURN p2.name, COUNT(DISTINCT a.name) AS award_count ORDER BY award_count DESC",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.91
+   },
+   {
+    "qid": "87016d06-6db8-47c8-be60-994f58d67561",
+    "query": "MATCH (d:Division)-[:partOfConference]->(c:Conference) WHERE c.name = 'Western Conference' RETURN count(d)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.23
+   },
+   {
+    "qid": "930cb5de-91ac-4934-8b0d-dfd69fb7c5b9",
+    "query": "MATCH (p:Player)-[:draftedBy]->(t:Team {name: 'Utah Jazz'}), (p)-[:receivesAward]->(a:Award) RETURN a.name, count(DISTINCT p)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.41
+   },
+   {
+    "qid": "9a4685c2-cb2d-4ede-a508-ce077526051b",
+    "query": "MATCH (d:Division)-[:partOfConference]->(c:Conference) WHERE c.name = 'Eastern Conference' RETURN count(d)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 1.06
+   },
+   {
+    "qid": "a550e214-eb55-452c-8416-75f3e9044d79",
+    "query": "MATCH (p:Player)-[:playsFor]->(t:Team) WHERE p.name = 'Barry Orms' RETURN t.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 1.54
+   },
+   {
+    "qid": "65b5ad24-2869-44ad-a5f9-18fdb2bf2a66",
+    "query": "MATCH (p:Player)-[r:playsFor]->(t:Team) WHERE t.name = 'Washington Wizards' AND r.start_year <= 1964 AND r.end_year >= 1964 RETURN p.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.69
+   },
+   {
+    "qid": "b08c1bf4-6125-4e60-b895-46488a92ab2c",
+    "query": "MATCH (p:Player)-[:playsFor]->(t:Team {name: 'Houston Rockets'}) OPTIONAL MATCH (p)-[:receivesAward]->(a:Award) RETURN p.name, count(a)",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 8.11,
+    "rows": 364
+   },
+   {
+    "qid": "a9e50885-4a72-4f47-b146-c38f8f41e266",
+    "query": "MATCH (t1:Team {name: 'Portland Trail Blazers'}), (t2:Team {name: 'Los Angeles Lakers'}) WITH t1, t2 WHERE t1.inception_year > t2.inception_year RETURN t1.name AS team_name UNION ALL MATCH (t1:Team {name: 'Portland Trail Blazers'}), (t2:Team {name: 'Los Angeles Lakers'}) WITH t1, t2 WHERE t2.inception_year > t1.inception_year RETURN t2.name AS team_name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 3.55
+   },
+   {
+    "qid": "bca2820b-7edb-4322-ba52-8bc894d4839e",
+    "query": "MATCH (p:Player)-[:playsPosition]->(pos1:Position), (p)-[:playsPosition]->(pos2:Position {name: 'power forward'}) WHERE pos1 <> pos2 RETURN pos1.name, count(DISTINCT p) ORDER BY count(DISTINCT p) DESC",
+    "gql_core": true,
+    "status": "match",
+    "ms": 5.27
+   },
+   {
+    "qid": "f0519f0b-778e-42b3-bbba-6787e29d0e9b",
+    "query": "MATCH (p:Player)-[r]-(t:Team) WHERE t.name = 'Phoenix Suns' AND type(r) = 'draftedBy' OR t.name = 'Golden State Warriors' AND type(r) = 'playsFor' RETURN count(DISTINCT p.name)",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 62.27,
+    "rows": 1
+   },
+   {
+    "qid": "5d04cdc7-8f1b-4d57-b469-d601bdc9806a",
+    "query": "MATCH (p:Player)-[:playsFor]->(t:Team)-[:partOfDivision]->(d:Division) WHERE d.name = 'Central Division' RETURN p.name, COUNT(DISTINCT t.name)",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 11.44,
+    "rows": 1520
+   },
+   {
+    "qid": "899a8595-8d60-47d6-ab37-ae3bd7a60909",
+    "query": "MATCH (p1:Player {name: 'Bud Olsen'}), (p2:Player {name: 'Jerry Rullo'}) RETURN p1.mass_kg - p2.mass_kg",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.06
+   },
+   {
+    "qid": "7bd31ea5-9bdd-4733-af1a-29a164a5387a",
+    "query": "MATCH (t:Team)-[:partOfDivision]->(d:Division) WHERE t.name = 'Toronto Raptors' RETURN d.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 1.35
+   },
+   {
+    "qid": "3d3b116c-6da1-4cce-9080-e08f1c4ba87a",
+    "query": "MATCH (p:Player)-[:draftedBy]->(t:Team), (k:Player {name: 'Khalid El-Amin'})-[:playsFor]->(t) WHERE p.date_of_death IS NOT NULL AND p.date_of_death.year < 2019 RETURN DISTINCT p.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 3.36
+   },
+   {
+    "qid": "5687cb19-549e-4111-94e9-d23594a7f7e1",
+    "query": "MATCH (p:Player)-[:receivesAward]->(a1:Award {name: 'Bill Russell NBA Finals Most Valuable Player Award'}), (p)-[:receivesAward]->(a2:Award {name: 'German Sportspersonality of the Year'}) RETURN p.name, p.gender",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.16
+   },
+   {
+    "qid": "50d44b7a-64e6-49f6-8ba2-602c29e3ef9e",
+    "query": "MATCH (p:Player)-[:playsFor]->(t:Team) WHERE t.name = 'Utah Jazz' AND p.date_of_birth = date('1978-02-28') RETURN p.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.28
+   }
+  ]
+ }
+}

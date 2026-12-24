@@ -26,6 +26,7 @@ from gql_core.query.executor import run as run_query
 from gql_core.nl import execution_feedback, feedback_prompt, keep_revision, repair_query, value_hints
 from gql_core.query.directions import schema_triples
 from gql_core.query.parser import parse as parse_query
+from gql_core.stores.base import GraphStore
 
 
 def extract_schema_summary(graph: PropertyGraph) -> dict[str, Any]:
@@ -34,6 +35,15 @@ def extract_schema_summary(graph: PropertyGraph) -> dict[str, Any]:
     Discovers all node labels, their observed properties, edge labels,
     endpoint relationships, and edge properties.
     """
+    if isinstance(graph, GraphStore):
+        triples = graph.triples()
+        return {
+            "node_labels": graph.node_properties(),
+            "edge_labels": {
+                t: {"connections": [f"(:{a})-[:{t}]->(:{b})" for r, a, b in sorted(triples) if r == t], "props": props}
+                for t, props in graph.relationship_properties().items()
+            },
+        }
     node_props: dict[str, set[str]] = defaultdict(set)
     for label, nids in graph._by_label.items():
         for nid in list(nids)[:50]:  # Sample up to 50 nodes per label

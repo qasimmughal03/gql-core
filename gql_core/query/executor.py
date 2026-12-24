@@ -62,6 +62,7 @@ from gql_core.query.planner import (
     plan as plan_query,
 )
 from gql_core.query.semantic import validate_query
+from gql_core.stores.base import GraphStore
 
 
 def _is_pipeline_query(query: Query) -> bool:
@@ -90,6 +91,8 @@ def _is_pipeline_query(query: Query) -> bool:
                 for node in pat.nodes:
                     if len(node.labels) > 1:
                         return True
+                    if any(v is not None and not isinstance(v, (str, int, float)) for _, v in node.filters):
+                        return True  # an expression, which the planner would compare unevaluated
                 for rel in pat.rels:
                     if rel.filters:
                         return True
@@ -111,7 +114,9 @@ def _is_pipeline_query(query: Query) -> bool:
                     return True
                 if not isinstance(cl.where, Comparison):
                     return True
-                if isinstance(cl.where.rhs, Ref) or hasattr(cl.where.rhs, "var"):
+                # The planner compares the stored value with rhs as it stands, so rhs must be a
+                # plain literal. An unevaluated date('…') or toLower(…) would match nothing.
+                if cl.where.rhs is not None and not isinstance(cl.where.rhs, (str, int, float)):
                     return True
             if any(getattr(p, "path_var", None) for p in cl.patterns):
                 return True
@@ -171,6 +176,10 @@ def run(
     """
     if not isinstance(source, str) and isinstance(graph, str):
         source, graph = graph, source
+    if isinstance(graph, GraphStore):
+        if schema_path is not None:
+            raise ValueError("schema_path is not supported with a graph store")
+        return graph.query(source)
     query = parse(source)
     validate_query(query, schema_path=schema_path)
     if _is_pipeline_query(query):

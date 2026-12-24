@@ -184,6 +184,25 @@ jobs:
           path: benchmark/results/tck_compatibility_results.json
           retention-days: 30
 
+  graph-stores:
+    name: Graph Stores (Relate and LadybugDB)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install package with both databases
+        run: python -m pip install -e ".[dev,relate,ladybug]"
+
+      - name: Compare both stores with the in-memory engine
+        run: |
+          python -c "import ladybug, relate, pyarrow"  # the tests skip when these are missing
+          python -m pytest tests/test_stores.py
+
   reference-app:
     name: Reference App on the Published Package
     runs-on: ubuntu-latest

@@ -1,0 +1,2382 @@
+{
+ "store": "relate",
+ "graph": "fictional_character",
+ "load": {
+  "nodes": 28915,
+  "edges": 40548,
+  "seconds": 7.9
+ },
+ "gold": [
+  {
+   "qid": "f5b4e598-1e94-452f-bff5-8f56ab44d707",
+   "status": "match",
+   "ms": 71.43
+  },
+  {
+   "qid": "6036ecb5-178e-4da8-ba08-5dbca395f396",
+   "status": "match",
+   "ms": 105.63
+  },
+  {
+   "qid": "e0cb7c63-f9f1-4d3f-b58a-ab2e17832e93",
+   "status": "match",
+   "ms": 9.75
+  },
+  {
+   "qid": "861b8658-aa79-4c5c-b0bf-a61d2a9f7562",
+   "status": "match",
+   "ms": 1.91
+  },
+  {
+   "qid": "124ef91a-7592-44f2-bc1a-766d459b5077",
+   "status": "match",
+   "ms": 1.94
+  },
+  {
+   "qid": "2ca64126-4d4a-4b65-9aaa-4f96af2124fb",
+   "status": "match",
+   "ms": 2.97
+  },
+  {
+   "qid": "5efc62f0-a3ed-458d-8e09-287d30dd4a4f",
+   "status": "match",
+   "ms": 6.99
+  },
+  {
+   "qid": "bfd47880-61b2-493b-9503-311d8fa87055",
+   "status": "match",
+   "ms": 4.19
+  },
+  {
+   "qid": "a9d8e736-6348-400c-bb15-6a5de9975f4f",
+   "status": "match",
+   "ms": 4.08
+  },
+  {
+   "qid": "0f65691e-4273-47f7-abf3-f677bf6238a4",
+   "status": "match",
+   "ms": 3.54
+  },
+  {
+   "qid": "a1a02cb8-ac33-42c9-883f-fcbe9548a681",
+   "status": "match",
+   "ms": 1.6
+  },
+  {
+   "qid": "cac64b27-c60f-40fa-a445-6ee4c0439748",
+   "status": "match",
+   "ms": 4.36
+  },
+  {
+   "qid": "0562930e-38d8-4b2e-bfe3-9832bf663ee6",
+   "status": "match",
+   "ms": 3.63
+  },
+  {
+   "qid": "a60b1255-f266-472b-a050-8deb12a0d5d2",
+   "status": "match",
+   "ms": 15.23
+  },
+  {
+   "qid": "7f0eaee7-0959-4c7b-9b31-26836dae89cd",
+   "status": "match",
+   "ms": 2.68
+  },
+  {
+   "qid": "1dfdc19a-bcca-4ab8-a310-d7f7b3d42f23",
+   "status": "match",
+   "ms": 2.41
+  },
+  {
+   "qid": "660e9cfc-06e2-47ee-b743-8137ab8385e9",
+   "status": "match",
+   "ms": 44.42
+  },
+  {
+   "qid": "277ebff9-2c5d-4489-a183-56a44bf1fc90",
+   "status": "match",
+   "ms": 12.43
+  },
+  {
+   "qid": "1d008f83-1117-4447-b4d3-2917f695cca3",
+   "status": "match",
+   "ms": 4.04
+  },
+  {
+   "qid": "df30a18b-ee6e-4673-b747-4de57c0f9125",
+   "status": "match",
+   "ms": 2.48
+  },
+  {
+   "qid": "2fce5253-c8aa-444c-8452-ac53e1d33e9e",
+   "status": "match",
+   "ms": 1.82
+  },
+  {
+   "qid": "48261954-ce63-437d-859f-c6af2a42811e",
+   "status": "match",
+   "ms": 2.61
+  },
+  {
+   "qid": "6635b600-4e10-450d-9cd6-28033ca8f63d",
+   "status": "match",
+   "ms": 37.81
+  },
+  {
+   "qid": "37e8c485-8043-489e-ad29-0377499b97b3",
+   "status": "match",
+   "ms": 4.73
+  },
+  {
+   "qid": "bb6b47f3-69e6-497f-aef7-cf41b6de8dc3",
+   "status": "match",
+   "ms": 4.25
+  },
+  {
+   "qid": "643c3b69-54b9-49b7-882f-b0a134e925db",
+   "status": "match",
+   "ms": 7.14
+  },
+  {
+   "qid": "f47e3d29-c441-424d-99e0-99dddb0ebb11",
+   "status": "match",
+   "ms": 6.09
+  },
+  {
+   "qid": "b5537744-1224-4fb1-992f-0bdf7212893f",
+   "status": "match",
+   "ms": 2.41
+  },
+  {
+   "qid": "637a373c-8dc1-4b2f-8c1f-e5fd1898efeb",
+   "status": "match",
+   "ms": 5.61
+  },
+  {
+   "qid": "d68fcc8f-826c-413a-9454-51a138b2583f",
+   "status": "match",
+   "ms": 2.04
+  },
+  {
+   "qid": "9d432f02-7e91-432c-91b1-57fdd161656a",
+   "status": "match",
+   "ms": 3.35
+  },
+  {
+   "qid": "a3a7cb4c-c3f3-4f90-aaf6-9394b9d5a955",
+   "status": "match",
+   "ms": 1.63
+  },
+  {
+   "qid": "a4827f5a-3685-49c5-8389-5a5caac23f6b",
+   "status": "match",
+   "ms": 2.46
+  },
+  {
+   "qid": "3d9debd8-3744-4cf0-8fee-ddf74bd75191",
+   "status": "match",
+   "ms": 3.66
+  },
+  {
+   "qid": "60dfbe4d-60a9-4bad-ab0b-1fe1f69cb984",
+   "status": "match",
+   "ms": 2.32
+  },
+  {
+   "qid": "a388048c-70a1-4fd5-b6e2-fa5f03cb1212",
+   "status": "match",
+   "ms": 1.48
+  },
+  {
+   "qid": "2af7b01e-166c-4569-a608-72f765d9e1e8",
+   "status": "match",
+   "ms": 10.04
+  },
+  {
+   "qid": "2b28c382-7c5c-4a1f-add2-b6bec408ae3e",
+   "status": "match",
+   "ms": 2.41
+  },
+  {
+   "qid": "f62cc501-5354-40eb-9172-7926eeb7ebde",
+   "status": "match",
+   "ms": 6.67
+  },
+  {
+   "qid": "a872f926-0b50-4d32-a1f5-a655f5871712",
+   "status": "match",
+   "ms": 1.87
+  },
+  {
+   "qid": "938f7fd8-9047-4677-89f9-da471e733a97",
+   "status": "match",
+   "ms": 42.97
+  },
+  {
+   "qid": "02f3276d-227b-4537-9df3-ccd260117722",
+   "status": "match",
+   "ms": 2.25
+  },
+  {
+   "qid": "ac96c3e3-fabb-4aae-ae2e-f69263bf226d",
+   "status": "match",
+   "ms": 4.88
+  },
+  {
+   "qid": "b47f4ce6-bb96-4663-b449-8ff3d8114b83",
+   "status": "match",
+   "ms": 2.29
+  },
+  {
+   "qid": "dd029021-ea21-405b-a328-db866dd3ac9f",
+   "status": "match",
+   "ms": 2.01
+  },
+  {
+   "qid": "abf91710-d1c6-4b3e-9c9d-6d049ed4a591",
+   "status": "match",
+   "ms": 2.69
+  },
+  {
+   "qid": "60cdeeaf-bdbd-4c6e-b162-f0e816662be0",
+   "status": "match",
+   "ms": 2.23
+  },
+  {
+   "qid": "f8780a37-5a11-45ce-bdfc-6ae0f6ca5b7e",
+   "status": "match",
+   "ms": 1.05
+  },
+  {
+   "qid": "12b5b729-8e97-48ea-b1f2-d2c406850b55",
+   "status": "match",
+   "ms": 3.23
+  },
+  {
+   "qid": "863a551c-7ed3-441e-8749-e0a3723110f1",
+   "status": "match",
+   "ms": 1.99
+  },
+  {
+   "qid": "f195dc56-28b5-4c3d-859f-7b9b2bcedb84",
+   "status": "match",
+   "ms": 43.27
+  },
+  {
+   "qid": "dfbddc16-43f3-4a81-a5eb-a09136affe89",
+   "status": "match",
+   "ms": 5.71
+  },
+  {
+   "qid": "96e6ede4-9bff-452e-9891-389fedbf48b5",
+   "status": "match",
+   "ms": 41.91
+  },
+  {
+   "qid": "a0b2e8f1-63f6-44e1-858c-3983405a1edc",
+   "status": "match",
+   "ms": 33.18
+  },
+  {
+   "qid": "3838a30e-eaba-4b6a-8db7-ec1a64f46948",
+   "status": "match",
+   "ms": 2.05
+  },
+  {
+   "qid": "6e60fdff-dc7f-4c2c-b3d6-905d4792f2d8",
+   "status": "match",
+   "ms": 1.31
+  },
+  {
+   "qid": "8566e9a9-427c-40be-a4fe-31e0b99335c4",
+   "status": "match",
+   "ms": 37.23
+  },
+  {
+   "qid": "62bf830e-6807-44af-b20b-d981c27accfb",
+   "status": "match",
+   "ms": 1.87
+  },
+  {
+   "qid": "da1b5a95-8951-4caa-94c5-c29b48420c15",
+   "status": "match",
+   "ms": 7.45
+  },
+  {
+   "qid": "7d0dedcc-7d0f-4f4a-ba77-f009f64db515",
+   "status": "match",
+   "ms": 2.14
+  },
+  {
+   "qid": "1db5105c-6db8-4d0e-a628-17b008680f07",
+   "status": "match",
+   "ms": 45.07
+  },
+  {
+   "qid": "870b56dd-f365-4912-aa30-a1a0c76703b0",
+   "status": "match",
+   "ms": 4.48
+  },
+  {
+   "qid": "819c5608-7c40-464c-842b-fcc1628afa3b",
+   "status": "match",
+   "ms": 48.35
+  },
+  {
+   "qid": "f1874a9f-a94e-477c-a929-ef5976cbb335",
+   "status": "match",
+   "ms": 23.59
+  },
+  {
+   "qid": "d84e25f0-5c1d-481e-8051-c31451886340",
+   "status": "match",
+   "ms": 21.6
+  },
+  {
+   "qid": "d5f645b5-e479-4f25-864f-2a0a0a2b054c",
+   "status": "match",
+   "ms": 3.5
+  },
+  {
+   "qid": "e702f5e2-c0c5-4dd3-88cb-74595ec52ca3",
+   "status": "match",
+   "ms": 5.25
+  },
+  {
+   "qid": "66dff1c0-de77-40fc-b17c-1a9c644202a1",
+   "status": "match",
+   "ms": 40.11
+  },
+  {
+   "qid": "32273d7b-227d-4674-862e-fc4a92a989fa",
+   "status": "match",
+   "ms": 2.82
+  },
+  {
+   "qid": "a6ca41d9-4398-4a1a-afa0-fd4a8938a68d",
+   "status": "match",
+   "ms": 1.33
+  },
+  {
+   "qid": "528e14c6-2812-4a5b-9408-cd6e9d945690",
+   "status": "match",
+   "ms": 2.46
+  },
+  {
+   "qid": "18c3970d-bd8a-4ad1-81ef-f776f57939ca",
+   "status": "match",
+   "ms": 2.02
+  },
+  {
+   "qid": "0f75d737-0b3f-4720-b3e1-21f40ce06511",
+   "status": "match",
+   "ms": 3.15
+  },
+  {
+   "qid": "72381d24-45b9-4a6c-976e-1ab83b755341",
+   "status": "match",
+   "ms": 2.22
+  },
+  {
+   "qid": "00c17466-b367-4a91-b076-5c0e8e0b6ba0",
+   "status": "match",
+   "ms": 41.83
+  },
+  {
+   "qid": "025bfb1d-1bb1-4978-84dd-dd5488e30bca",
+   "status": "match",
+   "ms": 1.93
+  },
+  {
+   "qid": "facbf2b5-292d-494d-9645-1018f8fe9a37",
+   "status": "match",
+   "ms": 5.43
+  },
+  {
+   "qid": "ea0512f3-9997-45dc-a7a6-81756c4a4106",
+   "status": "match",
+   "ms": 6.38
+  },
+  {
+   "qid": "fd8b8e37-609a-47c5-bc11-eb3456ba46f8",
+   "status": "match",
+   "ms": 10.07
+  },
+  {
+   "qid": "09d172d7-9970-42cc-86de-5b14da7420e7",
+   "status": "match",
+   "ms": 6.48
+  },
+  {
+   "qid": "39b773ee-15d6-4eea-91e1-be8a562d86ad",
+   "status": "match",
+   "ms": 2.62
+  },
+  {
+   "qid": "773bc77f-48d4-45d6-beda-1cde13b2c574",
+   "status": "match",
+   "ms": 2.37
+  },
+  {
+   "qid": "560aa50f-e4fc-49e3-827c-d752602642cd",
+   "status": "match",
+   "ms": 4.24
+  },
+  {
+   "qid": "893b96db-f66c-48c1-8044-106c0927a5e5",
+   "status": "match",
+   "ms": 2.3
+  },
+  {
+   "qid": "bc6c7825-71dd-4c45-b0d8-58a34c0f8a43",
+   "status": "match",
+   "ms": 2.17
+  },
+  {
+   "qid": "2db7aa77-beea-417c-beb4-f828bd60f67b",
+   "status": "match",
+   "ms": 2.69
+  },
+  {
+   "qid": "2800c912-0b72-4ebb-a14c-e242351a946f",
+   "status": "match",
+   "ms": 3.69
+  },
+  {
+   "qid": "0fa1aba2-ae80-4b17-8a4b-18e8e8df3a14",
+   "status": "match",
+   "ms": 47.57
+  },
+  {
+   "qid": "2f1e9864-dbe7-4da4-8872-b05238d330a5",
+   "status": "match",
+   "ms": 5.56
+  },
+  {
+   "qid": "bf384648-d5a7-46cb-a394-c8e6c8bad408",
+   "status": "match",
+   "ms": 2.34
+  },
+  {
+   "qid": "d0c68946-267c-4ff1-9924-2436779c3975",
+   "status": "match",
+   "ms": 2.1
+  },
+  {
+   "qid": "ab08b276-0b94-4185-9f17-b910dd0d0ac1",
+   "status": "match",
+   "ms": 2.49
+  },
+  {
+   "qid": "14df2301-8fc2-4602-8ae4-924fc87e57df",
+   "status": "match",
+   "ms": 1.43
+  },
+  {
+   "qid": "127a06e4-2a6f-4ed7-96d6-12ae7686a941",
+   "status": "match",
+   "ms": 7.51
+  },
+  {
+   "qid": "2a8cdda7-bc21-45d9-9b32-f21bf88d28d0",
+   "status": "match",
+   "ms": 2.37
+  },
+  {
+   "qid": "0bdcb028-9278-49a6-9c62-62326e580b73",
+   "status": "match",
+   "ms": 7.22
+  },
+  {
+   "qid": "d8ffb6e2-f062-4d63-bdbe-03f1cf1b2641",
+   "status": "match",
+   "ms": 5.6
+  },
+  {
+   "qid": "7065849e-5efb-4817-9ed2-99b49cafed69",
+   "status": "match",
+   "ms": 5.09
+  },
+  {
+   "qid": "075d3701-4c76-442a-94fa-8b5a818b9bc5",
+   "status": "match",
+   "ms": 7.35
+  },
+  {
+   "qid": "1d454724-b7b5-4fc0-83ca-925fc6236713",
+   "status": "match",
+   "ms": 8.2
+  },
+  {
+   "qid": "d76a50ab-f1e8-4fd9-832c-75cd330ac46e",
+   "status": "match",
+   "ms": 14.96
+  },
+  {
+   "qid": "ddce10b1-1c13-4a82-984f-4a30f83396b9",
+   "status": "match",
+   "ms": 2.95
+  },
+  {
+   "qid": "c7ab146f-580e-4bfb-a012-a8f0ffcb1925",
+   "status": "match",
+   "ms": 24.23
+  },
+  {
+   "qid": "aafe2749-e09a-4a64-8860-325cc3a633e6",
+   "status": "match",
+   "ms": 4.32
+  },
+  {
+   "qid": "7305f0b4-37e2-4546-bf0f-d221262d27e8",
+   "status": "match",
+   "ms": 41.87
+  },
+  {
+   "qid": "359424c7-8109-465e-9af1-ab5fba0836bd",
+   "status": "match",
+   "ms": 21.13
+  },
+  {
+   "qid": "7fc792c7-f1f9-413b-bb66-763297414f06",
+   "status": "match",
+   "ms": 9.28
+  },
+  {
+   "qid": "7aa7f558-2c97-4d7e-b2bc-881726a4ac59",
+   "status": "match",
+   "ms": 3.7
+  },
+  {
+   "qid": "32abbc76-7307-45f3-9539-5f8e10323230",
+   "status": "match",
+   "ms": 52.29
+  },
+  {
+   "qid": "da6f872a-5775-4f80-aa58-d2d96425708e",
+   "status": "match",
+   "ms": 61.15
+  },
+  {
+   "qid": "799cd3a0-0b73-4b59-a36f-373f5c5b65e4",
+   "status": "match",
+   "ms": 3.0
+  },
+  {
+   "qid": "7971b568-2912-420a-a1ad-c82b2560a7c6",
+   "status": "match",
+   "ms": 40.03
+  },
+  {
+   "qid": "d50ae51c-c3d5-4d8d-859c-26333de681ac",
+   "status": "match",
+   "ms": 3.2
+  },
+  {
+   "qid": "6817eedb-cb5f-4c62-b652-2cd058f138b5",
+   "status": "match",
+   "ms": 2.2
+  },
+  {
+   "qid": "197a8a64-9c77-4d0d-bf13-df25e7b4727e",
+   "status": "match",
+   "ms": 7.35
+  },
+  {
+   "qid": "4eb5c2b3-36f6-4acf-9479-b7fc5fcc233d",
+   "status": "match",
+   "ms": 2.18
+  },
+  {
+   "qid": "f20db99e-9f19-4fc6-878d-20c27d47341e",
+   "status": "match",
+   "ms": 2.16
+  },
+  {
+   "qid": "9c603952-4f3e-4352-82ce-13b8ff626372",
+   "status": "match",
+   "ms": 3.2
+  },
+  {
+   "qid": "7c84e66f-3534-4c94-b20c-fd2b13743938",
+   "status": "match",
+   "ms": 2.46
+  },
+  {
+   "qid": "6d1ebd7d-3963-44e4-9244-9e1b0b9d9281",
+   "status": "match",
+   "ms": 1.72
+  },
+  {
+   "qid": "6fef3d99-ab39-40b8-9c70-21cfba9e9d22",
+   "status": "match",
+   "ms": 5.74
+  },
+  {
+   "qid": "ea560118-3422-46b7-a0d5-3ba3b0ff4ec8",
+   "status": "match",
+   "ms": 2.05
+  },
+  {
+   "qid": "b0694919-729f-43bf-899a-d7ee4d77684d",
+   "status": "match",
+   "ms": 2.14
+  },
+  {
+   "qid": "ae00427b-b727-40a1-ae7f-d2b21d7ba7ef",
+   "status": "match",
+   "ms": 2.08
+  },
+  {
+   "qid": "a2ab1b68-3012-4e78-97c8-4012b471ee35",
+   "status": "match",
+   "ms": 3.64
+  },
+  {
+   "qid": "7b102e7e-625b-4681-9ea0-6b3264280606",
+   "status": "match",
+   "ms": 2.42
+  },
+  {
+   "qid": "74bfec6c-3598-455f-928d-f69af6ab5206",
+   "status": "match",
+   "ms": 1.57
+  },
+  {
+   "qid": "c6fa40c8-272b-4add-a715-a9bf23c57525",
+   "status": "match",
+   "ms": 5.21
+  },
+  {
+   "qid": "67121023-1f7c-4609-8bfb-7d727026671b",
+   "status": "match",
+   "ms": 5.86
+  },
+  {
+   "qid": "335a8e5b-e84e-48ff-bcfc-dd076742b25c",
+   "status": "match",
+   "ms": 1.76
+  },
+  {
+   "qid": "e102bb8d-ba38-4286-89d8-d45b3e884012",
+   "status": "match",
+   "ms": 46.41
+  },
+  {
+   "qid": "adb430ce-d226-4607-a724-d97c21e94df2",
+   "status": "match",
+   "ms": 10.66
+  },
+  {
+   "qid": "f0b85281-9d4b-4804-b774-1185f1ea466b",
+   "status": "match",
+   "ms": 2.59
+  },
+  {
+   "qid": "28d846af-fa4c-43d4-aaf4-3f5b30c9b17f",
+   "status": "match",
+   "ms": 2.02
+  },
+  {
+   "qid": "146e59c8-f352-4106-95c3-0f4a58817b00",
+   "status": "match",
+   "ms": 2.47
+  },
+  {
+   "qid": "9d6b52f2-d152-4e78-b4dd-73d8a70b3075",
+   "status": "match",
+   "ms": 2.52
+  },
+  {
+   "qid": "e1c72b12-3030-4e8e-a670-d55772680113",
+   "status": "match",
+   "ms": 2.74
+  },
+  {
+   "qid": "c540c788-57c0-42a0-add0-498688baf958",
+   "status": "match",
+   "ms": 2.05
+  },
+  {
+   "qid": "d17121c1-6577-4d89-92f7-bc135c8099aa",
+   "status": "match",
+   "ms": 2.61
+  },
+  {
+   "qid": "cb66aa60-706d-438f-ab38-145d9254b54b",
+   "status": "match",
+   "ms": 4.57
+  },
+  {
+   "qid": "0654411c-5e76-4da2-9f15-6d2ace86d93f",
+   "status": "match",
+   "ms": 1.73
+  },
+  {
+   "qid": "1df29512-c6e9-4076-b12b-3d733febc868",
+   "status": "match",
+   "ms": 2.8
+  },
+  {
+   "qid": "2b9a5e3f-9902-4bd1-8eb1-7c00167734a0",
+   "status": "match",
+   "ms": 2.85
+  },
+  {
+   "qid": "71fd7826-a492-489b-b00e-cb3e02fd2db5",
+   "status": "match",
+   "ms": 3.22
+  },
+  {
+   "qid": "eb7c8d06-042a-406b-acdf-d20085cad988",
+   "status": "match",
+   "ms": 2.79
+  },
+  {
+   "qid": "d4984506-70e5-49dc-ac2c-dfd88763e6c9",
+   "status": "match",
+   "ms": 3.04
+  },
+  {
+   "qid": "8de6f40e-42c3-4d01-becd-5e72ed10fffa",
+   "status": "match",
+   "ms": 13.25
+  },
+  {
+   "qid": "a2a5ac5a-bf86-4331-994e-e17ad5ca356a",
+   "status": "match",
+   "ms": 12.2
+  },
+  {
+   "qid": "b846ab1a-0d05-4efd-baec-7645ec718048",
+   "status": "match",
+   "ms": 4.29
+  },
+  {
+   "qid": "de10f3bb-755e-465f-9f03-cf84d0c36d55",
+   "status": "match",
+   "ms": 3.37
+  },
+  {
+   "qid": "5ed19b70-ee31-4177-aee2-1463d3076ddc",
+   "status": "match",
+   "ms": 4.62
+  },
+  {
+   "qid": "5f5c2113-753a-42a3-b474-d45ef2014732",
+   "status": "match",
+   "ms": 4.07
+  },
+  {
+   "qid": "d5f95ecc-c522-4ec6-be6e-e2ef1d745b54",
+   "status": "match",
+   "ms": 3.05
+  },
+  {
+   "qid": "bbc64d8a-5372-4c61-ac3b-ee2b56c5d522",
+   "status": "match",
+   "ms": 3.12
+  },
+  {
+   "qid": "1901cf47-d89b-4bc3-bc39-306208288e17",
+   "status": "match",
+   "ms": 2.8
+  },
+  {
+   "qid": "a98ac8ca-2488-4b88-b03f-cf6e476b6218",
+   "status": "match",
+   "ms": 2.91
+  },
+  {
+   "qid": "160b8a6f-dc6b-43d3-aeb7-7ebf09bea69b",
+   "status": "match",
+   "ms": 4.61
+  },
+  {
+   "qid": "127f4f83-d824-48e7-80be-41db300333cf",
+   "status": "match",
+   "ms": 2.67
+  },
+  {
+   "qid": "8fd2bcd1-50d1-4193-938a-326fb83cf2b8",
+   "status": "match",
+   "ms": 6.75
+  },
+  {
+   "qid": "2a7531ea-4141-41a9-9d79-ccbdb67a0d6c",
+   "status": "match",
+   "ms": 4.43
+  },
+  {
+   "qid": "5beda893-cd5d-477b-aca0-188fe6e63556",
+   "status": "match",
+   "ms": 4.92
+  },
+  {
+   "qid": "a7b7b894-5209-4295-972f-7144e745aa48",
+   "status": "match",
+   "ms": 61.02
+  },
+  {
+   "qid": "c3b0d6f8-f7a4-4edc-a027-1716ee9bd647",
+   "status": "match",
+   "ms": 9.05
+  },
+  {
+   "qid": "14f6e643-456e-45f8-be3a-3a195f13f4c4",
+   "status": "match",
+   "ms": 2.72
+  },
+  {
+   "qid": "bd06629b-c699-42f1-91d3-866ac3f34d36",
+   "status": "match",
+   "ms": 6.03
+  },
+  {
+   "qid": "241a4e0f-7836-4ad8-8a24-d3222826017e",
+   "status": "match",
+   "ms": 52.55
+  },
+  {
+   "qid": "c8fdd8f6-bb90-4040-b37c-7583ae325d6e",
+   "status": "match",
+   "ms": 23.55
+  },
+  {
+   "qid": "454effca-2525-4631-b4a8-8e38fdffb7cf",
+   "status": "match",
+   "ms": 2.73
+  },
+  {
+   "qid": "bad0dc2c-bad3-4eff-9d35-4508d6e6f476",
+   "status": "match",
+   "ms": 1.34
+  },
+  {
+   "qid": "1283fa34-82bb-4c54-b1a3-aa4520611a36",
+   "status": "match",
+   "ms": 8.09
+  },
+  {
+   "qid": "c8b2abc5-49de-494d-96c3-51f005af15c5",
+   "status": "match",
+   "ms": 7.54
+  },
+  {
+   "qid": "24cc9025-19da-4f70-9586-330d1e35ac4f",
+   "status": "match",
+   "ms": 3.52
+  },
+  {
+   "qid": "d4d23d57-a338-4356-ba69-b4fc88af1191",
+   "status": "match",
+   "ms": 3.04
+  },
+  {
+   "qid": "d9e3b160-a3fa-4da1-9ee0-335f69ed384d",
+   "status": "match",
+   "ms": 11.03
+  },
+  {
+   "qid": "5287e50c-c999-431d-bde8-d4db88be889a",
+   "status": "match",
+   "ms": 8.57
+  },
+  {
+   "qid": "743ec4f1-da62-4231-8d87-179984362622",
+   "status": "match",
+   "ms": 2.81
+  },
+  {
+   "qid": "bb687968-e32c-464c-9619-c7ac3ba10ed4",
+   "status": "match",
+   "ms": 8.55
+  },
+  {
+   "qid": "9be25d8e-67fc-4194-b8f3-27023d506d07",
+   "status": "match",
+   "ms": 2.73
+  },
+  {
+   "qid": "fdbcbdf4-d1e2-41fd-8990-49682420a131",
+   "status": "match",
+   "ms": 84.75
+  },
+  {
+   "qid": "36368662-1b97-4a46-a367-147da98a1b44",
+   "status": "match",
+   "ms": 2.9
+  },
+  {
+   "qid": "ea4bcc71-4a4a-4158-8620-489cab5d0d30",
+   "status": "match",
+   "ms": 3.13
+  },
+  {
+   "qid": "40d4ba4c-fd83-480a-ac75-28ce10cf8a1a",
+   "status": "match",
+   "ms": 3.35
+  },
+  {
+   "qid": "017fdb80-d699-44f6-a520-25d3d8dbd76c",
+   "status": "match",
+   "ms": 3.93
+  },
+  {
+   "qid": "bda7e832-edaf-4b74-b699-455ca4e6e052",
+   "status": "match",
+   "ms": 72.46
+  },
+  {
+   "qid": "2931ed14-cb38-41eb-90cc-7085fd9ea9fa",
+   "status": "match",
+   "ms": 8.65
+  },
+  {
+   "qid": "02f75164-8d47-4710-80b0-1c308af90bc1",
+   "status": "match",
+   "ms": 4.68
+  },
+  {
+   "qid": "02ec5a2b-6a04-4c5e-8c3f-945b6c84c32a",
+   "status": "match",
+   "ms": 18.89
+  },
+  {
+   "qid": "fc1ea19c-4a5b-45d9-9adf-19747ef82c36",
+   "status": "match",
+   "ms": 3.39
+  },
+  {
+   "qid": "c8448d31-e132-44c3-b70a-40b43b1254a0",
+   "status": "match",
+   "ms": 2.67
+  },
+  {
+   "qid": "5a703e5c-8b2e-4d91-99c7-c99746ab9b94",
+   "status": "match",
+   "ms": 4.1
+  },
+  {
+   "qid": "63146250-5247-4974-823e-dbc3371415f6",
+   "status": "match",
+   "ms": 3.82
+  },
+  {
+   "qid": "9987a0e1-1b1e-4130-881c-1c78355aef08",
+   "status": "match",
+   "ms": 9.5
+  },
+  {
+   "qid": "92026828-267d-485d-8a87-b9b5845c8908",
+   "status": "match",
+   "ms": 3.6
+  },
+  {
+   "qid": "1c41ea65-7e24-4855-8030-e6f74c5b787a",
+   "status": "match",
+   "ms": 8.62
+  },
+  {
+   "qid": "4e5f5761-5c3a-417c-87db-4fa509c89c59",
+   "status": "match",
+   "ms": 55.92
+  },
+  {
+   "qid": "8d5697bd-5617-45c8-a084-c5eac24977ef",
+   "status": "match",
+   "ms": 3.18
+  },
+  {
+   "qid": "0f9a6d6e-e581-449a-9380-17a330274f35",
+   "status": "match",
+   "ms": 11.19
+  },
+  {
+   "qid": "84b90659-1ec7-43c8-92da-f1b8130a0bbd",
+   "status": "match",
+   "ms": 3.67
+  },
+  {
+   "qid": "5ed05ae2-67c0-4cd5-b3ba-40a2d61c14b1",
+   "status": "match",
+   "ms": 3.21
+  },
+  {
+   "qid": "5f6f4a9f-884d-4f1b-a279-18c3450c807c",
+   "status": "match",
+   "ms": 2.71
+  },
+  {
+   "qid": "d43468fd-1d27-40f3-88bc-8d007df90ea6",
+   "status": "match",
+   "ms": 4.88
+  },
+  {
+   "qid": "2300f800-633e-4b25-a465-74b133638cfe",
+   "status": "match",
+   "ms": 92.09
+  },
+  {
+   "qid": "03e8a960-4d7c-4a81-9db8-75e5d417c81b",
+   "status": "match",
+   "ms": 6.45
+  },
+  {
+   "qid": "41483491-9bb0-42ff-9465-f0531338044d",
+   "status": "match",
+   "ms": 11.62
+  },
+  {
+   "qid": "c5fb1974-a47e-48ad-9811-64b52843cbb0",
+   "status": "match",
+   "ms": 2.04
+  },
+  {
+   "qid": "ae14794f-64bb-4f46-8ea7-6eab35b73d10",
+   "status": "match",
+   "ms": 7.95
+  },
+  {
+   "qid": "1bdc8f7e-3027-492f-8605-4a530adc0d8d",
+   "status": "match",
+   "ms": 64.89
+  },
+  {
+   "qid": "e4d228a0-da0c-42f4-b175-afe24673db8b",
+   "status": "match",
+   "ms": 9.13
+  },
+  {
+   "qid": "cacc052e-1269-4cd6-aaee-090ccfe0df00",
+   "status": "match",
+   "ms": 3.69
+  },
+  {
+   "qid": "0de58903-9088-48f4-96bb-93295f6aa1a1",
+   "status": "match",
+   "ms": 62.5
+  },
+  {
+   "qid": "fe477213-9ae0-44bb-bd31-a32dd9f7365b",
+   "status": "match",
+   "ms": 19.51
+  },
+  {
+   "qid": "0ef659d6-71d9-4892-8c13-95b573551568",
+   "status": "match",
+   "ms": 3.43
+  },
+  {
+   "qid": "ee96c44b-7d20-4f65-96b8-5e15d52a0529",
+   "status": "match",
+   "ms": 2.87
+  },
+  {
+   "qid": "01a163d5-0d9a-4988-ad47-117fe3579d97",
+   "status": "match",
+   "ms": 8.56
+  },
+  {
+   "qid": "058d1185-51b4-4006-b0b3-2df5f824c594",
+   "status": "match",
+   "ms": 2.43
+  },
+  {
+   "qid": "c710d5e0-183e-4deb-ae3b-bf5bc83bc266",
+   "status": "match",
+   "ms": 5.27
+  },
+  {
+   "qid": "c0e43c25-feb1-4b9c-aea1-a8284a6392e1",
+   "status": "match",
+   "ms": 73.85
+  },
+  {
+   "qid": "97d308ed-4510-4fb7-8c7a-ad43b11a6d45",
+   "status": "match",
+   "ms": 3.11
+  },
+  {
+   "qid": "d086f967-d370-4fd5-be4a-913ab4671ac1",
+   "status": "match",
+   "ms": 3.02
+  },
+  {
+   "qid": "afbe7ad1-6e50-4488-857c-d259f16b8b1d",
+   "status": "match",
+   "ms": 3.05
+  },
+  {
+   "qid": "27622291-d50f-4c03-acb7-efe14589e888",
+   "status": "match",
+   "ms": 2.34
+  },
+  {
+   "qid": "6849bdbb-3fcc-49f0-8849-4380cffdb175",
+   "status": "match",
+   "ms": 3.29
+  },
+  {
+   "qid": "3a7dd820-8f67-4e4b-b103-3d812542f468",
+   "status": "match",
+   "ms": 52.93
+  },
+  {
+   "qid": "2eaf55b4-1420-4910-9afc-7c9d827f0df7",
+   "status": "match",
+   "ms": 2.87
+  },
+  {
+   "qid": "fe8278df-0e77-4658-822d-8f188a2afe38",
+   "status": "match",
+   "ms": 8.88
+  },
+  {
+   "qid": "599f3166-6c9e-4e23-8bdc-3077405fd757",
+   "status": "match",
+   "ms": 5.14
+  },
+  {
+   "qid": "d50301a7-94fc-4361-aff4-6ba7a5f5a6b9",
+   "status": "match",
+   "ms": 52.44
+  },
+  {
+   "qid": "e85f415c-3a0a-4ec3-a5c5-a46d0d34b543",
+   "status": "match",
+   "ms": 7.46
+  },
+  {
+   "qid": "9bb1fbe3-f3b9-40c0-b4b8-8fb02aa518b7",
+   "status": "match",
+   "ms": 10.28
+  },
+  {
+   "qid": "e7a0e810-65c8-4672-947c-861400d8a7ef",
+   "status": "match",
+   "ms": 5.38
+  },
+  {
+   "qid": "d5554f22-cf6d-4219-ac4f-e1fd3e2b2ca9",
+   "status": "match",
+   "ms": 9.73
+  },
+  {
+   "qid": "5d204b48-5ce0-4d51-a664-bd868789bce2",
+   "status": "match",
+   "ms": 3.9
+  },
+  {
+   "qid": "512acdb6-f473-4290-9817-680de705c3e2",
+   "status": "match",
+   "ms": 2.12
+  },
+  {
+   "qid": "7f539f60-4b6f-4d96-8aad-eeb0b04bbe45",
+   "status": "match",
+   "ms": 2.79
+  },
+  {
+   "qid": "f100e27b-e0a1-41d8-988d-8cc76bfd78d8",
+   "status": "match",
+   "ms": 3.41
+  },
+  {
+   "qid": "10ae08c7-a70d-4e61-81ae-85692cec09f8",
+   "status": "match",
+   "ms": 3.42
+  },
+  {
+   "qid": "4a9d6bd9-fcbb-45ee-a95f-3fec1b8de314",
+   "status": "match",
+   "ms": 2.27
+  },
+  {
+   "qid": "e3f2bf68-1e45-4cdf-851f-8bf9a8a1c8a7",
+   "status": "match",
+   "ms": 1.86
+  },
+  {
+   "qid": "a6e41c65-e65f-4bc7-a3ef-a80a0ce2bbfa",
+   "status": "match",
+   "ms": 3.0
+  },
+  {
+   "qid": "bbc1ee55-528b-4bc3-9e8a-6b5fa0377c93",
+   "status": "match",
+   "ms": 2.04
+  },
+  {
+   "qid": "b3235e14-99b4-49bf-8d9e-d69c33d3fca0",
+   "status": "match",
+   "ms": 8.03
+  },
+  {
+   "qid": "110eb4c3-c692-4ac4-9e00-9e1381e99e1c",
+   "status": "match",
+   "ms": 5.42
+  },
+  {
+   "qid": "be44226e-0ce6-4b9d-8638-aa24d63d4531",
+   "status": "match",
+   "ms": 7.25
+  },
+  {
+   "qid": "ca5940f8-4b39-4c54-b9da-79b108c0163c",
+   "status": "match",
+   "ms": 2.26
+  },
+  {
+   "qid": "7e8a54df-6d96-47f4-b988-7e784bb18572",
+   "status": "match",
+   "ms": 2.61
+  },
+  {
+   "qid": "1112cd83-cc47-4b29-a890-268b3ec54fe3",
+   "status": "match",
+   "ms": 2.45
+  },
+  {
+   "qid": "6a90777b-5fad-4361-acb4-c46f3bfd5794",
+   "status": "match",
+   "ms": 4.17
+  },
+  {
+   "qid": "6888fb15-f155-4820-9f9a-0740f3fda88d",
+   "status": "match",
+   "ms": 2.52
+  },
+  {
+   "qid": "12a7f822-9177-435e-a36d-ec7f76a462c6",
+   "status": "match",
+   "ms": 65.24
+  },
+  {
+   "qid": "ca5ab01f-8f64-48bc-b703-11dc21d93a9f",
+   "status": "match",
+   "ms": 3.16
+  },
+  {
+   "qid": "326dcba2-8057-4f17-a749-268078571f43",
+   "status": "match",
+   "ms": 3.01
+  },
+  {
+   "qid": "0bfb0a41-cbdd-402e-bcdb-7938893973e9",
+   "status": "match",
+   "ms": 7.48
+  },
+  {
+   "qid": "0da94da2-5d51-43b0-a8d9-2c13a695176a",
+   "status": "match",
+   "ms": 3.96
+  },
+  {
+   "qid": "60a5f1b8-09e1-4c2e-b667-ea078a4fe937",
+   "status": "match",
+   "ms": 10.61
+  },
+  {
+   "qid": "8a908fe9-d69f-4a23-82a0-ec221116df52",
+   "status": "match",
+   "ms": 6.17
+  },
+  {
+   "qid": "8672e6ed-73e8-4ff6-bd7c-262f194a623d",
+   "status": "match",
+   "ms": 3.72
+  },
+  {
+   "qid": "176961be-3e12-4254-a167-e62e30a25e56",
+   "status": "match",
+   "ms": 5.44
+  },
+  {
+   "qid": "f825ccbb-f67b-41a7-9d39-c65cd4e5876f",
+   "status": "match",
+   "ms": 41.4
+  },
+  {
+   "qid": "5b0dc615-e676-4603-bf00-86c9a446bdb1",
+   "status": "match",
+   "ms": 9.99
+  },
+  {
+   "qid": "77433ace-0f56-420d-bb55-7b5ea90f9dc0",
+   "status": "match",
+   "ms": 2.14
+  },
+  {
+   "qid": "96775e2e-7f2b-46b8-af84-a9e489e46072",
+   "status": "match",
+   "ms": 2.17
+  },
+  {
+   "qid": "39583118-e09c-4862-8712-fa44983386e5",
+   "status": "match",
+   "ms": 15.63
+  },
+  {
+   "qid": "e40876f0-0191-4d81-9de4-878564c7983e",
+   "status": "match",
+   "ms": 38.6
+  },
+  {
+   "qid": "1e96876f-cd9a-4031-9f7d-e8a7d341a8e0",
+   "status": "match",
+   "ms": 4.45
+  },
+  {
+   "qid": "dd71c7fc-c4a9-46a6-a262-b531b016baff",
+   "status": "match",
+   "ms": 3.15
+  },
+  {
+   "qid": "dee807d3-4950-4fad-a7a7-10daaeb1d299",
+   "status": "match",
+   "ms": 8.6
+  },
+  {
+   "qid": "b9c5ef09-b8e8-4f9e-b090-3ab374312f66",
+   "status": "match",
+   "ms": 2.55
+  },
+  {
+   "qid": "0e78c2ff-875f-4ac0-88a3-cf7ceab0dec2",
+   "status": "match",
+   "ms": 7.71
+  },
+  {
+   "qid": "36b9df76-ecbb-4b1e-af87-cb0107379e7f",
+   "status": "match",
+   "ms": 7.6
+  },
+  {
+   "qid": "8f864053-f6f8-4bc8-9b5b-bce2fa915abc",
+   "status": "match",
+   "ms": 7.23
+  },
+  {
+   "qid": "793d39b0-6b46-48a1-8aef-aefa252a64a2",
+   "status": "match",
+   "ms": 2.96
+  },
+  {
+   "qid": "aa219cbf-2a9e-49e9-aebf-038aa8496e7a",
+   "status": "match",
+   "ms": 10.08
+  },
+  {
+   "qid": "35c87df9-0418-4574-a7ec-4ecbb1b1ed7c",
+   "status": "match",
+   "ms": 3.48
+  },
+  {
+   "qid": "3d679949-de8d-4429-a6da-1ee8e3c1e701",
+   "status": "match",
+   "ms": 4.81
+  },
+  {
+   "qid": "dcf6f2ac-7916-47e2-bd1d-ad530dcafc86",
+   "status": "match",
+   "ms": 10.21
+  },
+  {
+   "qid": "c41a19d4-95f2-4668-bbe9-e0b528b27eed",
+   "status": "match",
+   "ms": 2.67
+  },
+  {
+   "qid": "8755338c-31bc-4a88-a729-751d50f43b3f",
+   "status": "match",
+   "ms": 10.18
+  },
+  {
+   "qid": "875e72cf-3643-4dd5-a5f7-03f95d700d1c",
+   "status": "match",
+   "ms": 3.2
+  },
+  {
+   "qid": "8adcc9bf-513b-4b01-b2b7-e0bb11268883",
+   "status": "match",
+   "ms": 3.63
+  },
+  {
+   "qid": "3273de86-a1a7-4ec1-bb1e-7f2b5f06ab31",
+   "status": "match",
+   "ms": 9.07
+  },
+  {
+   "qid": "c82feac7-d2dc-4bea-97b4-11b498c6f96d",
+   "status": "match",
+   "ms": 3.32
+  },
+  {
+   "qid": "3e9e6064-908c-4535-93ad-9fc6ddbeec43",
+   "status": "match",
+   "ms": 3.77
+  },
+  {
+   "qid": "ec713ad6-915f-49fb-a485-cac62a4306d9",
+   "status": "match",
+   "ms": 4.67
+  },
+  {
+   "qid": "c5dc5f5e-68d1-497e-9d38-05e52d0b00fb",
+   "status": "match",
+   "ms": 2.79
+  },
+  {
+   "qid": "96313a4a-75b5-44af-a4f2-4e333edfd36c",
+   "status": "match",
+   "ms": 9.79
+  },
+  {
+   "qid": "56478a07-d4c1-4e61-a49f-4d18ea7735cb",
+   "status": "match",
+   "ms": 3.63
+  },
+  {
+   "qid": "9463bb29-dac8-443e-936a-0a5595badf78",
+   "status": "match",
+   "ms": 83.51
+  },
+  {
+   "qid": "2ce37ae6-7021-485d-8469-84c4af112e77",
+   "status": "match",
+   "ms": 11.2
+  },
+  {
+   "qid": "0cc2d1f0-be7b-4a38-a06e-102d0debdd99",
+   "status": "match",
+   "ms": 2.7
+  },
+  {
+   "qid": "b14b1a53-19a7-427e-8896-7bbf25406a6c",
+   "status": "match",
+   "ms": 1.62
+  },
+  {
+   "qid": "e39188d9-4d60-4a37-a9e0-d03518e5e20a",
+   "status": "match",
+   "ms": 62.19
+  },
+  {
+   "qid": "cff30cb5-5723-4f52-8645-d83eccc707d6",
+   "status": "match",
+   "ms": 43.54
+  },
+  {
+   "qid": "f36317b6-a582-4843-8599-e7ff4a8bcc48",
+   "status": "match",
+   "ms": 4.98
+  },
+  {
+   "qid": "7dc85f40-87e2-4b1d-bbcc-987a8f2fd9b5",
+   "status": "match",
+   "ms": 9.11
+  },
+  {
+   "qid": "7dd7f1e5-b41c-4b28-846e-5bf8b91370d7",
+   "status": "match",
+   "ms": 4.37
+  },
+  {
+   "qid": "f0950157-8ee8-447c-83b7-f08f263799fd",
+   "status": "match",
+   "ms": 10.12
+  },
+  {
+   "qid": "7979db49-8539-4c86-9acf-5a30679696e9",
+   "status": "match",
+   "ms": 6.64
+  },
+  {
+   "qid": "e3cf221a-5cc5-4cec-b780-f78ad821e152",
+   "status": "match",
+   "ms": 10.83
+  },
+  {
+   "qid": "347b00be-3a36-43cf-a853-a16a0016f9a3",
+   "status": "match",
+   "ms": 3.72
+  },
+  {
+   "qid": "9dd39cf9-2d27-40c3-bcc6-b5ced818ff59",
+   "status": "match",
+   "ms": 3.49
+  },
+  {
+   "qid": "a3af7beb-803a-41bc-b032-5a0abd34cb85",
+   "status": "match",
+   "ms": 2.87
+  },
+  {
+   "qid": "ab4b3364-ddbd-4b19-a2b4-b309349ae047",
+   "status": "match",
+   "ms": 3.17
+  },
+  {
+   "qid": "4760d85a-ff57-4be7-92d2-99ad65f4f53c",
+   "status": "match",
+   "ms": 3.28
+  },
+  {
+   "qid": "0108109d-2e4d-4719-a6af-a13ff1292010",
+   "status": "match",
+   "ms": 3.66
+  },
+  {
+   "qid": "6d34ada8-6241-4cf0-9ec8-bf5d06549583",
+   "status": "match",
+   "ms": 6.54
+  },
+  {
+   "qid": "84d12938-1c6c-4268-a5d3-d10ddda231f4",
+   "status": "match",
+   "ms": 5.6
+  },
+  {
+   "qid": "2b0d3dcc-1842-4410-aa70-74712907eb34",
+   "status": "match",
+   "ms": 10.64
+  },
+  {
+   "qid": "c41220e8-71cb-4361-8671-e2974494364f",
+   "status": "match",
+   "ms": 4.18
+  },
+  {
+   "qid": "e17375b6-af03-4866-8d42-6e824098acbd",
+   "status": "match",
+   "ms": 4.14
+  },
+  {
+   "qid": "dcfd6e27-da6c-404e-abf6-7be9a7f9f573",
+   "status": "match",
+   "ms": 5.86
+  },
+  {
+   "qid": "f95bd793-a03e-4889-8a4b-2d87775b2f7f",
+   "status": "match",
+   "ms": 3.9
+  },
+  {
+   "qid": "b023bea6-7bc6-4785-9d24-f3cb296aebb9",
+   "status": "match",
+   "ms": 2.93
+  },
+  {
+   "qid": "30f2712a-db80-48bc-9819-7503ee04a122",
+   "status": "match",
+   "ms": 2.85
+  },
+  {
+   "qid": "3b235741-4930-43c3-9b66-9676df194188",
+   "status": "match",
+   "ms": 19.8
+  },
+  {
+   "qid": "8bb41372-4a2d-465e-8a28-103a159b702f",
+   "status": "match",
+   "ms": 5.41
+  },
+  {
+   "qid": "e565045a-4823-4b9a-ab58-3f0995e2ce56",
+   "status": "match",
+   "ms": 2.91
+  },
+  {
+   "qid": "207d7f3c-20b6-47cb-a7cd-b7b601ee5397",
+   "status": "match",
+   "ms": 3.86
+  },
+  {
+   "qid": "cf9c5d69-1dc0-4cea-a312-e3bb6efa5a64",
+   "status": "match",
+   "ms": 2.77
+  },
+  {
+   "qid": "c59e9f77-9354-49e3-957c-3e023eb87b6c",
+   "status": "match",
+   "ms": 2.73
+  },
+  {
+   "qid": "f5ad7999-0ef0-48d1-8fd5-0abff4316927",
+   "status": "match",
+   "ms": 10.29
+  },
+  {
+   "qid": "10d74e82-a5d8-489a-99af-5e36c83073c4",
+   "status": "match",
+   "ms": 7.12
+  },
+  {
+   "qid": "6ae20ffc-ea3e-4016-b23b-f5ef993a143d",
+   "status": "match",
+   "ms": 6.77
+  },
+  {
+   "qid": "c8f31910-1dae-4962-9be0-fc5b9cdd45fa",
+   "status": "match",
+   "ms": 3.97
+  },
+  {
+   "qid": "769ea215-8d10-456b-8a03-7b7baa8cb342",
+   "status": "match",
+   "ms": 5.88
+  },
+  {
+   "qid": "5de23824-9382-4dea-8292-92065688b8e9",
+   "status": "match",
+   "ms": 10.95
+  },
+  {
+   "qid": "dd1c9715-d580-4c63-b929-9aa1f913ac86",
+   "status": "match",
+   "ms": 4.36
+  },
+  {
+   "qid": "368bde79-3826-436e-ba45-45ba067deea8",
+   "status": "match",
+   "ms": 2.92
+  },
+  {
+   "qid": "94a73b37-7e11-4b26-ab7f-cfcd5719aade",
+   "status": "match",
+   "ms": 6.09
+  },
+  {
+   "qid": "71da344b-a0e3-4866-8274-b47009ca35fc",
+   "status": "match",
+   "ms": 3.88
+  },
+  {
+   "qid": "1bdef171-1f79-4e70-860f-abc154f8baa9",
+   "status": "match",
+   "ms": 11.99
+  },
+  {
+   "qid": "2817af09-4399-4db4-afdc-ed8abb314858",
+   "status": "match",
+   "ms": 10.19
+  },
+  {
+   "qid": "722fc123-4ef7-4b83-b38f-18ea2d45c0d7",
+   "status": "match",
+   "ms": 3.86
+  },
+  {
+   "qid": "fa166d06-6c80-41e6-b208-cb8f4e28140a",
+   "status": "match",
+   "ms": 7.67
+  },
+  {
+   "qid": "74957e3f-5311-4798-bd29-4748cebcec8a",
+   "status": "match",
+   "ms": 4.66
+  },
+  {
+   "qid": "f4282866-a897-4c9a-b7e5-ab822822a3be",
+   "status": "match",
+   "ms": 5.78
+  },
+  {
+   "qid": "8bbeb5b7-9295-4175-b78e-054e99ca7767",
+   "status": "match",
+   "ms": 4.12
+  },
+  {
+   "qid": "4341d8e4-1436-4928-beec-191e3d3da669",
+   "status": "match",
+   "ms": 70.35
+  },
+  {
+   "qid": "c5fd47f1-ad30-42d6-94ed-5e603c53eb2a",
+   "status": "match",
+   "ms": 3.98
+  },
+  {
+   "qid": "fc41dc23-f991-40e1-b156-625c18fc48a5",
+   "status": "match",
+   "ms": 3.39
+  },
+  {
+   "qid": "6a4e7878-8a92-4d4a-b1b3-03f74c85ce38",
+   "status": "match",
+   "ms": 2.56
+  },
+  {
+   "qid": "75487975-4100-4ed0-bc1b-c5dde0bcf230",
+   "status": "match",
+   "ms": 2.82
+  },
+  {
+   "qid": "3d55452a-465f-4b90-8e4b-f08a7cf966f8",
+   "status": "match",
+   "ms": 51.68
+  },
+  {
+   "qid": "9e71801c-1083-4ce9-b96f-91978e4547b2",
+   "status": "match",
+   "ms": 2.63
+  },
+  {
+   "qid": "dd7d356f-2fd1-457e-9801-5daeca175cbf",
+   "status": "match",
+   "ms": 3.41
+  },
+  {
+   "qid": "1ccf031e-cd10-4993-9281-8c0ed53afb51",
+   "status": "match",
+   "ms": 3.62
+  },
+  {
+   "qid": "d28e737f-8396-4a61-b4fa-46a1cb785e2c",
+   "status": "match",
+   "ms": 20.93
+  },
+  {
+   "qid": "d3af8686-338a-47cb-b886-9b5744063432",
+   "status": "match",
+   "ms": 6.22
+  },
+  {
+   "qid": "0035a8ec-c55b-47a5-9429-ca74b117f86f",
+   "status": "match",
+   "ms": 12.2
+  },
+  {
+   "qid": "ea1ef42a-6e3f-48e7-a815-c5921fc7f53f",
+   "status": "match",
+   "ms": 3.07
+  },
+  {
+   "qid": "06ff52f2-e056-41a1-9349-0f9b0315f9fd",
+   "status": "match",
+   "ms": 3.92
+  },
+  {
+   "qid": "551ae641-2f37-423d-a682-0d06719b74df",
+   "status": "match",
+   "ms": 4.0
+  },
+  {
+   "qid": "757192d8-8957-491a-b908-ae8b92dfa812",
+   "status": "match",
+   "ms": 3.86
+  },
+  {
+   "qid": "31de122b-70a2-492e-8d8f-f9494801a798",
+   "status": "match",
+   "ms": 3.82
+  },
+  {
+   "qid": "e9123579-c4c2-4768-b125-de247ff47ecf",
+   "status": "match",
+   "ms": 3.4
+  },
+  {
+   "qid": "112ed42f-cf08-4f5d-8c82-4767df9035ec",
+   "status": "match",
+   "ms": 3.95
+  },
+  {
+   "qid": "2ed382b8-2a28-4c95-b467-dde2083a4e76",
+   "status": "match",
+   "ms": 3.47
+  },
+  {
+   "qid": "c65d78a8-1614-4863-be45-49fd653098a1",
+   "status": "match",
+   "ms": 11.08
+  },
+  {
+   "qid": "da367e1e-ff15-443d-9e3e-f88f9c887854",
+   "status": "match",
+   "ms": 14.1
+  },
+  {
+   "qid": "f15bd0fd-c218-44fc-9b9d-a2f0c9d9d0bf",
+   "status": "match",
+   "ms": 9.53
+  },
+  {
+   "qid": "2015614e-3893-4c2f-9cac-7e14edf3fa05",
+   "status": "match",
+   "ms": 3.34
+  },
+  {
+   "qid": "6f517796-d8af-4caa-a6da-300ff91d9dfb",
+   "status": "match",
+   "ms": 3.75
+  },
+  {
+   "qid": "a4b1e84e-4e03-49bd-8b3d-92c69f079dc1",
+   "status": "match",
+   "ms": 3.65
+  },
+  {
+   "qid": "82126fe1-62c6-41b6-895a-78e35b803e70",
+   "status": "match",
+   "ms": 3.64
+  },
+  {
+   "qid": "e6a0701a-a70e-4670-9d5f-db9de0486986",
+   "status": "match",
+   "ms": 1.69
+  },
+  {
+   "qid": "d9b33125-8ab6-4e0c-8609-e37d41d367e7",
+   "status": "match",
+   "ms": 3.04
+  },
+  {
+   "qid": "fa1aad77-5c18-4cad-95f1-efa31f2e3d9f",
+   "status": "match",
+   "ms": 69.46
+  },
+  {
+   "qid": "f23c22ab-5ccf-4d00-a23d-b4cdf621df2c",
+   "status": "match",
+   "ms": 2.92
+  },
+  {
+   "qid": "bb29b8f9-3ca2-441a-8072-65864b38e8cd",
+   "status": "match",
+   "ms": 2.08
+  },
+  {
+   "qid": "54ebd630-30f2-4da4-997c-02a9d37ad463",
+   "status": "match",
+   "ms": 68.98
+  },
+  {
+   "qid": "613c3cf2-bf94-494a-a46a-06034c68f052",
+   "status": "match",
+   "ms": 9.11
+  },
+  {
+   "qid": "23b251e2-4da0-49da-9905-4ec40f6fac87",
+   "status": "match",
+   "ms": 15.85
+  },
+  {
+   "qid": "2230d9b2-2c07-4d05-acba-8e594d790ff8",
+   "status": "match",
+   "ms": 16.77
+  },
+  {
+   "qid": "67866ef6-da98-4689-b70f-57b6c86111bc",
+   "status": "match",
+   "ms": 7.86
+  },
+  {
+   "qid": "49037d3b-0640-417a-a12a-39dfa4f51406",
+   "status": "match",
+   "ms": 4.75
+  },
+  {
+   "qid": "ff75ccbf-df97-4172-8bee-cf539d44b8f1",
+   "status": "match",
+   "ms": 3.39
+  },
+  {
+   "qid": "f1f8601e-1a17-49e1-99c7-d5dffe1b2fac",
+   "status": "match",
+   "ms": 4.8
+  },
+  {
+   "qid": "cb182e51-a406-416c-adca-7d071c71727e",
+   "status": "match",
+   "ms": 81.18
+  },
+  {
+   "qid": "0773f12e-6c40-470e-a221-b9216387c76c",
+   "status": "match",
+   "ms": 3.8
+  },
+  {
+   "qid": "ef119b8c-e442-4086-b8c5-dda9ee5a61e6",
+   "status": "match",
+   "ms": 3.28
+  },
+  {
+   "qid": "b9d69ffb-3608-452e-97c9-feda61c06024",
+   "status": "match",
+   "ms": 3.53
+  },
+  {
+   "qid": "1a67d9a3-785b-48a1-bf49-a637d42dde78",
+   "status": "match",
+   "ms": 2.28
+  },
+  {
+   "qid": "5d5a1832-e1dc-4491-8343-5ef9c66bee41",
+   "status": "match",
+   "ms": 3.12
+  },
+  {
+   "qid": "ab1720b7-a2f9-4e62-905b-f971b2add39c",
+   "status": "match",
+   "ms": 25.72
+  },
+  {
+   "qid": "acec8b03-e286-4b79-9192-5bcda301b94a",
+   "status": "match",
+   "ms": 49.09
+  },
+  {
+   "qid": "460e4bd4-f2ae-4ad9-a43a-4123bfef5179",
+   "status": "match",
+   "ms": 3.24
+  }
+ ],
+ "generated": {
+  "seed0": [
+   {
+    "qid": "6817eedb-cb5f-4c62-b652-2cd058f138b5",
+    "query": "MATCH (o:Organization)-[:basedIn]->(l:Location) WHERE o.name = \"Night's Watch\" RETURN count(l)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.57
+   },
+   {
+    "qid": "058d1185-51b4-4006-b0b3-2df5f824c594",
+    "query": "MATCH (c:Character)-[:hasMother]->(m:Character)-[:hasSpouse]->(s:Character {name: 'Stripe Heeler'}) RETURN DISTINCT c.gender",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.75
+   },
+   {
+    "qid": "c540c788-57c0-42a0-add0-498688baf958",
+    "query": "MATCH (c1:Character)-[:hasStudent]->(c2:Character), (c3:Character)-[:hasStudent]->(c2:Character) WHERE c3.name = 'Xuanzang' RETURN c1.name, c1.birth_name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 4.02
+   },
+   {
+    "qid": "722fc123-4ef7-4b83-b38f-18ea2d45c0d7",
+    "query": "MATCH (c:Character)-[:diedIn]->(l:Location {name: 'Highgarden'}), (c)-[:hasSpouse]->(s:Character {name: 'Luthor Tyrell'}) RETURN c.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.2
+   },
+   {
+    "qid": "cac64b27-c60f-40fa-a445-6ee4c0439748",
+    "query": "MATCH (c:Character)-[:fromUniverse]->(f:FictionalUniverse) WHERE f.name = 'Future Diary' OPTIONAL MATCH (killer:Character)-[:killedBy]->(c) RETURN c.name, COUNT(killer)",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 3.0,
+    "rows": 0
+   },
+   {
+    "qid": "3a7dd820-8f67-4e4b-b103-3d812542f468",
+    "query": "MATCH (c:Character) WHERE (c)-[:memberOf]->(:Organization {name: 'Hellfire Club'}) OR (c)-[:hasFather]->(:Character {name: 'Jacob Shaw'}) RETURN count(DISTINCT c.name)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 116.32
+   },
+   {
+    "qid": "d28e737f-8396-4a61-b4fa-46a1cb785e2c",
+    "query": "MATCH (c:Character)-[:hasSpouse]->(:Character) RETURN DISTINCT c.creator",
+    "gql_core": true,
+    "status": "match",
+    "ms": 13.37
+   },
+   {
+    "qid": "aa219cbf-2a9e-49e9-aebf-038aa8496e7a",
+    "query": "MATCH (c1:Character)-[:hasSpouse]->(c2:Character) WHERE c2.name = 'Mystique' RETURN c1.name, c1.occupation",
+    "gql_core": true,
+    "status": "match",
+    "ms": 55.44
+   },
+   {
+    "qid": "207d7f3c-20b6-47cb-a7cd-b7b601ee5397",
+    "query": "MATCH (father:Character)-[:hasFather]->(rhaelle:Character {name: 'Rhaelle Targaryen'}), (father)-[:hasFather]->(shaera:Character {name: 'Shaera Targaryen'}) RETURN father.name, father.country_of_citizenship",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 52.91,
+    "rows": 0
+   },
+   {
+    "qid": "9463bb29-dac8-443e-936a-0a5595badf78",
+    "query": "MATCH (c:Character)-[:hasFather]->(:Character {name: 'Rhaenys Targaryen'}) RETURN count(DISTINCT c) UNION ALL MATCH (c:Character)-[:hasSpouse]->(:Character {name: 'Elia Martell'}) RETURN count(DISTINCT c)",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 21.38,
+    "rows": 2
+   },
+   {
+    "qid": "146e59c8-f352-4106-95c3-0f4a58817b00",
+    "query": "MATCH (killer:Character)-[:killedBy]->(child:Character)-[:hasFather]->(rhaegar:Character {name: \"Rhaegar Targaryen\"}) RETURN killer.name, count(DISTINCT child)",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 3.0,
+    "rows": 3
+   },
+   {
+    "qid": "799cd3a0-0b73-4b59-a36f-373f5c5b65e4",
+    "query": "MATCH (c:Character)-[:diedIn]->(l:Location) WHERE (c)-[:fromUniverse]->(:FictionalUniverse {name: \"World of Ice and Fire\"}) RETURN l.name, count(c)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 36.09
+   },
+   {
+    "qid": "c8448d31-e132-44c3-b70a-40b43b1254a0",
+    "query": "MATCH (c:Character)-[:hasStudent]->(s:Character)-[:hasSpouse]->(m:Character) WHERE m.name = 'Milla Donovan' RETURN c.name, c.gender",
+    "gql_core": true,
+    "status": "match",
+    "ms": 3.32
+   },
+   {
+    "qid": "cacc052e-1269-4cd6-aaee-090ccfe0df00",
+    "query": "MATCH (c:Character)-[:memberOf]->(o:Organization {name: 'Lethal Legion'}) OPTIONAL MATCH (mother:Character)-[:hasMother]->(child:Character) WHERE mother.name = c.name RETURN c.name, count(child)",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 4.1,
+    "rows": 8
+   },
+   {
+    "qid": "6ae20ffc-ea3e-4016-b23b-f5ef993a143d",
+    "query": "MATCH (c1:Character)-[:hasStudent]->(c2:Character)-[:killedBy]->(c1) RETURN c1.name, c1.occupation",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 41.88,
+    "rows": 2
+   },
+   {
+    "qid": "8bb41372-4a2d-465e-8a28-103a159b702f",
+    "query": "MATCH (c:Character)-[:memberOf]->(o:Organization {name: 'Defenders'}) OPTIONAL MATCH (c)<-[:hasStudent]-(s:Character) RETURN c.name, count(s)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 4.56
+   },
+   {
+    "qid": "75487975-4100-4ed0-bc1b-c5dde0bcf230",
+    "query": "MATCH (killer:Character)-[:killedBy]->(victim:Character {name: 'Joffrey Baratheon'}), (spouse:Character {name: 'Lysa Arryn'})-[:hasSpouse]->(killer) RETURN DISTINCT killer.name",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 2.67,
+    "rows": 0
+   },
+   {
+    "qid": "5d204b48-5ce0-4d51-a664-bd868789bce2",
+    "query": "MATCH (c:Character)-[:memberOf]->(o:Organization), (mother:Character)-[:hasMother]->(c:Character) WHERE o.name = 'X-Men' AND mother.name = 'Wolfsbane' RETURN c.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 3.27
+   },
+   {
+    "qid": "241a4e0f-7836-4ad8-8a24-d3222826017e",
+    "query": "MATCH (c:Character) WHERE EXISTS((c)-[:diedIn]->(:Location{name:'Westeros'})) OR EXISTS((c)-[:hasMother]->(:Character{name:'Melessa Tarly'})) RETURN c.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 738.55
+   },
+   {
+    "qid": "e6a0701a-a70e-4670-9d5f-db9de0486986",
+    "query": "MATCH (ladyHe:Character {name: \"Lady He\"})-[:hasSpouse]->(spouse:Character)-[:hasMother]->(mother:Character) RETURN mother.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.9
+   },
+   {
+    "qid": "2230d9b2-2c07-4d05-acba-8e594d790ff8",
+    "query": "MATCH (c1:Character)-[:hasSpouse]->(c2:Character), (c1)-[:killedBy]->(c2) RETURN DISTINCT c1.creator",
+    "gql_core": true,
+    "status": "match",
+    "ms": 10.44
+   },
+   {
+    "qid": "abf91710-d1c6-4b3e-9c9d-6d049ed4a591",
+    "query": "MATCH (c:Character)-[:bornIn]->(l:Location)<-[:diedIn]-(c) RETURN DISTINCT c.creator",
+    "gql_core": true,
+    "status": "match",
+    "ms": 10.02
+   },
+   {
+    "qid": "d50ae51c-c3d5-4d8d-859c-26333de681ac",
+    "query": "MATCH (o:Organization {name: \"Brotherhood Without Banners\"})<-[:memberOf]-(c:Character)-[:diedIn]->(l:Location) RETURN count(DISTINCT l.name)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 3.44
+   },
+   {
+    "qid": "d5554f22-cf6d-4219-ac4f-e1fd3e2b2ca9",
+    "query": "MATCH (father:Character {name: 'Li Jing'})<-[:hasFather]-(child:Character) OPTIONAL MATCH (child)-[:hasStudent*0..]->(teacher:Character) RETURN child.name, count(DISTINCT teacher)",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 17.1,
+    "rows": 3
+   },
+   {
+    "qid": "551ae641-2f37-423d-a682-0d06719b74df",
+    "query": "MATCH (c:Character)-[:bornIn]->(l:Location {name: 'Oldtown'}), (c)-[:hasMother]->(m:Character {name: 'Rhea Florent'}) RETURN c.name, c.gender",
+    "gql_core": true,
+    "status": "match",
+    "ms": 5.49
+   },
+   {
+    "qid": "2ed382b8-2a28-4c95-b467-dde2083a4e76",
+    "query": "MATCH (c:Character)-[:memberOf]->(o:Organization) WHERE c.name IN ['The Assembly of Evil'] RETURN count(DISTINCT o.name)",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 11.72,
+    "rows": 1
+   },
+   {
+    "qid": "b023bea6-7bc6-4785-9d24-f3cb296aebb9",
+    "query": "MATCH (c:Character)-[:bornIn]->(l:Location)<-[:diedIn]-(c) RETURN DISTINCT l.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 9.98
+   },
+   {
+    "qid": "1112cd83-cc47-4b29-a890-268b3ec54fe3",
+    "query": "MATCH (c:Character)-[:bornIn]->(l:Location {name: 'Riverrun'}) OPTIONAL MATCH (c)-[:killedBy]->(victim:Character) RETURN c.name, count(victim)",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 4.26,
+    "rows": 6
+   },
+   {
+    "qid": "5287e50c-c999-431d-bde8-d4db88be889a",
+    "query": "MATCH (c:Character)-[:hasSpouse]->(s:Character {name: 'Mystique'}) RETURN c.name, c.creator",
+    "gql_core": true,
+    "status": "match",
+    "ms": 52.87
+   },
+   {
+    "qid": "6a90777b-5fad-4361-acb4-c46f3bfd5794",
+    "query": "MATCH (killer:Character)-[:killedBy]->(victim:Character) WHERE victim.name = 'Lü Xiang' RETURN killer.name",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 50.13,
+    "rows": 0
+   }
+  ],
+  "seed1": [
+   {
+    "qid": "27622291-d50f-4c03-acb7-efe14589e888",
+    "query": "MATCH (c:Character)-[:hasStudent]->(s:Character)-[:bornIn]->(l:Location) WHERE l.name = 'Mount Huaguo' RETURN DISTINCT c.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 3.81
+   },
+   {
+    "qid": "d76a50ab-f1e8-4fd9-832c-75cd330ac46e",
+    "query": "MATCH (c:Character)-[:hasMother]->(:Character) RETURN DISTINCT c.birth_name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 15.94
+   },
+   {
+    "qid": "2a8cdda7-bc21-45d9-9b32-f21bf88d28d0",
+    "query": "MATCH (c:Character)-[:bornIn]->(l:Location)<-[:diedIn]-(c) RETURN count(DISTINCT c.creator)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 13.66
+   },
+   {
+    "qid": "870b56dd-f365-4912-aa30-a1a0c76703b0",
+    "query": "MATCH (father:Character {name: 'Ultimate Wolverine'})-[:hasFather]-(character:Character)-[:memberOf]->(organization:Organization) RETURN DISTINCT organization.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 6.59
+   },
+   {
+    "qid": "f1874a9f-a94e-477c-a929-ef5976cbb335",
+    "query": "MATCH (c1:Character)-[:hasSpouse]->(c2:Character) RETURN DISTINCT c1.name, c1.gender",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 43.68,
+    "rows": 2057
+   },
+   {
+    "qid": "3e9e6064-908c-4535-93ad-9fc6ddbeec43",
+    "query": "MATCH (c:Character)-[:memberOf]->(o:Organization {name: 'Maggia'}) OPTIONAL MATCH (c)-[:hasFather]->(child:Character) RETURN c.name, COUNT(child) AS numberOfChildren",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 4.31,
+    "rows": 7
+   },
+   {
+    "qid": "861b8658-aa79-4c5c-b0bf-a61d2a9f7562",
+    "query": "MATCH (p:Character {name: 'Petyr Baelish'})-[:hasSpouse]->(s:Character)<-[:killedBy]-(k:Character) RETURN k.name",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 2.79,
+    "rows": 1
+   },
+   {
+    "qid": "a3af7beb-803a-41bc-b032-5a0abd34cb85",
+    "query": "MATCH (o:Organization {name: \"Night's Watch\"})<-[:memberOf]-(c:Character)-[:bornIn]->(l:Location) RETURN l.name, count(c)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 3.69
+   },
+   {
+    "qid": "d9e3b160-a3fa-4da1-9ee0-335f69ed384d",
+    "query": "MATCH (killer:Character)-[:killedBy]->(:Character) WHERE NOT 'terrorist' IN killer.occupation RETURN DISTINCT killer.name",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 62.09,
+    "rows": 470
+   },
+   {
+    "qid": "b0694919-729f-43bf-899a-d7ee4d77684d",
+    "query": "MATCH (grandson:Character)-[:hasFather]->(father:Character)-[:hasFather]->(grandfather:Character {name: 'Cao Song'}) RETURN DISTINCT grandson.gender",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.29
+   },
+   {
+    "qid": "39b773ee-15d6-4eea-91e1-be8a562d86ad",
+    "query": "MATCH (c:Character)-[:memberOf]->(o:Organization {name: 'Brotherhood Without Banners'}), (c)-[:bornIn]->(l:Location) RETURN l.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 3.76
+   },
+   {
+    "qid": "d5f645b5-e479-4f25-864f-2a0a0a2b054c",
+    "query": "MATCH (c:Character)-[:memberOf]->(o:Organization) WHERE o.name = 'Midnight Sons' RETURN count(c)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.1
+   },
+   {
+    "qid": "acec8b03-e286-4b79-9192-5bcda301b94a",
+    "query": "MATCH (c:Character)-[:hasSpouse|memberOf]-(target) WHERE target.name = 'Shiklah' OR target.name = 'Mercs for Money' RETURN DISTINCT c.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 19.15
+   },
+   {
+    "qid": "84b90659-1ec7-43c8-92da-f1b8130a0bbd",
+    "query": "MATCH (s:Character)-[:hasStudent]->(student:Character)-[:hasSpouse]->(spouse:Character) WHERE s.name = 'Stick' RETURN spouse.name, spouse.country_of_citizenship",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.77
+   },
+   {
+    "qid": "14df2301-8fc2-4602-8ae4-924fc87e57df",
+    "query": "MATCH (o:Organization)-[:fromUniverse]->(fu:FictionalUniverse) WHERE o.name = 'Sinister Six' RETURN fu.name, fu.inception_year",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.35
+   },
+   {
+    "qid": "c59e9f77-9354-49e3-957c-3e023eb87b6c",
+    "query": "MATCH (c:Character)-[:hasMother]->(m:Character)-[:memberOf]->(o:Organization) WHERE o.name = 'Dark X-Men' RETURN c.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.45
+   },
+   {
+    "qid": "3b235741-4930-43c3-9b66-9676df194188",
+    "query": "MATCH (c:Character)-[:memberOf]->(:Organization) RETURN count(DISTINCT c.gender)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 5.21
+   },
+   {
+    "qid": "5d5a1832-e1dc-4491-8343-5ef9c66bee41",
+    "query": "MATCH (c:Character)-[:bornIn]->(l:Location {name: 'Riverrun'}), (c)-[:killedBy]->(k:Character {name: 'Petyr Baelish'}) RETURN c.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.99
+   },
+   {
+    "qid": "1dfdc19a-bcca-4ab8-a310-d7f7b3d42f23",
+    "query": "MATCH (killer:Character {name: 'Daenerys Targaryen'})<-[:killedBy]-(spouse:Character)-[:hasSpouse]-(character:Character) RETURN DISTINCT character.occupation",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 2.48,
+    "rows": 3
+   },
+   {
+    "qid": "176961be-3e12-4254-a167-e62e30a25e56",
+    "query": "MATCH (c:Character)-[:bornIn]->(l1:Location) WHERE l1.name = 'Riverrun' WITH c UNION MATCH (c:Character)-[:diedIn]->(l2:Location) WHERE l2.name = 'Winterfell' RETURN DISTINCT c.name",
+    "gql_core": false,
+    "status": "error",
+    "why": "RelateNativeError: syntax error: DifferentColumnsInUnion: cannot combine a UNION branch that returns results with one that does not"
+   },
+   {
+    "qid": "c8fdd8f6-bb90-4040-b37c-7583ae325d6e",
+    "query": "MATCH (c1:Character)-[:hasFather]->(c2:Character) RETURN DISTINCT c1.name",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 29.8,
+    "rows": 2276
+   },
+   {
+    "qid": "3838a30e-eaba-4b6a-8db7-ec1a64f46948",
+    "query": "MATCH (father:Character)-[:hasFather]->(child:Character)-[:fromUniverse]->(universe:FictionalUniverse) WHERE universe.name = 'Cthulhu Mythos' RETURN father.name, count(DISTINCT child)",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 2.56,
+    "rows": 5
+   },
+   {
+    "qid": "f4282866-a897-4c9a-b7e5-ab822822a3be",
+    "query": "MATCH (c:Character)-[:fromUniverse]->(fu:FictionalUniverse)<-[:fromUniverse]-(o:Organization) WHERE c.name = 'Infinity Watch' RETURN o.name",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 2153.03,
+    "rows": 0
+   },
+   {
+    "qid": "7d0dedcc-7d0f-4f4a-ba77-f009f64db515",
+    "query": "MATCH (s1:Character {name: 'Subhuti'}), (s2:Character {name: 'Xuanzang'}), (s1)-[:hasStudent]->(c:Character), (s2)-[:hasStudent]->(c) RETURN c.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 3.6
+   },
+   {
+    "qid": "d17121c1-6577-4d89-92f7-bc135c8099aa",
+    "query": "MATCH (mother:Character)-[:hasMother]->(defender:Character)-[:memberOf]->(org:Organization) WHERE org.name = 'Defenders' RETURN mother.name, count(DISTINCT defender)",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 5.26,
+    "rows": 2
+   },
+   {
+    "qid": "60a5f1b8-09e1-4c2e-b667-ea078a4fe937",
+    "query": "MATCH (mother:Character {name: 'Rhaella Targaryen'})<-[:hasMother]-(child:Character) OPTIONAL MATCH (child)<-[:hasFather]-(grandchild:Character) RETURN child.name, count(grandchild)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 10.68
+   },
+   {
+    "qid": "ea4bcc71-4a4a-4158-8620-489cab5d0d30",
+    "query": "MATCH (father:Character)<-[:hasFather]-(child:Character)-[:bornIn]->(location:Location) WHERE location.name = 'The Riverlands' RETURN DISTINCT father.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 3.41
+   },
+   {
+    "qid": "e40876f0-0191-4d81-9de4-878564c7983e",
+    "query": "MATCH (c:Character) WHERE (c)-[:diedIn]->(:Location{name:'Chang\\'an'}) OR (:Character{name:'Gu Yong'})-[:hasStudent]->(c) RETURN count(DISTINCT c.name)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 123.29
+   },
+   {
+    "qid": "71fd7826-a492-489b-b00e-cb3e02fd2db5",
+    "query": "MATCH (c:Character)-[:diedIn]->(l:Location)<-[:basedIn]-(o:Organization) WHERE c.name = 'Jon Snow' RETURN o.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 4.11
+   },
+   {
+    "qid": "12b5b729-8e97-48ea-b1f2-d2c406850b55",
+    "query": "MATCH (c:Character)-[:diedIn]->(l:Location {name: 'Chang\\'an'}) OPTIONAL MATCH (c)-[:hasStudent]->(s:Character) RETURN c.name, count(s)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 3.55
+   }
+  ]
+ }
+}

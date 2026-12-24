@@ -1,0 +1,2416 @@
+{
+ "store": "relate",
+ "graph": "politics",
+ "load": {
+  "nodes": 885188,
+  "edges": 1548416,
+  "seconds": 348.0
+ },
+ "gold": [
+  {
+   "qid": "91eff295-27fa-46fd-a6df-55e215a80132",
+   "status": "match",
+   "ms": 145.83
+  },
+  {
+   "qid": "169d33d5-a710-4842-bf02-788f2170f01c",
+   "status": "match",
+   "ms": 48.83
+  },
+  {
+   "qid": "02b43331-3a6f-4c24-a401-8599f935ca51",
+   "status": "match",
+   "ms": 1432.65
+  },
+  {
+   "qid": "9e07824b-5472-427a-aabc-31718f70e09d",
+   "status": "match",
+   "ms": 4.52
+  },
+  {
+   "qid": "bbf75145-a07d-4661-9abe-773710a7791c",
+   "status": "match",
+   "ms": 39.57
+  },
+  {
+   "qid": "c0f60a7a-998e-45f6-851e-a06c1ce86923",
+   "status": "match",
+   "ms": 67.47
+  },
+  {
+   "qid": "76be6464-7180-41d8-a0f6-a7e32bd38812",
+   "status": "match",
+   "ms": 3.55
+  },
+  {
+   "qid": "3a0a3a3e-8fce-45bf-93d6-bde3b8ac3c4e",
+   "status": "match",
+   "ms": 4.06
+  },
+  {
+   "qid": "10c3088c-31ff-40bb-94bf-497c537be815",
+   "status": "match",
+   "ms": 5.39
+  },
+  {
+   "qid": "0c6b199c-1cbb-46f0-8f12-0faa0c0d1e63",
+   "status": "match",
+   "ms": 3.84
+  },
+  {
+   "qid": "d96303ef-ddb7-446a-ad56-c0f572373d6f",
+   "status": "mismatch",
+   "ms": 15.42,
+   "rows": 631,
+   "tie_only": true
+  },
+  {
+   "qid": "ad7e2f9f-87a7-46f4-a927-dfd13f21a39e",
+   "status": "match",
+   "ms": 444.79
+  },
+  {
+   "qid": "5e8ad89e-6e97-43d3-9868-1d6a1e3dfb2e",
+   "status": "match",
+   "ms": 3.92
+  },
+  {
+   "qid": "da42119a-b035-494d-9cf2-fecfa425c97c",
+   "status": "match",
+   "ms": 770.55
+  },
+  {
+   "qid": "507f4d4a-10d6-4709-88c6-8210f069c986",
+   "status": "match",
+   "ms": 8.31
+  },
+  {
+   "qid": "2926b1b0-de1d-4e75-a598-32c24599ae81",
+   "status": "match",
+   "ms": 76.75
+  },
+  {
+   "qid": "2320b491-1a03-4a8d-81cb-e7bb96a1fe6c",
+   "status": "match",
+   "ms": 13.73
+  },
+  {
+   "qid": "233baac1-e36f-43a5-869c-7b8a906c9c9c",
+   "status": "match",
+   "ms": 10.03
+  },
+  {
+   "qid": "69f14a54-3a27-41d2-af32-6321978e5185",
+   "status": "match",
+   "ms": 263.23
+  },
+  {
+   "qid": "9e381b7b-0f7e-4b7a-8237-874ae460c470",
+   "status": "match",
+   "ms": 1.83
+  },
+  {
+   "qid": "847eef65-c9f8-4129-b81e-99e1acc957a3",
+   "status": "match",
+   "ms": 79.93
+  },
+  {
+   "qid": "8733482c-e077-45ce-bb3d-160a43ba2f04",
+   "status": "match",
+   "ms": 5.23
+  },
+  {
+   "qid": "eaae7d19-5d10-41d5-9818-096b5a88e80e",
+   "status": "match",
+   "ms": 9.3
+  },
+  {
+   "qid": "c82e1e94-9e2f-4da8-8145-b5a0f2b8bfb8",
+   "status": "match",
+   "ms": 41.13
+  },
+  {
+   "qid": "c1c9dc0b-8aab-4b27-9738-1001e899c332",
+   "status": "match",
+   "ms": 3.82
+  },
+  {
+   "qid": "b4583a9c-e0e9-4029-a4ac-35c1179adbde",
+   "status": "mismatch",
+   "ms": 14.06,
+   "rows": 185,
+   "tie_only": true
+  },
+  {
+   "qid": "e9a113e0-7949-4d88-a24e-91de03ea807b",
+   "status": "match",
+   "ms": 4.64
+  },
+  {
+   "qid": "11dbb45e-7776-46b2-a0a0-4fcd02a9d195",
+   "status": "match",
+   "ms": 2.15
+  },
+  {
+   "qid": "bfbdf7c7-e286-4afe-9398-a1d03a2c28af",
+   "status": "match",
+   "ms": 1.67
+  },
+  {
+   "qid": "ce9792c7-4710-45db-8631-ee33fd95f042",
+   "status": "match",
+   "ms": 43.29
+  },
+  {
+   "qid": "0a3b03f4-e985-4a00-a2a5-90421f1dcd01",
+   "status": "match",
+   "ms": 2.3
+  },
+  {
+   "qid": "f71dbe00-15a1-4e49-8c15-b8c6c4ab29a8",
+   "status": "match",
+   "ms": 3.88
+  },
+  {
+   "qid": "729eee27-ea19-4933-878a-4c389a21fa15",
+   "status": "match",
+   "ms": 1.58
+  },
+  {
+   "qid": "5dfb9d49-b152-4c83-a0ee-f31d252ab290",
+   "status": "match",
+   "ms": 7.01
+  },
+  {
+   "qid": "6647bc09-7b8f-497a-9931-f84268277c82",
+   "status": "match",
+   "ms": 7.11
+  },
+  {
+   "qid": "0351a09e-737f-4fed-a915-9ed6f7fc908c",
+   "status": "match",
+   "ms": 1.5
+  },
+  {
+   "qid": "5a46adc7-4531-4102-982e-823cbaa9939c",
+   "status": "match",
+   "ms": 10.12
+  },
+  {
+   "qid": "f1a5fdcd-6ef8-4039-9740-6623c3a8619f",
+   "status": "match",
+   "ms": 3.52
+  },
+  {
+   "qid": "4157c880-a169-43fb-92f7-dd9416ea14c5",
+   "status": "match",
+   "ms": 18.45
+  },
+  {
+   "qid": "446561f5-0570-4c96-982c-2ce6581e7f42",
+   "status": "match",
+   "ms": 4.16
+  },
+  {
+   "qid": "cde8ba74-63f4-4b54-8aea-3d982f5dd335",
+   "status": "match",
+   "ms": 2.36
+  },
+  {
+   "qid": "f5d567dd-7907-4202-b042-b607f534a453",
+   "status": "match",
+   "ms": 4.43
+  },
+  {
+   "qid": "c589985f-ef40-4bda-bb8d-44cdb335e531",
+   "status": "match",
+   "ms": 1.41
+  },
+  {
+   "qid": "8ecf34fe-ee65-4c97-9f12-980ed78ef03c",
+   "status": "match",
+   "ms": 630.22
+  },
+  {
+   "qid": "870a8ac1-73b6-4e60-8222-947a978d402b",
+   "status": "match",
+   "ms": 1.94
+  },
+  {
+   "qid": "1443c508-28e1-4a82-a313-13ef64d41983",
+   "status": "match",
+   "ms": 16.43
+  },
+  {
+   "qid": "cd5fa902-1c56-4706-8619-cf67cce9c50a",
+   "status": "match",
+   "ms": 51.81
+  },
+  {
+   "qid": "bbb3ec4d-67ec-4eb1-b522-533989ca71fd",
+   "status": "match",
+   "ms": 4.55
+  },
+  {
+   "qid": "1f60888e-f016-4634-b921-c7118df5503d",
+   "status": "match",
+   "ms": 10.04
+  },
+  {
+   "qid": "73700973-7bdf-4f27-b302-95ed01ce901d",
+   "status": "match",
+   "ms": 7.41
+  },
+  {
+   "qid": "33ea52f1-9a48-4cc8-a996-3a042d37e3ab",
+   "status": "match",
+   "ms": 14.45
+  },
+  {
+   "qid": "e224d8bb-377b-4ded-a2e1-ff77746bb3ce",
+   "status": "match",
+   "ms": 1.94
+  },
+  {
+   "qid": "1bee4ea5-91a7-4b67-b52b-740e1a8d08b4",
+   "status": "match",
+   "ms": 6.11
+  },
+  {
+   "qid": "89be43c3-a402-4279-9b90-b9041a225246",
+   "status": "match",
+   "ms": 3.75
+  },
+  {
+   "qid": "c3a34396-5364-42a7-be63-8b3701a1308f",
+   "status": "match",
+   "ms": 1.58
+  },
+  {
+   "qid": "f865d055-36c7-4065-a12d-7dce0803bb36",
+   "status": "match",
+   "ms": 18.46
+  },
+  {
+   "qid": "f145df08-cb8d-4cc0-9837-195de64aef9b",
+   "status": "match",
+   "ms": 2.13
+  },
+  {
+   "qid": "0a02eadf-2ba0-4cab-b762-5558d6dde695",
+   "status": "match",
+   "ms": 3.98
+  },
+  {
+   "qid": "11cbd36c-a6fa-4878-a7e9-84bb1d4dfcdb",
+   "status": "match",
+   "ms": 15.06
+  },
+  {
+   "qid": "97b9feb6-6e91-42cd-929b-60c89d4eec08",
+   "status": "match",
+   "ms": 2.79
+  },
+  {
+   "qid": "969393b3-f88a-4e16-ac19-1886c5c9b9b0",
+   "status": "match",
+   "ms": 2.15
+  },
+  {
+   "qid": "094a27ad-1d0f-4660-b367-dc836f2bcc70",
+   "status": "match",
+   "ms": 2.33
+  },
+  {
+   "qid": "f4b9b803-4378-4e40-a01f-a79ef631d092",
+   "status": "match",
+   "ms": 20.14
+  },
+  {
+   "qid": "19fe93bf-f586-464d-acd0-c050f57dc301",
+   "status": "match",
+   "ms": 3.47
+  },
+  {
+   "qid": "138a700e-2d19-49b5-8662-bc0b931a0466",
+   "status": "match",
+   "ms": 2.87
+  },
+  {
+   "qid": "5c806010-7c48-4102-a655-ca67fabcaf69",
+   "status": "match",
+   "ms": 8.81
+  },
+  {
+   "qid": "d09359ee-4716-4daf-97e0-1e5b30f92deb",
+   "status": "match",
+   "ms": 3.46
+  },
+  {
+   "qid": "a162784b-a2d9-46cc-b8f5-875cfc0205bb",
+   "status": "match",
+   "ms": 2.39
+  },
+  {
+   "qid": "4b55f3bc-18e7-4e65-8a92-401581d97d44",
+   "status": "match",
+   "ms": 2.31
+  },
+  {
+   "qid": "1e9df3d6-c943-44d1-b019-45e1d3903ca0",
+   "status": "match",
+   "ms": 9.7
+  },
+  {
+   "qid": "25bb2717-63ed-42f7-853e-12e615a76da1",
+   "status": "match",
+   "ms": 631.51
+  },
+  {
+   "qid": "8702956e-26c3-42c1-b94b-fe740615f6a7",
+   "status": "match",
+   "ms": 13.92
+  },
+  {
+   "qid": "0df01cfe-6dc3-47c7-8ed1-540d0ce23de0",
+   "status": "match",
+   "ms": 4.81
+  },
+  {
+   "qid": "da2cced2-3560-4ad2-acbf-a3711bbc7404",
+   "status": "match",
+   "ms": 69.83
+  },
+  {
+   "qid": "c0924264-997d-49c3-9815-c29235202db3",
+   "status": "match",
+   "ms": 43.46
+  },
+  {
+   "qid": "6a2c4f7b-0eea-4e9e-8d5c-cfa52db5b228",
+   "status": "match",
+   "ms": 4.35
+  },
+  {
+   "qid": "59d393c0-4a91-438b-9184-881771b36590",
+   "status": "match",
+   "ms": 51.56
+  },
+  {
+   "qid": "552b3ec8-33fc-4d70-b051-b3d931bac945",
+   "status": "match",
+   "ms": 2.16
+  },
+  {
+   "qid": "2856c3f3-453c-40ab-80ae-4218febe857b",
+   "status": "match",
+   "ms": 2.44
+  },
+  {
+   "qid": "71cff833-acfe-4a1e-8feb-5bfffb8b3624",
+   "status": "match",
+   "ms": 21.3
+  },
+  {
+   "qid": "e7ec2afb-dea4-45f2-a909-604cfba33830",
+   "status": "match",
+   "ms": 5.74
+  },
+  {
+   "qid": "e89adda9-aa7b-472b-9b78-3f1502166d2a",
+   "status": "match",
+   "ms": 2.87
+  },
+  {
+   "qid": "90ffbe0b-7bc3-4610-b71d-da06dcabc7a4",
+   "status": "match",
+   "ms": 5.03
+  },
+  {
+   "qid": "c5094d9a-bd69-4b4f-8c5b-45a6216ab86e",
+   "status": "match",
+   "ms": 3.04
+  },
+  {
+   "qid": "83d8eac7-92c9-49b7-95a5-c9b8b9b6ddb5",
+   "status": "match",
+   "ms": 14.09
+  },
+  {
+   "qid": "e02aabcf-8cb3-45bc-ad51-0a0bbada782b",
+   "status": "match",
+   "ms": 19.71
+  },
+  {
+   "qid": "f955c93f-d9cb-4466-978a-fabde988bbfa",
+   "status": "match",
+   "ms": 5.94
+  },
+  {
+   "qid": "40f9c59d-6b07-4418-8a57-834c100cb520",
+   "status": "match",
+   "ms": 1.75
+  },
+  {
+   "qid": "a3d7c6c3-11bc-446b-819b-bb42a573a4df",
+   "status": "match",
+   "ms": 1.62
+  },
+  {
+   "qid": "042fa3cf-862e-4abf-8a56-1c20ad56a9bb",
+   "status": "match",
+   "ms": 2.67
+  },
+  {
+   "qid": "9635610f-6bfd-458a-bf38-b4bd252de662",
+   "status": "match",
+   "ms": 224.06
+  },
+  {
+   "qid": "b4792cde-82d1-4949-9716-ab4091d02dfc",
+   "status": "match",
+   "ms": 18.91
+  },
+  {
+   "qid": "3b01f5d8-d4e1-482d-88cb-93a221c42746",
+   "status": "match",
+   "ms": 9.33
+  },
+  {
+   "qid": "c5ccf1be-7f22-42ed-a11e-541a6d6133e3",
+   "status": "match",
+   "ms": 1.49
+  },
+  {
+   "qid": "a2355b8a-f333-4a24-be29-8e3cd05594ec",
+   "status": "match",
+   "ms": 1.31
+  },
+  {
+   "qid": "0f3aa6b8-1423-45a3-9d08-dc797bc2dfd8",
+   "status": "match",
+   "ms": 4.25
+  },
+  {
+   "qid": "f122bc75-dd26-4d3c-aeb7-f3a0eb60e9b3",
+   "status": "match",
+   "ms": 4.53
+  },
+  {
+   "qid": "0063ecae-1b28-49ee-a6a5-f3f358a1c129",
+   "status": "match",
+   "ms": 3.86
+  },
+  {
+   "qid": "9c8ccca7-20f2-4968-9bf9-1baf24760391",
+   "status": "match",
+   "ms": 1.6
+  },
+  {
+   "qid": "3d126618-236d-4d5f-882e-b10be70a05f5",
+   "status": "match",
+   "ms": 1.67
+  },
+  {
+   "qid": "3fa216ee-5acc-40e0-b222-b9db677da158",
+   "status": "match",
+   "ms": 7.62
+  },
+  {
+   "qid": "3729d07a-dad3-471b-94c4-db76b79e4a91",
+   "status": "match",
+   "ms": 1.19
+  },
+  {
+   "qid": "70886817-c5bc-4449-b9ed-e07cbdbe49f3",
+   "status": "match",
+   "ms": 3.08
+  },
+  {
+   "qid": "1f3705ea-5936-42ac-92bd-75824f763813",
+   "status": "match",
+   "ms": 1.82
+  },
+  {
+   "qid": "068bec9d-b8b0-4a07-b610-616b1314ea12",
+   "status": "match",
+   "ms": 7.24
+  },
+  {
+   "qid": "d9164295-5b45-41f8-b4d6-94e7e9a8d797",
+   "status": "match",
+   "ms": 2.26
+  },
+  {
+   "qid": "9845bd8c-7138-4c56-b43e-20b6f274ca86",
+   "status": "match",
+   "ms": 5.83
+  },
+  {
+   "qid": "6c051d4e-943b-4a2f-a7c0-eb711918e33e",
+   "status": "match",
+   "ms": 5.6
+  },
+  {
+   "qid": "979dbd07-3b53-4e44-8c85-2861eb2e0ffb",
+   "status": "match",
+   "ms": 4.24
+  },
+  {
+   "qid": "e9c562de-b9e4-4761-95fe-807498231842",
+   "status": "match",
+   "ms": 15.21
+  },
+  {
+   "qid": "0f27bac2-7ba2-4b89-8e48-728266e1d9ec",
+   "status": "match",
+   "ms": 5.61
+  },
+  {
+   "qid": "8f81060d-7008-4389-b0f5-f21260566468",
+   "status": "match",
+   "ms": 9.93
+  },
+  {
+   "qid": "c5dc2efd-ea64-4cce-b0d2-c4084f3a31cc",
+   "status": "match",
+   "ms": 7.85
+  },
+  {
+   "qid": "4dad12eb-f999-47d0-87d3-800fbf9ed9e1",
+   "status": "match",
+   "ms": 15138.99
+  },
+  {
+   "qid": "ab580c84-99f8-4145-a41d-c13f5965bfb0",
+   "status": "match",
+   "ms": 12.24
+  },
+  {
+   "qid": "7b515dd3-a2d0-4992-9c20-50b3e22c2792",
+   "status": "match",
+   "ms": 9.41
+  },
+  {
+   "qid": "0a6ef5c9-1bac-44bd-82c7-8ae01f5f88c6",
+   "status": "match",
+   "ms": 32.01
+  },
+  {
+   "qid": "23ad3639-bde1-4df9-a1f5-aac8cec9e400",
+   "status": "match",
+   "ms": 5.1
+  },
+  {
+   "qid": "70a46617-aae2-4af0-8765-d4859171eee8",
+   "status": "match",
+   "ms": 14936.6
+  },
+  {
+   "qid": "735e2766-a3b7-4eb2-89d8-985845efc45b",
+   "status": "match",
+   "ms": 51.7
+  },
+  {
+   "qid": "98dcf4ff-6876-4dd4-bc76-cadb9b16f1dc",
+   "status": "match",
+   "ms": 3.4
+  },
+  {
+   "qid": "c2366375-8da9-47a9-a1c7-22b7ee7bb950",
+   "status": "match",
+   "ms": 9.23
+  },
+  {
+   "qid": "bc7e9ebf-80d5-47d3-a73f-c81631cbf78e",
+   "status": "match",
+   "ms": 2.84
+  },
+  {
+   "qid": "eeec5d44-6c6b-48e4-9b80-9f345effdd4a",
+   "status": "match",
+   "ms": 2.86
+  },
+  {
+   "qid": "f14d7bb1-ea36-4909-8ecb-8807705700df",
+   "status": "match",
+   "ms": 18.16
+  },
+  {
+   "qid": "6cecc335-1a0b-4588-9329-b110a1f3a2db",
+   "status": "match",
+   "ms": 42.03
+  },
+  {
+   "qid": "54e70112-8268-4573-9d1d-6ca8b7857cd7",
+   "status": "match",
+   "ms": 19.86
+  },
+  {
+   "qid": "1227cc01-c6ce-4688-9273-2b34031dba4a",
+   "status": "match",
+   "ms": 2.95
+  },
+  {
+   "qid": "8c8e2b86-ca5d-45dd-aa86-2d32949babe1",
+   "status": "match",
+   "ms": 1.67
+  },
+  {
+   "qid": "879bd88b-5e64-472f-a935-c0522b9d35ec",
+   "status": "match",
+   "ms": 7.56
+  },
+  {
+   "qid": "36acd1f8-6bbe-421e-b958-56fe8fcc7bd6",
+   "status": "match",
+   "ms": 4.56
+  },
+  {
+   "qid": "617bae5c-ea55-4c30-8ef0-027318946b98",
+   "status": "match",
+   "ms": 63.98
+  },
+  {
+   "qid": "8198f908-90e7-4f98-9505-03edd9a2228c",
+   "status": "match",
+   "ms": 3.91
+  },
+  {
+   "qid": "421c9776-e058-41cd-87fe-63ed9d6eca00",
+   "status": "match",
+   "ms": 1.54
+  },
+  {
+   "qid": "4f79032d-0114-4337-99c6-63b03ca272c6",
+   "status": "match",
+   "ms": 3.78
+  },
+  {
+   "qid": "9cc9a70d-62c0-4320-bc63-8ec905245cd9",
+   "status": "match",
+   "ms": 6.04
+  },
+  {
+   "qid": "549ccde9-8017-465c-b4b3-d52150880832",
+   "status": "match",
+   "ms": 2.14
+  },
+  {
+   "qid": "4d8e20df-1022-4715-ad92-539fce04e269",
+   "status": "match",
+   "ms": 11.28
+  },
+  {
+   "qid": "816d3ab7-3704-4804-af4c-8dce7b376c3d",
+   "status": "match",
+   "ms": 1.76
+  },
+  {
+   "qid": "a2ee3212-9d25-403b-aff9-e5bccd5eae67",
+   "status": "match",
+   "ms": 4.7
+  },
+  {
+   "qid": "ff383752-cab5-487c-bc09-f573f502873a",
+   "status": "match",
+   "ms": 4.2
+  },
+  {
+   "qid": "9ac6c8de-f0d9-4aa1-9020-23805ab709db",
+   "status": "match",
+   "ms": 1.89
+  },
+  {
+   "qid": "ded9cc04-6a41-43e2-be46-efb42e3ee056",
+   "status": "match",
+   "ms": 1.92
+  },
+  {
+   "qid": "017b69dd-a6a5-48ee-8c98-b530a1eae38c",
+   "status": "match",
+   "ms": 4.17
+  },
+  {
+   "qid": "d62c7bb1-e0ad-43c1-a2b3-b6ed046b3f1c",
+   "status": "match",
+   "ms": 2.04
+  },
+  {
+   "qid": "b9172e93-f844-4a4e-87b4-b6c49d139da3",
+   "status": "mismatch",
+   "ms": 5.34,
+   "rows": 182,
+   "tie_only": true
+  },
+  {
+   "qid": "96659873-46c2-43ac-8eff-9a780632fbdf",
+   "status": "match",
+   "ms": 1.76
+  },
+  {
+   "qid": "14d94ede-723e-40c2-95ad-34dc7d12bb77",
+   "status": "match",
+   "ms": 3.89
+  },
+  {
+   "qid": "058e69c5-18ad-446e-bbb5-b815afd84475",
+   "status": "match",
+   "ms": 8.59
+  },
+  {
+   "qid": "c1d5e68f-a7ea-4253-a4b5-9137873821b2",
+   "status": "match",
+   "ms": 338.49
+  },
+  {
+   "qid": "e832ec30-b9e0-4d9d-9ebf-9a3224fdd9fa",
+   "status": "match",
+   "ms": 6.47
+  },
+  {
+   "qid": "dcbf541b-efeb-4095-bd30-9c8fe6a76adb",
+   "status": "match",
+   "ms": 2.38
+  },
+  {
+   "qid": "9e1c1f26-0b02-4b68-b88a-a00095480a8e",
+   "status": "match",
+   "ms": 1.97
+  },
+  {
+   "qid": "c5460e0f-083c-4f43-afc7-b407d9a27eeb",
+   "status": "match",
+   "ms": 4.42
+  },
+  {
+   "qid": "c5f189e7-f30a-4446-80eb-921466238daa",
+   "status": "match",
+   "ms": 5.59
+  },
+  {
+   "qid": "5725c0f4-3ff6-4e19-9045-096810fe8388",
+   "status": "match",
+   "ms": 1.7
+  },
+  {
+   "qid": "b8c2e717-481a-44e1-8030-19eff14e887a",
+   "status": "match",
+   "ms": 8.69
+  },
+  {
+   "qid": "0e8baf46-151b-43b5-9d44-9190a05dc5c2",
+   "status": "match",
+   "ms": 2.65
+  },
+  {
+   "qid": "c2af22db-8c79-4c93-b016-b402295676e0",
+   "status": "match",
+   "ms": 2.91
+  },
+  {
+   "qid": "34e53232-a0c8-4926-a543-8bce8e757998",
+   "status": "match",
+   "ms": 36.73
+  },
+  {
+   "qid": "508698f3-4267-42aa-aba6-047d7bfe1f42",
+   "status": "match",
+   "ms": 19.84
+  },
+  {
+   "qid": "64102c97-478e-4777-a628-27c0e833432a",
+   "status": "match",
+   "ms": 3.66
+  },
+  {
+   "qid": "e9be64ca-b6fa-4123-bbe2-e3307f739e3c",
+   "status": "match",
+   "ms": 2.29
+  },
+  {
+   "qid": "b0008c92-f7d0-4f9c-819a-e56998862fd4",
+   "status": "match",
+   "ms": 8.48
+  },
+  {
+   "qid": "c8cb2246-091d-42e8-9496-95f3a5feea3e",
+   "status": "match",
+   "ms": 2.33
+  },
+  {
+   "qid": "c0411ff0-7712-443b-a92b-90acf10e2c00",
+   "status": "match",
+   "ms": 6.03
+  },
+  {
+   "qid": "0473c362-b638-418e-bbc7-1298ef9e80e4",
+   "status": "match",
+   "ms": 2.87
+  },
+  {
+   "qid": "dbc0c1b7-68ff-4c3e-a357-fe6769b585ff",
+   "status": "match",
+   "ms": 6.54
+  },
+  {
+   "qid": "7da08223-4f1c-449d-a2e8-a0f0a4b64dde",
+   "status": "match",
+   "ms": 4.93
+  },
+  {
+   "qid": "d022fec9-acff-42e0-8ab7-c096d0ba28de",
+   "status": "match",
+   "ms": 3.37
+  },
+  {
+   "qid": "63316feb-124a-4022-8dd5-a144e1714d9c",
+   "status": "match",
+   "ms": 3.79
+  },
+  {
+   "qid": "20c71616-2c37-4929-9804-5439f1e69663",
+   "status": "match",
+   "ms": 8.08
+  },
+  {
+   "qid": "b6425354-9409-44b5-ad76-f821bf1b25b3",
+   "status": "match",
+   "ms": 1.98
+  },
+  {
+   "qid": "e57aa0d9-3d6a-464d-814e-1cc75f3f9a26",
+   "status": "match",
+   "ms": 39.87
+  },
+  {
+   "qid": "f08a9ece-f59a-4211-b90f-8af23fec4a1d",
+   "status": "match",
+   "ms": 3.45
+  },
+  {
+   "qid": "a03f2796-a714-4754-b907-a50730cbb868",
+   "status": "match",
+   "ms": 2.92
+  },
+  {
+   "qid": "3d837143-c1f4-4ef1-8290-1e6f3baf1c8f",
+   "status": "match",
+   "ms": 1.25
+  },
+  {
+   "qid": "fbd243eb-278d-42b6-9dbe-545b932fee45",
+   "status": "match",
+   "ms": 1.61
+  },
+  {
+   "qid": "eaad25f3-2122-4737-a4e4-362a146f4044",
+   "status": "match",
+   "ms": 2.14
+  },
+  {
+   "qid": "95f8870d-bfda-40f1-bfe3-b48c7af49c48",
+   "status": "match",
+   "ms": 11.12
+  },
+  {
+   "qid": "1ec6b960-c123-4f24-b317-2c84cff1c6b6",
+   "status": "match",
+   "ms": 1.29
+  },
+  {
+   "qid": "873be9c3-eb20-4d76-a943-98ea66f15ea0",
+   "status": "match",
+   "ms": 1.45
+  },
+  {
+   "qid": "59158762-4504-43fe-97c0-680bfd4ea81d",
+   "status": "match",
+   "ms": 14.74
+  },
+  {
+   "qid": "8dab330a-9472-443b-bf47-7994457feeaa",
+   "status": "match",
+   "ms": 2.43
+  },
+  {
+   "qid": "2cd43827-9e69-437b-b4fb-a7d1ef4c50db",
+   "status": "match",
+   "ms": 7.32
+  },
+  {
+   "qid": "dda03620-2dd2-4643-8900-fdb14278121f",
+   "status": "match",
+   "ms": 183.31
+  },
+  {
+   "qid": "25c2e6fb-00b7-4f3b-b66b-c02ed5f525d2",
+   "status": "match",
+   "ms": 3.35
+  },
+  {
+   "qid": "d02a6d2e-e29b-4ace-896c-e7000fe9c61e",
+   "status": "match",
+   "ms": 3.17
+  },
+  {
+   "qid": "d6343b28-47ce-4dc8-973f-acfb6ee16395",
+   "status": "match",
+   "ms": 6.98
+  },
+  {
+   "qid": "37b32b17-8f83-4011-88f5-c071faa8ad3a",
+   "status": "match",
+   "ms": 2.72
+  },
+  {
+   "qid": "79df971c-ae1b-41eb-988d-a7fba3af2140",
+   "status": "match",
+   "ms": 4.51
+  },
+  {
+   "qid": "f7a12842-243f-462e-93a8-b454d9866a83",
+   "status": "match",
+   "ms": 18.78
+  },
+  {
+   "qid": "066ed693-c107-4133-ae93-5e86d8779be8",
+   "status": "match",
+   "ms": 15.76
+  },
+  {
+   "qid": "e1fe7eff-64e1-47ec-b7b9-d1005c74c2ba",
+   "status": "match",
+   "ms": 5.76
+  },
+  {
+   "qid": "cebb1883-cc63-434d-b8d9-f36acaa2a531",
+   "status": "match",
+   "ms": 4.57
+  },
+  {
+   "qid": "2a6ab9af-6d1f-4e3c-b348-c1c8cdf7a7cf",
+   "status": "match",
+   "ms": 743.3
+  },
+  {
+   "qid": "ce5cb606-1196-45c4-8cf2-8cca1c1e69c5",
+   "status": "match",
+   "ms": 29.61
+  },
+  {
+   "qid": "636cd6fb-8f5c-4521-a569-0a26561209b3",
+   "status": "match",
+   "ms": 36.45
+  },
+  {
+   "qid": "878532ca-9690-4db6-98a9-228ccafde2a6",
+   "status": "match",
+   "ms": 5.23
+  },
+  {
+   "qid": "9fe7f670-b8df-4c2d-bc97-7f48d7b886c5",
+   "status": "match",
+   "ms": 239.35
+  },
+  {
+   "qid": "c0671019-5d28-45e8-a53d-c8c209efc092",
+   "status": "match",
+   "ms": 105.72
+  },
+  {
+   "qid": "90b0d9b2-c3af-442b-8074-3ddd39bf8378",
+   "status": "match",
+   "ms": 2.45
+  },
+  {
+   "qid": "0cca23c3-6167-4fd3-bd13-c75c53e1a30b",
+   "status": "match",
+   "ms": 47.02
+  },
+  {
+   "qid": "41ea4b1a-8210-4e70-a972-dedd91da4add",
+   "status": "match",
+   "ms": 2.36
+  },
+  {
+   "qid": "8402c18e-ae8f-4faa-bcfc-77c03053011f",
+   "status": "match",
+   "ms": 1192.93
+  },
+  {
+   "qid": "67fff591-2886-45dc-b1e6-73c39aa69738",
+   "status": "match",
+   "ms": 355.72
+  },
+  {
+   "qid": "b8066b66-6313-40ff-9769-928aa4daeea9",
+   "status": "match",
+   "ms": 2.98
+  },
+  {
+   "qid": "f5e11906-ba08-4793-9ac5-ff4e21aa83fe",
+   "status": "match",
+   "ms": 1.71
+  },
+  {
+   "qid": "2d92958e-8749-4b52-98dc-afe8718636c8",
+   "status": "match",
+   "ms": 20.25
+  },
+  {
+   "qid": "ffbb8d24-5612-46dd-b040-108e8b4b0af0",
+   "status": "match",
+   "ms": 11.74
+  },
+  {
+   "qid": "f581a84f-3f27-4ce2-8d67-7607787ad278",
+   "status": "match",
+   "ms": 2.05
+  },
+  {
+   "qid": "2e45887a-327a-4a68-90a2-d1b1aa1816d3",
+   "status": "match",
+   "ms": 2.13
+  },
+  {
+   "qid": "293f16b9-33d2-4948-a814-91aced77b051",
+   "status": "match",
+   "ms": 2.73
+  },
+  {
+   "qid": "1ec32ee0-2a43-4114-adc8-f8969bac72dd",
+   "status": "match",
+   "ms": 19.93
+  },
+  {
+   "qid": "00cda28e-7dc3-451e-9a06-a06bbeeea1bd",
+   "status": "match",
+   "ms": 3.88
+  },
+  {
+   "qid": "ecd85204-e22f-4d47-958a-7c45ecd4de2f",
+   "status": "match",
+   "ms": 14282.78
+  },
+  {
+   "qid": "bc87161e-6a91-4941-b672-7c83fd6a2d56",
+   "status": "match",
+   "ms": 15.67
+  },
+  {
+   "qid": "af8c2a35-6a72-4418-beeb-c622f9a50da4",
+   "status": "match",
+   "ms": 3.77
+  },
+  {
+   "qid": "fd48f31b-7f0c-4041-bb6a-cb9be632ca84",
+   "status": "match",
+   "ms": 5.09
+  },
+  {
+   "qid": "109d2c1a-2394-4383-9401-417f6e9d2e2a",
+   "status": "match",
+   "ms": 3.42
+  },
+  {
+   "qid": "b45c932c-90c9-49a5-9064-b6a8a999e06d",
+   "status": "match",
+   "ms": 71.32
+  },
+  {
+   "qid": "0b5b5d47-057b-4b70-8ba2-36c97b32b6e3",
+   "status": "match",
+   "ms": 47.32
+  },
+  {
+   "qid": "e0017ba1-8e0c-4462-a291-ab96b2e9a240",
+   "status": "match",
+   "ms": 2.89
+  },
+  {
+   "qid": "0666b5bc-6a41-4ab7-bf4f-1828e6b6a62c",
+   "status": "match",
+   "ms": 13.06
+  },
+  {
+   "qid": "3c90d192-9318-44d6-b973-3a1cf6d768dd",
+   "status": "match",
+   "ms": 24.49
+  },
+  {
+   "qid": "d58370c3-f5bd-4240-933b-3f28f2ebe3ae",
+   "status": "match",
+   "ms": 7.33
+  },
+  {
+   "qid": "677b7417-494f-4205-bf16-4d6012c4ebf8",
+   "status": "mismatch",
+   "ms": 16.47,
+   "rows": 1,
+   "tie_only": true
+  },
+  {
+   "qid": "2f0fe8a1-0e56-45e3-87e2-1755d023a2c2",
+   "status": "match",
+   "ms": 7.2
+  },
+  {
+   "qid": "3592224c-142f-4d45-ab3e-89f5cb903ea0",
+   "status": "match",
+   "ms": 7.13
+  },
+  {
+   "qid": "43777b9d-4b99-4d74-a07f-89174a06efcc",
+   "status": "match",
+   "ms": 514.84
+  },
+  {
+   "qid": "bac1b97d-c23d-406f-a596-bdcb19cd8113",
+   "status": "match",
+   "ms": 707.19
+  },
+  {
+   "qid": "358f6910-6c3f-422d-8a9f-2eea8db116f4",
+   "status": "match",
+   "ms": 21.32
+  },
+  {
+   "qid": "c01b37bb-22d9-49f9-b8de-f09ea977a45f",
+   "status": "match",
+   "ms": 39.82
+  },
+  {
+   "qid": "240894d9-aa3f-4cd9-856a-9227446401a0",
+   "status": "match",
+   "ms": 5.86
+  },
+  {
+   "qid": "347a297c-1620-40e7-ad89-aba9cebe80f9",
+   "status": "match",
+   "ms": 2.27
+  },
+  {
+   "qid": "2635607b-3c0c-4aef-b787-796a8188e856",
+   "status": "match",
+   "ms": 4.81
+  },
+  {
+   "qid": "be4548fc-9701-4dbd-a1df-b7e08d30f49a",
+   "status": "match",
+   "ms": 4.47
+  },
+  {
+   "qid": "17754e6c-49e4-422f-8422-6fe4dbeeb176",
+   "status": "match",
+   "ms": 1.8
+  },
+  {
+   "qid": "ce88c880-3dda-443d-a811-e308d49a0cf4",
+   "status": "match",
+   "ms": 39.35
+  },
+  {
+   "qid": "f3881527-3161-41c5-ad6a-957a7377f3dc",
+   "status": "match",
+   "ms": 2.31
+  },
+  {
+   "qid": "1fa42411-80d8-4a6f-b288-0395dc9a21e0",
+   "status": "match",
+   "ms": 41.36
+  },
+  {
+   "qid": "9a859ba0-3e6c-4fae-b433-dc1b02a9ad35",
+   "status": "match",
+   "ms": 2.34
+  },
+  {
+   "qid": "502bbcf0-10e6-4976-a31d-507610820604",
+   "status": "match",
+   "ms": 1.51
+  },
+  {
+   "qid": "08cd70f7-f91e-4d67-8de6-c5967b1e2764",
+   "status": "match",
+   "ms": 4.71
+  },
+  {
+   "qid": "d8060c33-82da-4786-8fc1-59259dad01ff",
+   "status": "match",
+   "ms": 4.86
+  },
+  {
+   "qid": "257760f2-0100-437e-aa69-7f2824f3ccb6",
+   "status": "match",
+   "ms": 1.83
+  },
+  {
+   "qid": "9810b3f8-8993-48aa-8427-313650796484",
+   "status": "match",
+   "ms": 7.33
+  },
+  {
+   "qid": "fb4dd650-8aa4-48dc-a8c7-89c19976ee14",
+   "status": "match",
+   "ms": 131.55
+  },
+  {
+   "qid": "82d404e2-5b52-47af-8247-6074d9992ae6",
+   "status": "mismatch",
+   "ms": 4.63,
+   "rows": 118,
+   "tie_only": true
+  },
+  {
+   "qid": "8dcca383-b09e-49f2-8ad5-25e021e368a7",
+   "status": "match",
+   "ms": 426.25
+  },
+  {
+   "qid": "68f81304-b81d-4981-8640-e7940503624c",
+   "status": "match",
+   "ms": 5.01
+  },
+  {
+   "qid": "1c53da29-b266-4855-9f16-fe9e34e16ecc",
+   "status": "match",
+   "ms": 40.41
+  },
+  {
+   "qid": "e0dd1145-c71f-4694-ae9c-a5f176253ba9",
+   "status": "match",
+   "ms": 4.26
+  },
+  {
+   "qid": "4474f1e9-983b-4916-ab40-6534d41c6839",
+   "status": "match",
+   "ms": 7.92
+  },
+  {
+   "qid": "22237176-ddf7-4af4-84b3-f6af2066889c",
+   "status": "match",
+   "ms": 3.36
+  },
+  {
+   "qid": "2253d0ca-0935-48ed-aedf-7a54ead0ca8d",
+   "status": "match",
+   "ms": 5.29
+  },
+  {
+   "qid": "a017e932-b84f-45b8-8a83-3764f61ab4d9",
+   "status": "match",
+   "ms": 4.78
+  },
+  {
+   "qid": "1c44d41f-cadf-4f4c-a4a5-a35464c88b2c",
+   "status": "match",
+   "ms": 50.08
+  },
+  {
+   "qid": "5d601002-ccfa-40ff-85bb-0caaa7968e3a",
+   "status": "match",
+   "ms": 9.47
+  },
+  {
+   "qid": "79ef92dd-ed74-4c91-a6ca-a382159827d3",
+   "status": "match",
+   "ms": 7.97
+  },
+  {
+   "qid": "af9327d1-d16f-45ff-8260-fb18b72f74fe",
+   "status": "match",
+   "ms": 353.02
+  },
+  {
+   "qid": "8215e31d-ac51-4140-99d6-109694ae6b22",
+   "status": "match",
+   "ms": 533.09
+  },
+  {
+   "qid": "a95a26cc-1f13-4a20-ab02-857845393ed0",
+   "status": "match",
+   "ms": 6.43
+  },
+  {
+   "qid": "2d51b012-fd3c-4a0b-a341-254013289d3f",
+   "status": "match",
+   "ms": 9.5
+  },
+  {
+   "qid": "81ac29c4-7742-4165-896f-11d36c541161",
+   "status": "match",
+   "ms": 2.34
+  },
+  {
+   "qid": "2e2158b6-90f9-44c9-8161-d853ae48d17f",
+   "status": "match",
+   "ms": 12.23
+  },
+  {
+   "qid": "7a344d94-1a90-46ad-8eb7-3a4aaa028d1b",
+   "status": "match",
+   "ms": 33.16
+  },
+  {
+   "qid": "b4a7e565-9815-402d-93c4-5fef69c0ac98",
+   "status": "match",
+   "ms": 10956.97
+  },
+  {
+   "qid": "f5412df0-04d4-4456-b116-5e13414d2062",
+   "status": "match",
+   "ms": 1.52
+  },
+  {
+   "qid": "b675b539-bb0d-4a03-a6eb-31d5dfbcdf81",
+   "status": "match",
+   "ms": 5.84
+  },
+  {
+   "qid": "8e0042f2-b9f2-4336-a7ac-2a90d8104b20",
+   "status": "match",
+   "ms": 1.89
+  },
+  {
+   "qid": "0773c9a2-32d2-4cec-867f-c9ad448f6874",
+   "status": "match",
+   "ms": 12.99
+  },
+  {
+   "qid": "4ba5617d-b4ee-4827-81a6-5152e90829ac",
+   "status": "match",
+   "ms": 10.25
+  },
+  {
+   "qid": "3a57eccd-c1a5-4c87-9380-d421e29b722c",
+   "status": "match",
+   "ms": 2.23
+  },
+  {
+   "qid": "34ad291e-8063-4141-88bf-5386e41f7f24",
+   "status": "match",
+   "ms": 3.13
+  },
+  {
+   "qid": "d70d7e44-1c5c-416f-ad69-ebae63cdf6f7",
+   "status": "match",
+   "ms": 2.75
+  },
+  {
+   "qid": "42ed99bc-a6b6-49f8-bc78-bb60c1e4b48d",
+   "status": "match",
+   "ms": 10.43
+  },
+  {
+   "qid": "0235f645-d292-45aa-bed7-3a32473eb600",
+   "status": "match",
+   "ms": 16.14
+  },
+  {
+   "qid": "88a469d2-e31c-4f5f-a85e-104e006bb8af",
+   "status": "match",
+   "ms": 2.25
+  },
+  {
+   "qid": "5883dfaf-3979-473d-b8a3-29d5dbfc6f50",
+   "status": "match",
+   "ms": 5.95
+  },
+  {
+   "qid": "e17940a1-7a2d-4fe4-9618-edc741f4e909",
+   "status": "match",
+   "ms": 1.94
+  },
+  {
+   "qid": "fde75116-3802-4ac2-823a-f37fa12ba4e7",
+   "status": "match",
+   "ms": 2.21
+  },
+  {
+   "qid": "d02e2509-49e4-498d-a6de-b6bae5e5014f",
+   "status": "match",
+   "ms": 3.14
+  },
+  {
+   "qid": "c439d1cf-943e-4d7a-9cf5-54ba21cfe625",
+   "status": "match",
+   "ms": 74.68
+  },
+  {
+   "qid": "2343844c-9b8a-4c12-aa1a-06b2cd59aa26",
+   "status": "match",
+   "ms": 25.27
+  },
+  {
+   "qid": "544e3036-6c53-4213-996d-81412c41b387",
+   "status": "match",
+   "ms": 14.05
+  },
+  {
+   "qid": "84e5abce-d452-40c8-ba9e-fac8cdfae24a",
+   "status": "match",
+   "ms": 4.21
+  },
+  {
+   "qid": "0286aaf2-e329-4074-8a2b-feb556679d80",
+   "status": "match",
+   "ms": 79.0
+  },
+  {
+   "qid": "eae360df-b629-465e-a27d-0ffd0c961ef8",
+   "status": "match",
+   "ms": 2.98
+  },
+  {
+   "qid": "6991782e-3c5c-409d-acef-f758b8ca84c5",
+   "status": "match",
+   "ms": 1.29
+  },
+  {
+   "qid": "9ea8075a-c110-4ce3-b7eb-8c86db8291fb",
+   "status": "match",
+   "ms": 5.92
+  },
+  {
+   "qid": "9988ec74-67b5-422b-9eda-e57b0fe50bca",
+   "status": "mismatch",
+   "ms": 27.47,
+   "rows": 2344,
+   "tie_only": true
+  },
+  {
+   "qid": "93105d1f-0e28-4303-830b-acdcbf668ef7",
+   "status": "match",
+   "ms": 6.13
+  },
+  {
+   "qid": "2d13f227-9fa4-4c1d-8cf7-1966434a1141",
+   "status": "match",
+   "ms": 2.23
+  },
+  {
+   "qid": "4467c244-db93-49d7-9f2f-e62a3fbec059",
+   "status": "match",
+   "ms": 200.33
+  },
+  {
+   "qid": "d0064ae2-5192-474f-b706-457a9c97b19c",
+   "status": "match",
+   "ms": 2.87
+  },
+  {
+   "qid": "f161fe9f-5c9f-455b-9776-919fc57d2b9b",
+   "status": "match",
+   "ms": 1.82
+  },
+  {
+   "qid": "9ae2c27d-978b-4d6e-8083-c888766b437e",
+   "status": "mismatch",
+   "ms": 2.61,
+   "rows": 87,
+   "tie_only": true
+  },
+  {
+   "qid": "4324dc7a-3b7f-4b8d-a27d-8c3f2b0b4839",
+   "status": "match",
+   "ms": 5.13
+  },
+  {
+   "qid": "d8eef748-fe51-4a14-b999-bf17cd22090e",
+   "status": "match",
+   "ms": 2.98
+  },
+  {
+   "qid": "20bed840-7474-40c5-bb7c-7f072883dd03",
+   "status": "match",
+   "ms": 1.84
+  },
+  {
+   "qid": "7203af27-f974-44b6-ae7b-a55076451aba",
+   "status": "match",
+   "ms": 234.57
+  },
+  {
+   "qid": "0adf87df-c44a-41b4-8818-6f562265d067",
+   "status": "match",
+   "ms": 594.67
+  },
+  {
+   "qid": "d0ad3703-eb0c-477c-ad01-34c9efb2a683",
+   "status": "match",
+   "ms": 141.87
+  },
+  {
+   "qid": "5d084097-97fd-4219-be51-a2ad9d6fdcf3",
+   "status": "match",
+   "ms": 2.86
+  },
+  {
+   "qid": "7ac390de-3b79-46a1-a2f7-233ee1ccaff5",
+   "status": "match",
+   "ms": 5.13
+  },
+  {
+   "qid": "bcd75063-a788-4768-8bcb-4be026b4bee9",
+   "status": "match",
+   "ms": 3.61
+  },
+  {
+   "qid": "3eddeae1-2782-40d1-a6fe-eab0b553ccac",
+   "status": "match",
+   "ms": 3.35
+  },
+  {
+   "qid": "ffe641aa-9079-4245-9168-b86025d31720",
+   "status": "match",
+   "ms": 10.88
+  },
+  {
+   "qid": "c8f54175-dd84-4ca7-9dae-b7993bb652c4",
+   "status": "match",
+   "ms": 23.49
+  },
+  {
+   "qid": "58abef35-34c3-4fb6-b2da-4c824ff6f379",
+   "status": "match",
+   "ms": 6.46
+  },
+  {
+   "qid": "ff3065ac-abdf-42f2-a5d1-de0353824de6",
+   "status": "match",
+   "ms": 266.42
+  },
+  {
+   "qid": "5c2810ae-b4d4-4f28-873e-aaf51c9c4cb8",
+   "status": "match",
+   "ms": 14.65
+  },
+  {
+   "qid": "61cd1478-e406-4fd9-9deb-3e1e1ca6ecaa",
+   "status": "mismatch",
+   "ms": 6.05,
+   "rows": 1,
+   "tie_only": true
+  },
+  {
+   "qid": "d02c5a89-5d77-478c-9de6-65029bf9e6df",
+   "status": "match",
+   "ms": 5.1
+  },
+  {
+   "qid": "cba4f759-dff8-4860-b4db-36f03d51b001",
+   "status": "match",
+   "ms": 146.2
+  },
+  {
+   "qid": "4b3ef640-c657-45b6-91e3-11b545d1946e",
+   "status": "match",
+   "ms": 2.25
+  },
+  {
+   "qid": "28640464-3d11-4f45-92c3-0320a04b36a0",
+   "status": "match",
+   "ms": 2.54
+  },
+  {
+   "qid": "dec832c8-039a-46dc-94f2-214c22f9e9c3",
+   "status": "match",
+   "ms": 4.29
+  },
+  {
+   "qid": "1698e773-e015-444f-9c96-3cd6e6fb7511",
+   "status": "match",
+   "ms": 187.62
+  },
+  {
+   "qid": "b295fb91-9ff2-4b78-b479-bcbc3175e94a",
+   "status": "match",
+   "ms": 3.13
+  },
+  {
+   "qid": "e2442682-e364-4959-8beb-a2283c79bb7f",
+   "status": "match",
+   "ms": 17.96
+  },
+  {
+   "qid": "5389435d-c1d2-41cb-8ab3-24e65efb9921",
+   "status": "match",
+   "ms": 629.88
+  },
+  {
+   "qid": "c6dbaf93-06c8-4c19-af68-4050295f65da",
+   "status": "match",
+   "ms": 2.42
+  },
+  {
+   "qid": "7ed17f41-9aee-4e10-9576-2ee84f7f1ee2",
+   "status": "match",
+   "ms": 3.14
+  },
+  {
+   "qid": "80d039fd-6af3-429a-9c09-1138565b510d",
+   "status": "match",
+   "ms": 5499.38
+  },
+  {
+   "qid": "03dd2725-81a0-45c6-8ba0-c37984eb2628",
+   "status": "match",
+   "ms": 2.13
+  },
+  {
+   "qid": "99ec8a64-7cee-4be0-a6c5-f93d997fec5f",
+   "status": "match",
+   "ms": 3.35
+  },
+  {
+   "qid": "7460c180-f380-4886-968b-a6b06930c065",
+   "status": "match",
+   "ms": 16.62
+  },
+  {
+   "qid": "6f8238ed-b126-4e4a-a639-efe053d7af14",
+   "status": "match",
+   "ms": 3.56
+  },
+  {
+   "qid": "0950d23a-f9e0-481a-8201-04d7c4e270a2",
+   "status": "match",
+   "ms": 46.66
+  },
+  {
+   "qid": "8e37eaaa-9190-4c09-9c97-e6502ef33c5b",
+   "status": "match",
+   "ms": 508.64
+  },
+  {
+   "qid": "2f37641d-7c9f-4d22-b3e9-1ea894e82fe1",
+   "status": "match",
+   "ms": 2.47
+  },
+  {
+   "qid": "77d4fec6-5383-4d65-8689-3d124890a93b",
+   "status": "match",
+   "ms": 1.62
+  },
+  {
+   "qid": "b5fe8c80-d2af-4962-a8de-d5b0ab9a29ba",
+   "status": "match",
+   "ms": 8.52
+  },
+  {
+   "qid": "26c27053-3b62-4bd1-8841-ecb30cdec22a",
+   "status": "match",
+   "ms": 1.83
+  },
+  {
+   "qid": "8978dff6-ca9e-47a9-a448-13a05a3c9540",
+   "status": "match",
+   "ms": 4.48
+  },
+  {
+   "qid": "22542ede-7311-47e5-87d4-004a24127ae4",
+   "status": "match",
+   "ms": 9.28
+  },
+  {
+   "qid": "922648f8-93c3-480e-90fd-2ba036e2d80f",
+   "status": "match",
+   "ms": 714.87
+  },
+  {
+   "qid": "74504368-09f3-4297-aecb-61bf9a323bcd",
+   "status": "match",
+   "ms": 32.94
+  },
+  {
+   "qid": "40d81fb2-23e5-49fe-ad8a-0b81e18dce8e",
+   "status": "match",
+   "ms": 8.63
+  },
+  {
+   "qid": "3115b5b9-fa53-4879-96c2-27d516e9a8d9",
+   "status": "match",
+   "ms": 5.0
+  },
+  {
+   "qid": "b4a0c0bc-0922-4348-b76d-d2677eed256a",
+   "status": "match",
+   "ms": 206.53
+  },
+  {
+   "qid": "3dd9f1a6-bcbb-4b03-b4b0-cdd0c15a4950",
+   "status": "match",
+   "ms": 9.08
+  },
+  {
+   "qid": "9b377c11-81dd-42cc-90bc-e65b3a0ec5e7",
+   "status": "match",
+   "ms": 2.37
+  },
+  {
+   "qid": "bdbe3528-5bb6-4e06-ac69-821a1b0bc9e3",
+   "status": "match",
+   "ms": 2.6
+  },
+  {
+   "qid": "63508444-3da1-42ed-8dbe-e839a4d82826",
+   "status": "match",
+   "ms": 4.87
+  },
+  {
+   "qid": "4cd1f1bc-4f57-480b-b778-6c3bb15c81d8",
+   "status": "match",
+   "ms": 2.93
+  },
+  {
+   "qid": "0188376e-7e4e-4a03-a2a9-75f141b9d78a",
+   "status": "match",
+   "ms": 2.76
+  },
+  {
+   "qid": "d1bbe0a4-8c10-4ea1-84dc-c75eb734d1c5",
+   "status": "match",
+   "ms": 2.59
+  },
+  {
+   "qid": "35725f3d-a9d5-4a78-9041-b4db6d1d88f9",
+   "status": "match",
+   "ms": 1.53
+  },
+  {
+   "qid": "3dce633b-f952-4ec4-93f6-b0cd7dd47904",
+   "status": "match",
+   "ms": 353.97
+  },
+  {
+   "qid": "638670c4-ce33-4d1e-a739-78c573a85eab",
+   "status": "match",
+   "ms": 9.03
+  },
+  {
+   "qid": "e1ed3c2a-7e32-4e97-a155-c3bf94805432",
+   "status": "match",
+   "ms": 8.45
+  },
+  {
+   "qid": "c51ec2d0-0ab2-4c30-9f79-b5a314bd95c5",
+   "status": "match",
+   "ms": 2.32
+  },
+  {
+   "qid": "83b670dd-02ef-4f8b-a12c-12eb01c49981",
+   "status": "match",
+   "ms": 480.68
+  },
+  {
+   "qid": "364c6a5c-08dc-4eb8-8e1f-59836ecaaf14",
+   "status": "match",
+   "ms": 5.48
+  },
+  {
+   "qid": "37789bff-7530-4675-b398-5546f6dd7f03",
+   "status": "match",
+   "ms": 22.29
+  },
+  {
+   "qid": "bce919e5-79fc-40d1-9600-e0098bfc553e",
+   "status": "match",
+   "ms": 6.99
+  },
+  {
+   "qid": "5a7054ae-b776-49b1-ac1b-bc6bfad26e8a",
+   "status": "match",
+   "ms": 6.11
+  },
+  {
+   "qid": "638b8e2c-42f8-4996-a117-e9af79ac5e25",
+   "status": "match",
+   "ms": 13.08
+  },
+  {
+   "qid": "4a527e58-8fb5-44d4-b59f-1f943311867c",
+   "status": "match",
+   "ms": 7.04
+  },
+  {
+   "qid": "19fd1d3a-ae80-47f6-9222-251a6412d5f0",
+   "status": "match",
+   "ms": 6.53
+  },
+  {
+   "qid": "4b497de3-4bf2-4e82-a015-dbdcd7b19cfa",
+   "status": "match",
+   "ms": 34.9
+  },
+  {
+   "qid": "dbe41e6a-4977-4eb4-872e-1e8b229126b8",
+   "status": "match",
+   "ms": 4.02
+  },
+  {
+   "qid": "e91b7d0b-af50-4951-aada-8fdba46897b9",
+   "status": "match",
+   "ms": 1.7
+  },
+  {
+   "qid": "dff6256f-8f93-4778-b7bf-3646064933ce",
+   "status": "match",
+   "ms": 2.24
+  },
+  {
+   "qid": "3af69482-7a88-4795-aeb9-356a9c1be0f9",
+   "status": "match",
+   "ms": 23.78
+  },
+  {
+   "qid": "5f377671-71c9-4a54-8507-4ca51b293cfc",
+   "status": "match",
+   "ms": 2.3
+  },
+  {
+   "qid": "3464cfe2-5e83-4603-be22-66bd9c7bd787",
+   "status": "match",
+   "ms": 4.05
+  },
+  {
+   "qid": "19458780-c36b-4ab0-bdf5-85e64d32e92a",
+   "status": "match",
+   "ms": 1.83
+  },
+  {
+   "qid": "8a2014c7-9dae-4b5a-a3c8-cd2144882406",
+   "status": "match",
+   "ms": 16.27
+  },
+  {
+   "qid": "d5a5ebbd-93da-4721-a6f6-72d2eb6cff42",
+   "status": "match",
+   "ms": 420.8
+  },
+  {
+   "qid": "137502d8-113b-41bb-8978-2e9a15421b52",
+   "status": "match",
+   "ms": 274.23
+  },
+  {
+   "qid": "fd7dcb56-98dd-4df4-a18a-5463dd018c99",
+   "status": "match",
+   "ms": 4.09
+  },
+  {
+   "qid": "5ea7b866-224f-4c6d-aa63-b4e43059249d",
+   "status": "match",
+   "ms": 1.94
+  },
+  {
+   "qid": "cf84acb8-0c28-405f-98c3-6327a1da3a71",
+   "status": "match",
+   "ms": 3.18
+  },
+  {
+   "qid": "2d776c94-721c-42e9-aed5-5ea74fbad97d",
+   "status": "match",
+   "ms": 10.17
+  },
+  {
+   "qid": "121fd0f9-c6b4-4588-b55f-d96554d020e1",
+   "status": "match",
+   "ms": 3.66
+  },
+  {
+   "qid": "892f1603-8cc7-4430-ae94-12f195773be9",
+   "status": "match",
+   "ms": 22.34
+  },
+  {
+   "qid": "da74ccf2-cd68-41b6-9337-c7229190a366",
+   "status": "match",
+   "ms": 44.5
+  },
+  {
+   "qid": "24037c25-6b34-4e40-bf97-212fccad75b3",
+   "status": "match",
+   "ms": 17.57
+  },
+  {
+   "qid": "3f491733-17ed-42f0-874e-8ea9ca4049da",
+   "status": "match",
+   "ms": 8.84
+  },
+  {
+   "qid": "a0457e12-1aec-4e6a-9e07-f59fc600d1d7",
+   "status": "match",
+   "ms": 3.73
+  },
+  {
+   "qid": "2706866f-d0b3-4ded-ba45-d7e16c9d1825",
+   "status": "match",
+   "ms": 6.21
+  },
+  {
+   "qid": "aac1df8c-e1f5-4e40-b996-6bafa69aad5c",
+   "status": "match",
+   "ms": 3.24
+  },
+  {
+   "qid": "7783a13d-7fab-4a49-9436-e5356f1fdb5d",
+   "status": "match",
+   "ms": 7.61
+  },
+  {
+   "qid": "1e3eceea-c261-45d0-affe-609bb90278e1",
+   "status": "match",
+   "ms": 4.98
+  },
+  {
+   "qid": "357e61d1-4424-40bb-bdb4-811bc44980da",
+   "status": "mismatch",
+   "ms": 4.82,
+   "rows": 1,
+   "tie_only": true
+  },
+  {
+   "qid": "d8ecca80-e5a5-487c-967e-5812fb90a3d4",
+   "status": "match",
+   "ms": 62.54
+  }
+ ],
+ "generated": {
+  "seed0": [
+   {
+    "qid": "eeec5d44-6c6b-48e4-9b80-9f345effdd4a",
+    "query": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position {name: 'Secretary of State for Foreign and Commonwealth Affairs'}), (p)<-[:hasHeadOfGovernment]-(c:Country {name: 'United Kingdom'}) RETURN p.name, p.date_of_birth",
+    "gql_core": true,
+    "status": "match",
+    "ms": 4.65
+   },
+   {
+    "qid": "63508444-3da1-42ed-8dbe-e839a4d82826",
+    "query": "MATCH (country:Country)-[:hasHeadOfState]->(politician:Politician), (country)-[:memberOf]->(org:InternationalOrganization) WHERE politician.name = 'Richard von Weizsäcker' AND org.name = 'Nuclear Suppliers Group' RETURN country.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 7.77
+   },
+   {
+    "qid": "3a57eccd-c1a5-4c87-9380-d421e29b722c",
+    "query": "MATCH (p:Politician)<-[:hasHeadOfGovernment]-(c:Country) WHERE c.name = 'United Kingdom' RETURN p.name, p.gender",
+    "gql_core": true,
+    "status": "match",
+    "ms": 3.02
+   },
+   {
+    "qid": "fb4dd650-8aa4-48dc-a8c7-89c19976ee14",
+    "query": "MATCH (g:GovernmentOrganization)-[:belongsTo]->(c:Country) WHERE g.name = 'Ministère de la Marine' RETURN c.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 455.15
+   },
+   {
+    "qid": "8a2014c7-9dae-4b5a-a3c8-cd2144882406",
+    "query": "MATCH (c1:Country)-[:hasDiplomaticRelationWith]->(c2:Country {name: 'Cyprus'}) OPTIONAL MATCH (c1)<-[:operatesIn]-(p:PoliticalParty) RETURN c1.name, count(p)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 14.17
+   },
+   {
+    "qid": "e832ec30-b9e0-4d9d-9ebf-9a3224fdd9fa",
+    "query": "MATCH (p:Politician)<-[:headedBy|foundedBy]-(pp:PoliticalParty) WHERE pp.name = 'SWAPO Party' RETURN count(DISTINCT p.name)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 53.76
+   },
+   {
+    "qid": "69f14a54-3a27-41d2-af32-6321978e5185",
+    "query": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position) WHERE p.name = 'Pino Rauti' WITH COLLECT(DISTINCT pos.name) AS PinoRautiPositions UNWIND PinoRautiPositions AS PositionName MATCH (p2:Politician)-[:holdsPosition]->(pos2:Position) WHERE pos2.name = PositionName RETURN PositionName, COUNT(DISTINCT p2) AS NumberOfPoliticians",
+    "gql_core": false,
+    "status": "match",
+    "ms": 136.91
+   },
+   {
+    "qid": "9ae2c27d-978b-4d6e-8083-c888766b437e",
+    "query": "MATCH (p:Politician)<-[:hasHeadOfState]-(c:Country)-[:hasDiplomaticRelationWith]->(g:Country) WHERE g.name = 'The Gambia' RETURN p.name ORDER BY p.date_of_birth DESC",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 3.52,
+    "rows": 93
+   },
+   {
+    "qid": "4467c244-db93-49d7-9f2f-e62a3fbec059",
+    "query": "MATCH (p:PoliticalParty)-[:operatesIn]->(c:Country)-[:memberOf]->(io:InternationalOrganization) WHERE p.name = 'Zimbabwe African National Union – Ndonga' RETURN io.name, count(DISTINCT c.name)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 225.56
+   },
+   {
+    "qid": "0666b5bc-6a41-4ab7-bf4f-1828e6b6a62c",
+    "query": "MATCH (p:PoliticalParty)-[:headedBy]->(pol:Politician), (p)-[:foundedBy]->(pol) RETURN max(p.founding_date.year)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 12.86
+   },
+   {
+    "qid": "6c051d4e-943b-4a2f-a7c0-eb711918e33e",
+    "query": "MATCH (p1:Politician {name: 'Kurt Georg Kiesinger'})<-[:hasHeadOfGovernment]-(c:Country)-[:hasHeadOfGovernment]->(p2:Politician {name: 'Helmut Schmidt'}) RETURN c.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 5.38
+   },
+   {
+    "qid": "c439d1cf-943e-4d7a-9cf5-54ba21cfe625",
+    "query": "MATCH (p:Politician {name: 'V. V. Giri'})<-[:hasHeadOfState]-(c1:Country)-[:hasDiplomaticRelationWith]-(c2:Country) RETURN c2.name, count(DISTINCT c1.name)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 34.2
+   },
+   {
+    "qid": "9c8ccca7-20f2-4968-9bf9-1baf24760391",
+    "query": "MATCH (p:Politician)<-[:headedBy]-(pp:PoliticalParty) WHERE pp.name = 'The Republicans' RETURN DISTINCT p.name, p.place_of_death",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.28
+   },
+   {
+    "qid": "293f16b9-33d2-4948-a814-91aced77b051",
+    "query": "MATCH (p:PoliticalParty)-[:headedBy]->(pol:Politician)<-[:hasHeadOfState]-(c:Country) WHERE c.name = 'France' RETURN p.name, count(DISTINCT pol)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.4
+   },
+   {
+    "qid": "9635610f-6bfd-458a-bf38-b4bd252de662",
+    "query": "MATCH (p:Politician)-[:memberOf]->(pp:PoliticalParty) WHERE p.name = 'Gérald Darmanin' RETURN pp.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 727.04
+   },
+   {
+    "qid": "19458780-c36b-4ab0-bdf5-85e64d32e92a",
+    "query": "MATCH (c1:Country)-[:hasDiplomaticRelationWith]->(c2:Country) WHERE c1.name = 'Antigua and Barbuda' RETURN c2.name",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 3.02,
+    "rows": 4
+   },
+   {
+    "qid": "14d94ede-723e-40c2-95ad-34dc7d12bb77",
+    "query": "MATCH (uae:Country {name: 'United Arab Emirates'})-[:hasDiplomaticRelationWith]-(country:Country)-[:memberOf]->(org:InternationalOrganization) RETURN org.name, count(DISTINCT country)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 5.58
+   },
+   {
+    "qid": "9ac6c8de-f0d9-4aa1-9020-23805ab709db",
+    "query": "MATCH (p:Politician)<-[:hasHeadOfState]-(c:Country)-[:hasDiplomaticRelationWith]->(g:Country) WHERE g.name = 'The Gambia' RETURN DISTINCT p.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 3.76
+   },
+   {
+    "qid": "0286aaf2-e329-4074-8a2b-feb556679d80",
+    "query": "MATCH (p:Position) WHERE (p)-[:leads]->(:GovernmentOrganization {name: 'Federal Foreign Office'}) OR (p)<-[:holdsPosition]-(:Politician {name: 'Walter Scheel'}) RETURN count(DISTINCT p.name)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2131.71
+   },
+   {
+    "qid": "b6425354-9409-44b5-ad76-f821bf1b25b3",
+    "query": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position) WHERE pos.name = 'cardinal priest' AND NOT 'Theology faculty of the Jagiellonian University' IN p.schools_attended RETURN DISTINCT p.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.54
+   },
+   {
+    "qid": "8978dff6-ca9e-47a9-a448-13a05a3c9540",
+    "query": "MATCH (c:Country)-[:hasHeadOfState{start_year: 1968}]->(p:Politician) WHERE p.name = 'Juan Velasco Alvarado' RETURN c.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 1.85
+   },
+   {
+    "qid": "042fa3cf-862e-4abf-8a56-1c20ad56a9bb",
+    "query": "MATCH (p:PoliticalParty)-[:foundedBy]->(s:Politician {name: 'Sam Nujoma'}), (p)-[:headedBy]->(s) RETURN p.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 69.96
+   },
+   {
+    "qid": "138a700e-2d19-49b5-8662-bc0b931a0466",
+    "query": "MATCH (p:Politician)<-[r:headedBy]-(pp:PoliticalParty) WHERE pp.name = 'The Republicans' AND r.start_year <= 2015 AND r.end_year >= 2015 RETURN p.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.01
+   },
+   {
+    "qid": "f161fe9f-5c9f-455b-9776-919fc57d2b9b",
+    "query": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position) WHERE pos.name = 'minister of Italian Africa' RETURN p.name",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 1.29,
+    "rows": 6
+   },
+   {
+    "qid": "95f8870d-bfda-40f1-bfe3-b48c7af49c48",
+    "query": "MATCH (c1:Country)-[:hasDiplomaticRelationWith]->(c2:Country) WHERE c1.name = 'South Africa' WITH c2 MATCH (c2)-[r:hasDiplomaticRelationWith]->(c3:Country) RETURN c2.name, count(r)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 4.6
+   },
+   {
+    "qid": "0adf87df-c44a-41b4-8818-6f562265d067",
+    "query": "MATCH (c:Country)<-[:belongsTo]-(g:GovernmentOrganization) WHERE g.name = 'Ministry of Technology and Research' RETURN c.name UNION MATCH (c:Country)<-[:operatesIn]-(p:PoliticalParty) WHERE p.name = 'All Ceylon Tamil Congress' RETURN c.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 393.03
+   },
+   {
+    "qid": "dbe41e6a-4977-4eb4-872e-1e8b229126b8",
+    "query": "MATCH (p:Politician) WHERE EXISTS((p)<-[:hasHeadOfState]-(:Country {name: 'Andorra'})) OR EXISTS((p)<-[:headedBy]-(:PoliticalParty {name: 'The Republicans'})) RETURN count(DISTINCT p.name)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2475.92
+   },
+   {
+    "qid": "99ec8a64-7cee-4be0-a6c5-f93d997fec5f",
+    "query": "MATCH (p:PoliticalParty)-[:memberOf]-(politician:Politician)-[:headedBy]-(republicans:PoliticalParty) WHERE republicans.name = 'The Republicans' RETURN p.name, count(DISTINCT politician)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 3.24
+   },
+   {
+    "qid": "e7ec2afb-dea4-45f2-a909-604cfba33830",
+    "query": "MATCH (c1:Country)-[:hasDiplomaticRelationWith]->(c2:Country), (c2)-[:memberOf]->(io:InternationalOrganization) WHERE io.name = 'International Bank for Reconstruction and Development' RETURN c1.name, count(DISTINCT c2.name)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 11.13
+   },
+   {
+    "qid": "0f27bac2-7ba2-4b89-8e48-728266e1d9ec",
+    "query": "MATCH (c1:Country)-[:hasDiplomaticRelationWith]-(c2:Country), (c1)-[:hasDiplomaticRelationWith]-(c3:Country) WHERE c2.name = 'Bolivia' AND c3.name = 'Paraguay' RETURN DISTINCT c1.official_language",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 6.4,
+    "rows": 11
+   }
+  ],
+  "seed1": [
+   {
+    "qid": "240894d9-aa3f-4cd9-856a-9227446401a0",
+    "query": "MATCH (c:Country)-[:hasHeadOfState{start_year: 2019}]->(p:Politician) WHERE p.name = 'Gitanas Nausėda' RETURN c.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 3.54
+   },
+   {
+    "qid": "8402c18e-ae8f-4faa-bcfc-77c03053011f",
+    "query": "MATCH (p:Politician)-[:memberOf]->(pp:PoliticalParty) WHERE p.name IN ['Igor Kurchatov', 'Boris Berezovsky'] RETURN count(DISTINCT pp.name)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 353.23
+   },
+   {
+    "qid": "549ccde9-8017-465c-b4b3-d52150880832",
+    "query": "MATCH (c:Country)-[r:hasHeadOfState]->(p:Politician) WHERE c.name = 'Rwanda' AND r.end_year IS NULL RETURN p.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.9
+   },
+   {
+    "qid": "42ed99bc-a6b6-49f8-bc78-bb60c1e4b48d",
+    "query": "MATCH (p:PoliticalParty)-[:operatesIn]->(c:Country {name: 'France'}) OPTIONAL MATCH (p)-[:foundedBy]->(politician:Politician) RETURN p.name, COUNT(DISTINCT politician)",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 15.99,
+    "rows": 396
+   },
+   {
+    "qid": "bdbe3528-5bb6-4e06-ac69-821a1b0bc9e3",
+    "query": "MATCH (p:Politician)<-[:hasHeadOfState]-(c:Country)<-[:belongsTo]-(g:GovernmentOrganization) WHERE g.name = 'Ministry of National Defence' RETURN DISTINCT p.name, p.schools_attended",
+    "gql_core": true,
+    "status": "match",
+    "ms": 4.3
+   },
+   {
+    "qid": "91eff295-27fa-46fd-a6df-55e215a80132",
+    "query": "MATCH (brazil:Country {name: 'Brazil'})-[:hasDiplomaticRelationWith]->(common_country:Country)<-[:hasDiplomaticRelationWith]-(other_country:Country) WHERE other_country <> brazil RETURN other_country.name, count(DISTINCT common_country)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 7.26
+   },
+   {
+    "qid": "8702956e-26c3-42c1-b94b-fe740615f6a7",
+    "query": "MATCH (party:PoliticalParty)-[:foundedBy]->(politician:Politician), (party)-[:headedBy]->(politician) RETURN DISTINCT party.name",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 12.6,
+    "rows": 338
+   },
+   {
+    "qid": "4b497de3-4bf2-4e82-a015-dbdcd7b19cfa",
+    "query": "MATCH (p1:PoliticalParty {name: 'The Strong Right'})-[:operatesIn]->(c:Country)<-[:operatesIn]-(p2:PoliticalParty {name: 'Rally for the Republic'}) RETURN c.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 27.83
+   },
+   {
+    "qid": "870a8ac1-73b6-4e60-8222-947a978d402b",
+    "query": "MATCH (p:Politician)-[r:holdsPosition]->(pos:Position) WHERE p.name = 'Geneviève Darrieussecq' AND r.end_year IS NULL RETURN pos.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.8
+   },
+   {
+    "qid": "7ed17f41-9aee-4e10-9576-2ee84f7f1ee2",
+    "query": "MATCH (p:Politician)<-[:headedBy]-(party:PoliticalParty {name: 'Italian Democratic Socialist Party'}), (italy:Country {name: 'Italy'})-[:hasHeadOfState]->(p) RETURN p.name, p.date_of_death",
+    "gql_core": true,
+    "status": "match",
+    "ms": 3.36
+   },
+   {
+    "qid": "7203af27-f974-44b6-ae7b-a55076451aba",
+    "query": "MATCH (c1:Country)-[:hasDiplomaticRelationWith]->(c2:Country) WHERE c1.name = 'Zambia' OPTIONAL MATCH (c2)<-[:belongsTo]-(g:GovernmentOrganization) RETURN c2.name, count(g)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 287.91
+   },
+   {
+    "qid": "26c27053-3b62-4bd1-8841-ecb30cdec22a",
+    "query": "MATCH (p:Politician)<-[:hasHeadOfState]-(c:Country) WHERE c.name = 'United States of America' RETURN p.name, p.country_of_citizenship",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.4
+   },
+   {
+    "qid": "9a859ba0-3e6c-4fae-b433-dc1b02a9ad35",
+    "query": "MATCH (p1:PoliticalParty {name: 'Brothers of Italy'}), (p2:PoliticalParty {name: 'Union of Democrats for the Republic'}) RETURN CASE WHEN p1.founding_date > p2.founding_date THEN p1.name ELSE p2.name END",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.4
+   },
+   {
+    "qid": "af9327d1-d16f-45ff-8260-fb18b72f74fe",
+    "query": "MATCH (org:GovernmentOrganization)-[:belongsTo]->(country:Country)-[:hasDiplomaticRelationWith]->(eritrea:Country) WHERE eritrea.name = 'Eritrea' RETURN count(DISTINCT org)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 18.1
+   },
+   {
+    "qid": "502bbcf0-10e6-4976-a31d-507610820604",
+    "query": "MATCH (p:PoliticalParty)-[:foundedBy]->(pol:Politician) WHERE p.name = 'Nationalist Liberal Party' RETURN pol.name, pol.gender",
+    "gql_core": true,
+    "status": "match",
+    "ms": 1.91
+   },
+   {
+    "qid": "677b7417-494f-4205-bf16-4d6012c4ebf8",
+    "query": "MATCH (c1:Country)-[:hasDiplomaticRelationWith]->(c2:Country)-[:memberOf]->(io:InternationalOrganization) WHERE io.name = 'NATO' RETURN c1.name ORDER BY c1.founding_date DESC LIMIT 1",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 8.17,
+    "rows": 1
+   },
+   {
+    "qid": "40f9c59d-6b07-4418-8a57-834c100cb520",
+    "query": "MATCH (p:Politician)-[:memberOf]->(pp:PoliticalParty), (c:Country)-[:hasHeadOfState]->(p) WHERE pp.name = 'Socialist Party' AND c.name = 'France' RETURN p.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.14
+   },
+   {
+    "qid": "b45c932c-90c9-49a5-9064-b6a8a999e06d",
+    "query": "MATCH (p:PoliticalParty)-[:headedBy]->(pol:Politician) WHERE pol.name IN ['Nicolas Sarkozy', 'Jacques Chirac'] RETURN DISTINCT p.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 8.87
+   },
+   {
+    "qid": "3d837143-c1f4-4ef1-8290-1e6f3baf1c8f",
+    "query": "MATCH (p:Politician)<-[:foundedBy]-(pp:PoliticalParty) WHERE pp.name = 'Nationalist Liberal Party' RETURN p.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 1.34
+   },
+   {
+    "qid": "ce88c880-3dda-443d-a811-e308d49a0cf4",
+    "query": "MATCH (p:Politician)<-[:headedBy]-(:PoliticalParty) RETURN DISTINCT p.schools_attended",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 34.26,
+    "rows": 1741
+   },
+   {
+    "qid": "c0f60a7a-998e-45f6-851e-a06c1ce86923",
+    "query": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position) WHERE pos.name = 'prime minister' AND EXISTS((p)-[:holdsPosition]->(pos)-[:leads]->(:GovernmentOrganization)-[:belongsTo]->(:Country {name: 'Cambodia'})) RETURN p.name UNION MATCH (p:Politician)-[:memberOf]->(party:PoliticalParty) WHERE party.name = 'Khmer Renovation' RETURN p.name",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 235.18,
+    "rows": 2
+   },
+   {
+    "qid": "81ac29c4-7742-4165-896f-11d36c541161",
+    "query": "MATCH (c:Country)-[:memberOf]->(io:InternationalOrganization) WHERE io.name = 'Organisation of African, Caribbean and Pacific States' RETURN c.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.63
+   },
+   {
+    "qid": "0773c9a2-32d2-4cec-867f-c9ad448f6874",
+    "query": "MATCH (p:PoliticalParty)-[:operatesIn]->(c:Country {name: 'United Kingdom'}), (p)-[:memberOf]-(pol:Politician {name: 'Jim Sillars'}) RETURN p.name, p.founding_date",
+    "gql_core": true,
+    "status": "match",
+    "ms": 32.7
+   },
+   {
+    "qid": "68f81304-b81d-4981-8640-e7940503624c",
+    "query": "MATCH (p:Politician)<-[:hasHeadOfState|hasHeadOfGovernment]-(c:Country) WHERE c.name = 'Germany' RETURN DISTINCT p.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 1.77
+   },
+   {
+    "qid": "fd7dcb56-98dd-4df4-a18a-5463dd018c99",
+    "query": "MATCH (p:PoliticalParty)-[:headedBy]->(d:Politician {name: 'David Babayan'}), (p)-[:operatesIn]->(c:Country {name: 'Republic of Artsakh'}) RETURN p.name, p.founding_date",
+    "gql_core": true,
+    "status": "match",
+    "ms": 2.19
+   },
+   {
+    "qid": "f865d055-36c7-4065-a12d-7dce0803bb36",
+    "query": "MATCH (country:Country)-[:memberOf]->(internationalOrganization:InternationalOrganization) WHERE internationalOrganization.name = 'Universal Postal Union' OPTIONAL MATCH (country)-[:hasDiplomaticRelationWith]->(otherCountry:Country) RETURN country.name, count(DISTINCT otherCountry)",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 21.43,
+    "rows": 174
+   },
+   {
+    "qid": "068bec9d-b8b0-4a07-b610-616b1314ea12",
+    "query": "MATCH (morocco:Country {name: 'Morocco'})-[:hasDiplomaticRelationWith]-(country:Country) WITH country, morocco OPTIONAL MATCH (country)-[:hasDiplomaticRelationWith]-(otherCountry:Country) WHERE otherCountry <> morocco RETURN country.name, count(DISTINCT otherCountry) AS num_diplomatic_relations",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 36.45,
+    "rows": 30
+   },
+   {
+    "qid": "6647bc09-7b8f-497a-9931-f84268277c82",
+    "query": "MATCH (p:Politician)<-[:foundedBy]-(pp:PoliticalParty) WHERE p.name = 'Konstantinos Mitsotakis' RETURN pp.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 27.91
+   },
+   {
+    "qid": "eaae7d19-5d10-41d5-9818-096b5a88e80e",
+    "query": "MATCH (p:Politician {name: 'Nicolas Sarkozy'})<-[:headedBy]-(party:PoliticalParty) OPTIONAL MATCH (party)-[:foundedBy]->(founder:Politician) RETURN party.name, count(DISTINCT founder)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 10.16
+   },
+   {
+    "qid": "5883dfaf-3979-473d-b8a3-29d5dbfc6f50",
+    "query": "MATCH (country:Country)-[:memberOf]->(org:InternationalOrganization {name: 'Asian Development Bank'}), (country)-[:hasHeadOfGovernment]->(politician:Politician {name: 'Willy Brandt'}) RETURN country.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 4.27
+   }
+  ]
+ }
+}

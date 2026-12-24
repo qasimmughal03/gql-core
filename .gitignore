@@ -19,6 +19,7 @@ benchmark/results/*
 !benchmark/results/nl_benchmark_manifest.json
 !benchmark/results/perf/
 !benchmark/results/backends/
+!benchmark/results/stores/
 !benchmark/results/cypherbench_nl2cypher__*.json
 !benchmark/results/metaqa_nl2cypher__*.json
 !benchmark/results/gemini_nl_benchmark_answers.xlsx

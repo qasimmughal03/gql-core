@@ -1,5 +1,7 @@
 """Regressions found by running CypherBench gold queries on GQL-Core."""
 
+import pytest
+
 from gql_core import Edge, Node, PropertyGraph, run
 from gql_core.query.parser import parse
 
@@ -286,3 +288,28 @@ def test_pattern_predicate_may_reuse_a_relationship_of_the_enclosing_match():
         q = f"MATCH (a:Person)-[:KNOWS]->(b) WHERE {where} RETURN b.name AS friend"
         assert run(q, g) == [{"friend": "Bob"}], where
     assert run("MATCH (a:Person)-[:KNOWS]->(b) WHERE NOT EXISTS { (a)-[:KNOWS]->(b) } RETURN b.name AS f", g) == []
+
+
+@pytest.mark.parametrize("condition, names", [
+    ("p.name = toLower('ANN')", ["ann"]),
+    ("p.name <> toLower('ANN')", ["bob"]),
+    ("p.age = 30 + 4", ["ann"]),
+    ("p.age > abs(-40)", ["bob"]),
+    ("p.tags = ['x', 'y']", ["ann"]),
+    ("p.age = p.age", ["ann", "bob"]),
+])
+def test_where_with_one_comparison_evaluates_its_right_side(condition, names):
+    """The planner compared the property with the unevaluated expression, so nothing matched."""
+    g = PropertyGraph()
+    g.add_node(Node("a", "P", {"name": "ann", "age": 34, "tags": ["x", "y"]}))
+    g.add_node(Node("b", "P", {"name": "bob", "age": 51, "tags": []}))
+    assert [r["n"] for r in run(f"MATCH (p:P) WHERE {condition} RETURN p.name AS n ORDER BY n", g)] == names
+
+
+def test_inline_property_map_evaluates_its_values():
+    g = PropertyGraph()
+    g.add_node(Node("a", "P", {"name": "ann", "age": 34}))
+    g.add_node(Node("b", "Q", {"x": 3}))
+    g.add_edge(Edge("e", "T", "a", "b"))
+    for pattern in ("(p:P {name: toLower('ANN')})", "(p:P {age: 30 + 4})", "(p:P)-[:T]->(:Q {x: abs(-3)})"):
+        assert run(f"MATCH {pattern} RETURN p.name AS n", g) == [{"n": "ann"}], pattern

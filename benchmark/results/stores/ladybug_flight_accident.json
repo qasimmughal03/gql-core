@@ -1,0 +1,1395 @@
+{
+ "store": "ladybug",
+ "graph": "flight_accident",
+ "load": {
+  "nodes": 1683,
+  "edges": 2212,
+  "seconds": 1.3
+ },
+ "gold": [
+  {
+   "qid": "ff429c7d-42b0-4b3b-972d-1284e0164e2c",
+   "status": "match",
+   "ms": 1324.45
+  },
+  {
+   "qid": "93ab0e74-ae5c-45fa-8d5f-31fbf4d635a2",
+   "status": "match",
+   "ms": 39.58
+  },
+  {
+   "qid": "d8dbaf06-d2fe-4e34-903d-63b37f155ebf",
+   "status": "match",
+   "ms": 18.01
+  },
+  {
+   "qid": "2c69cbfb-5586-4fea-9362-dfca8d2b3974",
+   "status": "match",
+   "ms": 6.91
+  },
+  {
+   "qid": "62032476-9450-40a3-a93b-35153b58479d",
+   "status": "match",
+   "ms": 10.47
+  },
+  {
+   "qid": "6320e534-f0dd-4b28-8224-bbef3a5eb180",
+   "status": "match",
+   "ms": 11.76
+  },
+  {
+   "qid": "77d6a1ae-1830-4943-a8d9-51a747ccb620",
+   "status": "match",
+   "ms": 7.98
+  },
+  {
+   "qid": "b759ba57-97f5-4952-8566-58808efc4767",
+   "status": "match",
+   "ms": 8.44
+  },
+  {
+   "qid": "91554936-08c9-4012-a49a-d756dca42d9f",
+   "status": "match",
+   "ms": 5.09
+  },
+  {
+   "qid": "79a90866-e0fd-457c-9977-ec710fb6899e",
+   "status": "match",
+   "ms": 10.13
+  },
+  {
+   "qid": "a5b6a031-dbb2-4991-b5a0-b80124de5d14",
+   "status": "match",
+   "ms": 4.03
+  },
+  {
+   "qid": "143d6181-d481-433f-b355-251634bc22a7",
+   "status": "match",
+   "ms": 18.61
+  },
+  {
+   "qid": "f330a387-ba8d-4895-ac32-b4b4b53857af",
+   "status": "match",
+   "ms": 6.9
+  },
+  {
+   "qid": "9d8059ea-1d47-43c8-b2f0-0ce437036f4c",
+   "status": "match",
+   "ms": 6.8
+  },
+  {
+   "qid": "cbccfce8-9347-442e-b67d-2d22a4fadc24",
+   "status": "match",
+   "ms": 29.94
+  },
+  {
+   "qid": "3b544fc4-bb90-4859-afc8-914365f137fc",
+   "status": "match",
+   "ms": 6.69
+  },
+  {
+   "qid": "0f3dbdb0-6b02-4ed8-8964-b6da3f0ae9c9",
+   "status": "match",
+   "ms": 11.48
+  },
+  {
+   "qid": "cf67f0ab-d4d3-4e18-842b-47428dddce33",
+   "status": "match",
+   "ms": 10.93
+  },
+  {
+   "qid": "f7c484a2-5db9-4177-aafa-72bb7a6cee02",
+   "status": "mismatch",
+   "ms": 16.09,
+   "rows": 14,
+   "tie_only": true
+  },
+  {
+   "qid": "9ced4ba6-f728-417e-a22c-fd4cc9366972",
+   "status": "match",
+   "ms": 10.05
+  },
+  {
+   "qid": "e43d2907-daa4-4ac8-8725-ecac69a64848",
+   "status": "match",
+   "ms": 7.77
+  },
+  {
+   "qid": "d40780b7-ea79-4fd1-9f59-2677e0d25d74",
+   "status": "match",
+   "ms": 7.86
+  },
+  {
+   "qid": "06a0e95a-31a8-4b69-95af-24dc0d732b37",
+   "status": "match",
+   "ms": 6.38
+  },
+  {
+   "qid": "0a81b219-7a72-4dd8-bdce-2cb4989216a6",
+   "status": "match",
+   "ms": 10.23
+  },
+  {
+   "qid": "909a26c2-37eb-49a4-9e2a-36688b8460f6",
+   "status": "match",
+   "ms": 49.49
+  },
+  {
+   "qid": "4b207cc6-5054-4e62-bf40-5b95acefc489",
+   "status": "match",
+   "ms": 11.32
+  },
+  {
+   "qid": "0245150d-ce55-4900-abf7-37e7ac3ed0eb",
+   "status": "match",
+   "ms": 14.95
+  },
+  {
+   "qid": "34556a91-40cb-42d8-a297-7f112afb6a8b",
+   "status": "match",
+   "ms": 5.39
+  },
+  {
+   "qid": "916f5e4c-3cf6-4c00-aa24-5f3497f1ccc1",
+   "status": "match",
+   "ms": 6.84
+  },
+  {
+   "qid": "0882a18e-e9ca-4d98-afef-70b3cfe557e6",
+   "status": "match",
+   "ms": 6.53
+  },
+  {
+   "qid": "1cfe704a-be27-4915-849d-ada3deea6e4c",
+   "status": "match",
+   "ms": 6.56
+  },
+  {
+   "qid": "5305e108-c717-4ba8-b70d-b276ed75609b",
+   "status": "match",
+   "ms": 10.26
+  },
+  {
+   "qid": "cd33e17a-1109-44fb-93e9-5a651ccb835a",
+   "status": "match",
+   "ms": 12.02
+  },
+  {
+   "qid": "f9b15e37-16ee-4ee6-af62-aea2d8d5f1e0",
+   "status": "match",
+   "ms": 3.74
+  },
+  {
+   "qid": "1589d423-e502-4228-87af-dbdfb3e99f98",
+   "status": "match",
+   "ms": 7.97
+  },
+  {
+   "qid": "36b522bb-62b6-45d4-aaf7-e87de99995ce",
+   "status": "match",
+   "ms": 7.05
+  },
+  {
+   "qid": "d83aaaaf-508f-42df-9911-f4b60dd40e65",
+   "status": "match",
+   "ms": 5.12
+  },
+  {
+   "qid": "2de16ac0-7626-4788-a91c-17b71454e1c8",
+   "status": "match",
+   "ms": 18.29
+  },
+  {
+   "qid": "f265c5e3-20d1-4481-92ca-4537f93466a2",
+   "status": "match",
+   "ms": 9.97
+  },
+  {
+   "qid": "2d5ca45f-f5e8-4258-8a76-35806e6d7f19",
+   "status": "match",
+   "ms": 13.9
+  },
+  {
+   "qid": "59689af4-b48e-46a9-8259-db1c079bfba8",
+   "status": "match",
+   "ms": 11.47
+  },
+  {
+   "qid": "39e262c4-4430-406f-8137-ef7271998775",
+   "status": "match",
+   "ms": 7.68
+  },
+  {
+   "qid": "76c911d1-148a-4dcc-95c7-cf49ed08801b",
+   "status": "match",
+   "ms": 12.93
+  },
+  {
+   "qid": "11305436-476f-4e74-bbe4-7468a16cd68f",
+   "status": "match",
+   "ms": 10.85
+  },
+  {
+   "qid": "9e39d828-775a-4b5a-9d81-6729fd59d7a3",
+   "status": "match",
+   "ms": 11.54
+  },
+  {
+   "qid": "29f698ad-ba1e-4717-b768-998349b62965",
+   "status": "match",
+   "ms": 7.33
+  },
+  {
+   "qid": "ab891a64-2197-4f41-91e9-204b5538f3fd",
+   "status": "match",
+   "ms": 10.2
+  },
+  {
+   "qid": "d05655b0-454b-47e7-862f-5c6f362405f8",
+   "status": "match",
+   "ms": 7.95
+  },
+  {
+   "qid": "17275690-a3df-415b-bfd1-c4f74f0d1e6e",
+   "status": "match",
+   "ms": 12.16
+  },
+  {
+   "qid": "281f4568-2e58-4d3f-8dff-1ce04afbc0df",
+   "status": "match",
+   "ms": 20.74
+  },
+  {
+   "qid": "f411e690-32a5-4488-82d7-3a724b517f99",
+   "status": "match",
+   "ms": 12.67
+  },
+  {
+   "qid": "64cf4f37-0e9a-4b2f-964f-58e569f46af3",
+   "status": "match",
+   "ms": 8.47
+  },
+  {
+   "qid": "f581c7e9-a189-47d1-8ab6-a489635f0bdf",
+   "status": "match",
+   "ms": 29.62
+  },
+  {
+   "qid": "22e968a6-b56b-42b2-9c13-83ad4383609b",
+   "status": "match",
+   "ms": 15.23
+  },
+  {
+   "qid": "17e8847e-ae80-450c-b7b0-e13a4fa94dcd",
+   "status": "match",
+   "ms": 7.76
+  },
+  {
+   "qid": "2905b85e-9d10-4366-a7a6-defd89437225",
+   "status": "match",
+   "ms": 11.28
+  },
+  {
+   "qid": "168ce5e4-8b46-4a7a-a080-66f58fa95bd3",
+   "status": "match",
+   "ms": 6.86
+  },
+  {
+   "qid": "91c17b7c-641c-4b18-9325-b6eccdf9f2e7",
+   "status": "match",
+   "ms": 13.33
+  },
+  {
+   "qid": "b8bdc7b3-6b67-49e3-a211-b8ec455ad097",
+   "status": "match",
+   "ms": 13.25
+  },
+  {
+   "qid": "1aa2c918-dea8-4c6b-82ac-708641302d78",
+   "status": "match",
+   "ms": 8.0
+  },
+  {
+   "qid": "498e4613-6c00-4e1c-aad4-8ef3857a775e",
+   "status": "match",
+   "ms": 9.55
+  },
+  {
+   "qid": "3f7e1fa9-c3f5-462d-8f8f-9da98dd461a3",
+   "status": "match",
+   "ms": 5.43
+  },
+  {
+   "qid": "16ec5e8c-b81f-489d-8b0b-21894bde152c",
+   "status": "match",
+   "ms": 12.57
+  },
+  {
+   "qid": "4d74f7ef-33f7-48d2-a9b6-5cb9042c8f4b",
+   "status": "match",
+   "ms": 11.92
+  },
+  {
+   "qid": "a34701df-5ecd-4591-90e5-c1e530c23c7f",
+   "status": "match",
+   "ms": 12.52
+  },
+  {
+   "qid": "6170926e-3f5e-4f07-ac53-0df9f2390ee5",
+   "status": "match",
+   "ms": 10.28
+  },
+  {
+   "qid": "821c6b82-d08c-4d70-b8f9-0cfcfa07dc00",
+   "status": "match",
+   "ms": 6.31
+  },
+  {
+   "qid": "e7795ef7-9edc-40c2-88d7-17dc7619be5f",
+   "status": "match",
+   "ms": 17.64
+  },
+  {
+   "qid": "6612f9a2-5f1d-42f6-aa51-59756b2a17ca",
+   "status": "match",
+   "ms": 14.13
+  },
+  {
+   "qid": "d8ebd0aa-ec94-4635-a314-c1c33b659c5a",
+   "status": "match",
+   "ms": 16.03
+  },
+  {
+   "qid": "8d050038-4e73-43e4-ad18-0b7ee1a137c2",
+   "status": "match",
+   "ms": 4.55
+  },
+  {
+   "qid": "ab2ad73f-ea17-4f7c-89fd-08c6b9933acd",
+   "status": "match",
+   "ms": 4.23
+  },
+  {
+   "qid": "785e9e15-8906-4a01-9cb2-7e2362a376d2",
+   "status": "match",
+   "ms": 13.84
+  },
+  {
+   "qid": "e1f0ed29-4284-47eb-8895-37bbdca8e0d6",
+   "status": "match",
+   "ms": 4.57
+  },
+  {
+   "qid": "8593b48b-329d-47b3-9a4d-ecbcffa185de",
+   "status": "match",
+   "ms": 4.82
+  },
+  {
+   "qid": "ecff50a5-6cc7-49fc-b6bd-11ba37bd5b83",
+   "status": "match",
+   "ms": 5.09
+  },
+  {
+   "qid": "87b87779-fb01-4097-b417-b029ec0e03c4",
+   "status": "match",
+   "ms": 9.24
+  },
+  {
+   "qid": "6a164c27-ce21-4dca-b45e-4ca02e9bbcbc",
+   "status": "match",
+   "ms": 9.16
+  },
+  {
+   "qid": "210187aa-e490-431e-9e20-1375aa6cf3ee",
+   "status": "match",
+   "ms": 4.87
+  },
+  {
+   "qid": "0e209a1b-3460-4ce7-8aa3-81d6b0d22aa0",
+   "status": "match",
+   "ms": 4.51
+  },
+  {
+   "qid": "c5f302f2-26cd-4733-a6f8-fe6fb410bc99",
+   "status": "match",
+   "ms": 11.27
+  },
+  {
+   "qid": "203c08d7-5e3a-47f5-b05e-b2c6d27946c7",
+   "status": "match",
+   "ms": 11.37
+  },
+  {
+   "qid": "93567b31-fda0-4b63-a0dc-abe3da0ce29c",
+   "status": "match",
+   "ms": 6.13
+  },
+  {
+   "qid": "34280834-51d2-4a51-be3a-02ae354ba3b7",
+   "status": "match",
+   "ms": 8.24
+  },
+  {
+   "qid": "b0b4cf12-dc8d-4d36-b516-0e1971f9abc9",
+   "status": "match",
+   "ms": 16.53
+  },
+  {
+   "qid": "63157043-2ca8-4416-bd83-87c89afe8cb8",
+   "status": "match",
+   "ms": 4.79
+  },
+  {
+   "qid": "adf3c4a8-916d-4092-ad56-74436f21807b",
+   "status": "match",
+   "ms": 9.93
+  },
+  {
+   "qid": "7b450f61-fad7-4ca7-b408-1a6ebdfc098a",
+   "status": "match",
+   "ms": 3.57
+  },
+  {
+   "qid": "99313abe-e20b-400f-8904-7981cdeca370",
+   "status": "match",
+   "ms": 5.31
+  },
+  {
+   "qid": "d0ef7612-14b3-4755-8a6f-4ef4b24e99bb",
+   "status": "match",
+   "ms": 11.87
+  },
+  {
+   "qid": "9a82a465-6a85-42b3-b3e0-75299d1d68e1",
+   "status": "match",
+   "ms": 10.17
+  },
+  {
+   "qid": "75f53194-110b-45ff-80a5-ded7b57285de",
+   "status": "match",
+   "ms": 5.45
+  },
+  {
+   "qid": "52fcdd5b-ba15-4ca3-a0ed-1a56ed2c3b3c",
+   "status": "match",
+   "ms": 10.44
+  },
+  {
+   "qid": "62878d72-3f00-4a63-8893-fce72a4633e5",
+   "status": "match",
+   "ms": 4.81
+  },
+  {
+   "qid": "9d433b20-15c1-4c03-b2ab-bbe50407f8fd",
+   "status": "match",
+   "ms": 7.71
+  },
+  {
+   "qid": "0548c291-bf76-4df1-b9ef-8ec933b067f9",
+   "status": "match",
+   "ms": 9.57
+  },
+  {
+   "qid": "df049c23-0a66-4290-a8ab-7d1ac1969705",
+   "status": "match",
+   "ms": 8.84
+  },
+  {
+   "qid": "da5ce835-6066-4424-a009-0fa57d5f9f63",
+   "status": "match",
+   "ms": 6.08
+  },
+  {
+   "qid": "6f17abc8-a541-4e77-9e77-1851477f6e57",
+   "status": "match",
+   "ms": 13.98
+  },
+  {
+   "qid": "ef21d702-743f-4623-8537-754611c84765",
+   "status": "match",
+   "ms": 5.13
+  },
+  {
+   "qid": "0deee737-e2e5-40d3-a188-c54bdfd5a268",
+   "status": "match",
+   "ms": 3.97
+  },
+  {
+   "qid": "a03ad403-9d4f-4aa5-87cc-1c4004de8804",
+   "status": "match",
+   "ms": 8.93
+  },
+  {
+   "qid": "d37d6da4-7814-4f5d-af68-698f941c570e",
+   "status": "match",
+   "ms": 8.62
+  },
+  {
+   "qid": "f34ae1cf-d0b9-4e6f-851e-9df9662a6f07",
+   "status": "match",
+   "ms": 8.81
+  },
+  {
+   "qid": "81b1f0da-6037-45bf-a541-9141d56b5012",
+   "status": "match",
+   "ms": 12.31
+  },
+  {
+   "qid": "a9de2625-45ff-45f4-b832-c2637dc46d48",
+   "status": "match",
+   "ms": 4.91
+  },
+  {
+   "qid": "c0a24565-b569-4e65-a946-7c9a4a7d2d65",
+   "status": "match",
+   "ms": 9.74
+  },
+  {
+   "qid": "b1f5e46e-125a-4954-ae0c-88536f946e4b",
+   "status": "match",
+   "ms": 11.38
+  },
+  {
+   "qid": "9ebd6b65-44fc-4c08-a2e6-dc8f38870132",
+   "status": "match",
+   "ms": 5.77
+  },
+  {
+   "qid": "8485d8b6-8b58-4c80-91c5-e15f2d7c6bf8",
+   "status": "match",
+   "ms": 3.65
+  },
+  {
+   "qid": "45d72249-f82d-4f74-b7fe-c04d94496fc7",
+   "status": "match",
+   "ms": 4.09
+  },
+  {
+   "qid": "9d21a2b8-fcb1-4f0c-8631-a7470d481c85",
+   "status": "match",
+   "ms": 5.65
+  },
+  {
+   "qid": "1a05bc3a-5cd7-43b1-b6ee-880941e8c7d8",
+   "status": "match",
+   "ms": 5.57
+  },
+  {
+   "qid": "7eef8610-a154-4d72-8db0-a0f9b5dae221",
+   "status": "match",
+   "ms": 13.09
+  },
+  {
+   "qid": "da09e771-9079-4f29-9fb6-80f257485500",
+   "status": "match",
+   "ms": 14.8
+  },
+  {
+   "qid": "4597621d-99ec-4059-82ee-372813631e84",
+   "status": "match",
+   "ms": 5.82
+  },
+  {
+   "qid": "3663de88-5f9a-4064-9a98-c103bfd42bf6",
+   "status": "match",
+   "ms": 5.99
+  },
+  {
+   "qid": "75235715-7599-4a36-ae17-f1f3ad87360a",
+   "status": "match",
+   "ms": 4.76
+  },
+  {
+   "qid": "17e9f281-1c7c-43f6-aab1-823a4bd4413e",
+   "status": "match",
+   "ms": 8.61
+  },
+  {
+   "qid": "d3359ea1-8082-4c6d-a64a-54a1de41f7c0",
+   "status": "match",
+   "ms": 12.27
+  },
+  {
+   "qid": "839115e8-6788-428f-be5a-25c04257f57f",
+   "status": "match",
+   "ms": 10.79
+  },
+  {
+   "qid": "eeef1ecf-6f47-418a-b466-cb69c7d043e0",
+   "status": "match",
+   "ms": 6.3
+  },
+  {
+   "qid": "c34ad241-00b9-483d-a52c-6e460f29988a",
+   "status": "match",
+   "ms": 5.77
+  },
+  {
+   "qid": "3578bb63-d6da-48ab-bb1f-95829e158bca",
+   "status": "match",
+   "ms": 6.54
+  },
+  {
+   "qid": "93ab6592-24f8-42b4-b91a-9ad3136dce9d",
+   "status": "match",
+   "ms": 10.99
+  },
+  {
+   "qid": "737ff3ee-a333-4c81-9f60-5a60eae0ed87",
+   "status": "match",
+   "ms": 8.06
+  },
+  {
+   "qid": "76fff9e8-22e8-4ea4-84ee-5b4a6b4b3ecd",
+   "status": "match",
+   "ms": 11.57
+  },
+  {
+   "qid": "d4538c89-3769-4f1c-8a12-05de4ccd975f",
+   "status": "match",
+   "ms": 6.93
+  },
+  {
+   "qid": "667e5b1a-1bea-4d32-8062-db1d7953f1e9",
+   "status": "match",
+   "ms": 12.49
+  },
+  {
+   "qid": "69c6a32c-d7da-44b1-ba9f-ae0cf6590f18",
+   "status": "match",
+   "ms": 8.1
+  },
+  {
+   "qid": "6460b43f-4950-437a-ad9e-dd4408cb5d88",
+   "status": "match",
+   "ms": 4.73
+  },
+  {
+   "qid": "92e12ff9-cadd-49f6-996b-a229e6739840",
+   "status": "match",
+   "ms": 5.25
+  },
+  {
+   "qid": "2767bf08-ef16-4634-b9fe-33430935b319",
+   "status": "match",
+   "ms": 10.18
+  },
+  {
+   "qid": "d0658a9a-4fb0-4803-a136-80adafdf7e49",
+   "status": "match",
+   "ms": 6.78
+  },
+  {
+   "qid": "47fe58b8-1678-4dc1-b979-9514508acebd",
+   "status": "match",
+   "ms": 5.59
+  },
+  {
+   "qid": "0510a184-0934-48e2-af9d-75482987130b",
+   "status": "match",
+   "ms": 7.38
+  },
+  {
+   "qid": "7691948b-7a81-4643-8a8a-1901612ab989",
+   "status": "match",
+   "ms": 5.87
+  },
+  {
+   "qid": "9e25aa42-b560-449a-91e4-9b6a8e8620bc",
+   "status": "match",
+   "ms": 12.49
+  },
+  {
+   "qid": "8cf1e0ba-4055-49e9-8e45-a1b7394b111d",
+   "status": "match",
+   "ms": 9.06
+  },
+  {
+   "qid": "cd852481-e1cb-4920-a90d-84ecc005ee11",
+   "status": "match",
+   "ms": 9.91
+  },
+  {
+   "qid": "a669524d-71f1-491b-aa36-b6c89180c5a1",
+   "status": "match",
+   "ms": 3.69
+  },
+  {
+   "qid": "273a8763-5c31-429c-b8e9-78ad89efb39e",
+   "status": "match",
+   "ms": 5.92
+  },
+  {
+   "qid": "c6b5eee2-20b5-4240-9443-6fbc960acfd1",
+   "status": "match",
+   "ms": 3.68
+  },
+  {
+   "qid": "11e8d87d-b916-4a26-bb09-f3b52045a138",
+   "status": "match",
+   "ms": 12.5
+  },
+  {
+   "qid": "dff0e555-97ef-4a00-968a-67903ffb7d38",
+   "status": "match",
+   "ms": 6.42
+  },
+  {
+   "qid": "f15ff5e2-410d-4c32-b354-840affddc3ca",
+   "status": "match",
+   "ms": 11.21
+  },
+  {
+   "qid": "60ed8d2a-cb01-4b59-8604-5abccd125ed6",
+   "status": "match",
+   "ms": 8.63
+  },
+  {
+   "qid": "71fde40d-fc49-48c4-a1b2-e4e3085f756c",
+   "status": "match",
+   "ms": 6.16
+  },
+  {
+   "qid": "e2513aae-318f-4c8a-bf39-3d38011c84dc",
+   "status": "match",
+   "ms": 13.5
+  },
+  {
+   "qid": "758a29ae-3b7e-4598-acd9-76215273c0c7",
+   "status": "match",
+   "ms": 14.12
+  },
+  {
+   "qid": "fcd2adb6-2269-4f86-b7b7-887245234be6",
+   "status": "match",
+   "ms": 8.62
+  },
+  {
+   "qid": "d431f2e3-a1a1-4706-952e-e4e29853442f",
+   "status": "match",
+   "ms": 7.64
+  },
+  {
+   "qid": "8617ce5b-3bfc-4e4f-b116-48668fc7f115",
+   "status": "match",
+   "ms": 11.79
+  },
+  {
+   "qid": "23c6b9bd-a6c1-4c0d-a1c9-d45625b56f6e",
+   "status": "mismatch",
+   "ms": 7.93,
+   "rows": 7,
+   "tie_only": true
+  },
+  {
+   "qid": "5a003f58-ef11-44cf-9eff-e2d1720b1b2f",
+   "status": "match",
+   "ms": 6.22
+  },
+  {
+   "qid": "64ea27de-d134-474c-8082-47ddd3cb5f91",
+   "status": "match",
+   "ms": 15.07
+  },
+  {
+   "qid": "8d614117-e38b-44ec-9f7a-3c0bad0c996b",
+   "status": "match",
+   "ms": 6.76
+  },
+  {
+   "qid": "93ddfe79-a307-4728-9e4f-ef66a9de3d45",
+   "status": "mismatch",
+   "ms": 6.07,
+   "rows": 7,
+   "tie_only": true
+  },
+  {
+   "qid": "09648530-5fbf-419d-af64-1bad55e9a834",
+   "status": "match",
+   "ms": 7.74
+  },
+  {
+   "qid": "b6dd3572-7ad6-4813-918d-915c4c34cf4e",
+   "status": "match",
+   "ms": 10.59
+  },
+  {
+   "qid": "ac64c65a-fb34-4942-9767-2c79411ffe4c",
+   "status": "match",
+   "ms": 13.46
+  },
+  {
+   "qid": "2aa3ad2f-b114-4669-b6ae-b7b39733c1ea",
+   "status": "match",
+   "ms": 6.33
+  },
+  {
+   "qid": "a5c7a80b-2e71-4767-ba1b-e3f151a0e15b",
+   "status": "match",
+   "ms": 12.87
+  },
+  {
+   "qid": "b5c8ecfb-b8fe-46f1-a71a-815fc25176e5",
+   "status": "match",
+   "ms": 5.34
+  },
+  {
+   "qid": "a55f2df9-de1b-4e03-a7f5-808c474db7f3",
+   "status": "match",
+   "ms": 12.05
+  },
+  {
+   "qid": "d55c79cb-75f8-40d0-ac74-e6619b5211cb",
+   "status": "match",
+   "ms": 9.44
+  },
+  {
+   "qid": "c35d9fa7-690b-4573-b027-f0a5e510ce2b",
+   "status": "match",
+   "ms": 4.64
+  },
+  {
+   "qid": "b68ffcb4-82cc-4dad-8007-c563f0ac3125",
+   "status": "match",
+   "ms": 5.38
+  },
+  {
+   "qid": "c79f6f7a-52ee-4d7b-b420-802c19a7c0e2",
+   "status": "match",
+   "ms": 7.17
+  },
+  {
+   "qid": "063f4b61-0848-4ec8-afa4-60f353894e05",
+   "status": "match",
+   "ms": 5.48
+  },
+  {
+   "qid": "1da3b437-281e-42dc-9dac-f617d2f50859",
+   "status": "match",
+   "ms": 4.82
+  },
+  {
+   "qid": "9af6d17e-0214-4cb4-8a66-635230fd7813",
+   "status": "match",
+   "ms": 3.35
+  },
+  {
+   "qid": "78d5740d-f6bb-490d-b350-cc90cd7e3aff",
+   "status": "match",
+   "ms": 11.71
+  },
+  {
+   "qid": "e4e05191-dcc2-420c-ac5d-88877b7d2473",
+   "status": "match",
+   "ms": 6.25
+  },
+  {
+   "qid": "de14261c-2e97-4730-8f99-de4e91c87369",
+   "status": "match",
+   "ms": 5.23
+  },
+  {
+   "qid": "50bbcdc9-707d-4c8c-8dfa-25061a72369e",
+   "status": "match",
+   "ms": 5.62
+  },
+  {
+   "qid": "c7ea6bfe-380c-43f9-8a60-51a996938744",
+   "status": "match",
+   "ms": 10.8
+  },
+  {
+   "qid": "0c26b909-4545-4656-bc14-c86aa3c6eab2",
+   "status": "match",
+   "ms": 5.31
+  },
+  {
+   "qid": "2d155826-7a57-4012-a300-d3856662ca00",
+   "status": "match",
+   "ms": 8.69
+  },
+  {
+   "qid": "00c50f73-b5ed-4ee2-9d0d-8d86d21b81e8",
+   "status": "match",
+   "ms": 7.14
+  },
+  {
+   "qid": "400c8b2a-d232-41d9-b568-13d654523b2b",
+   "status": "match",
+   "ms": 4.9
+  },
+  {
+   "qid": "acaf73a9-a2c2-470e-8da6-95bed6eaf54c",
+   "status": "match",
+   "ms": 5.97
+  },
+  {
+   "qid": "2fffb0a9-e821-475a-90d4-324468d2df9a",
+   "status": "match",
+   "ms": 5.5
+  },
+  {
+   "qid": "eadf52cf-f7c1-4b3a-a17d-176f98ad249b",
+   "status": "match",
+   "ms": 8.1
+  },
+  {
+   "qid": "c54b9f25-1d3b-4df6-88e8-bd37b9eb305e",
+   "status": "match",
+   "ms": 3.35
+  },
+  {
+   "qid": "8a16ac1f-e3f9-42ea-a5db-c2c04aed8de5",
+   "status": "match",
+   "ms": 5.51
+  },
+  {
+   "qid": "c81fbb3e-741c-49b1-a940-6e081ba1842b",
+   "status": "match",
+   "ms": 3.94
+  },
+  {
+   "qid": "1a362a72-8818-458e-a676-ea0fe100a795",
+   "status": "match",
+   "ms": 5.47
+  },
+  {
+   "qid": "0ef793f7-1a2d-4dc7-8b8d-0942c32c08c6",
+   "status": "match",
+   "ms": 8.99
+  }
+ ],
+ "generated": {
+  "seed0": [
+   {
+    "qid": "00c50f73-b5ed-4ee2-9d0d-8d86d21b81e8",
+    "query": "MATCH (f:FlightAccident)-[:destinedFor]->(a:Airport), (f)-[:operatedBy]->(o:Operator) WHERE o.name = 'Ukraine International Airlines' RETURN a.name, a.icao_code",
+    "gql_core": true,
+    "status": "match",
+    "ms": 11.6
+   },
+   {
+    "qid": "1cfe704a-be27-4915-849d-ada3deea6e4c",
+    "query": "MATCH (am:AircraftManufacturer {name: 'PZL Mielec'})<-[:manufacturedBy]-(ac:AircraftModel) RETURN ac.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 3.15
+   },
+   {
+    "qid": "62032476-9450-40a3-a93b-35153b58479d",
+    "query": "MATCH (f:FlightAccident)-[:departsFrom]->(a:Airport) WHERE f.name = 'South African Airways Flight 201' RETURN a.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 4.39
+   },
+   {
+    "qid": "23c6b9bd-a6c1-4c0d-a1c9-d45625b56f6e",
+    "query": "MATCH (f:FlightAccident)-[:destinedFor]->(a:Airport) WHERE a.name = 'Heathrow Airport' RETURN f.name ORDER BY f.number_of_injuries DESC",
+    "gql_core": false,
+    "status": "match",
+    "ms": 4.62
+   },
+   {
+    "qid": "063f4b61-0848-4ec8-afa4-60f353894e05",
+    "query": "MATCH (f:FlightAccident)-[:departsFrom]->(a:Airport) WHERE f.flight_number = '9955' AND EXISTS((f)-[:operatedBy]->(:Operator {name: 'West Caribbean Airways'})) RETURN a.name",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 637.48,
+    "rows": 0
+   },
+   {
+    "qid": "3663de88-5f9a-4064-9a98-c103bfd42bf6",
+    "query": "MATCH (accident:FlightAccident)-[:departsFrom]->(airport:Airport) WHERE airport.name = 'Yinchuan Hedong International Airport' RETURN accident.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 5.04
+   },
+   {
+    "qid": "3b544fc4-bb90-4859-afc8-914365f137fc",
+    "query": "MATCH (fa:FlightAccident)-[:involves]->(am:AircraftModel) WHERE fa.name = 'Pegasus Airlines Flight 2193' RETURN am.name, am.service_entry",
+    "gql_core": true,
+    "status": "match",
+    "ms": 5.28
+   },
+   {
+    "qid": "737ff3ee-a333-4c81-9f60-5a60eae0ed87",
+    "query": "MATCH (accident:FlightAccident)-[:departsFrom]->(airport:Airport) WHERE airport.name = 'Zvartnots International Airport' RETURN accident.name, accident.number_of_survivors",
+    "gql_core": true,
+    "status": "match",
+    "ms": 4.9
+   },
+   {
+    "qid": "8617ce5b-3bfc-4e4f-b116-48668fc7f115",
+    "query": "MATCH (departureAirport:Airport)<-[:departsFrom]-(accident:FlightAccident)-[:destinedFor]->(destinationAirport:Airport) WHERE departureAirport = destinationAirport AND NOT departureAirport.location = 'New Zealand' RETURN departureAirport.name",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 14.83,
+    "rows": 13
+   },
+   {
+    "qid": "203c08d7-5e3a-47f5-b05e-b2c6d27946c7",
+    "query": "MATCH (op:Operator)<-[:operatedBy]-(fa:FlightAccident)-[:involves]->(am:AircraftModel) WHERE am.name = 'Il-62' RETURN op.name, count(fa)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 9.42
+   },
+   {
+    "qid": "7eef8610-a154-4d72-8db0-a0f9b5dae221",
+    "query": "MATCH (f:FlightAccident)-[:destinedFor]->(a:Airport) WHERE a.name = 'Gimpo International Airport' RETURN f.name UNION MATCH (f:FlightAccident)-[:involves]->(am:AircraftModel) WHERE am.name = 'Boeing 707' RETURN f.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 9.28
+   },
+   {
+    "qid": "11305436-476f-4e74-bbe4-7468a16cd68f",
+    "query": "MATCH (f:FlightAccident)-[:departsFrom]->(a:Airport) RETURN DISTINCT a.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 6.66
+   },
+   {
+    "qid": "916f5e4c-3cf6-4c00-aa24-5f3497f1ccc1",
+    "query": "MATCH (a:FlightAccident)-[:involves]->(am:AircraftModel {name: 'Ford Trimotor'}), (a)-[:destinedFor]->(ap:Airport) RETURN ap.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 7.58
+   },
+   {
+    "qid": "eeef1ecf-6f47-418a-b466-cb69c7d043e0",
+    "query": "MATCH (f1:FlightAccident {name: 'FedEx Express Flight 14'}), (f2:FlightAccident {name: '2021 Piedade de Caratinga Beechcraft King Air crash'}) RETURN f1.number_of_deaths = f2.number_of_deaths",
+    "gql_core": true,
+    "status": "match",
+    "ms": 6.92
+   },
+   {
+    "qid": "2767bf08-ef16-4634-b9fe-33430935b319",
+    "query": "MATCH (departure_airport:Airport {name: 'Kandahar International Airport'})<-[:departsFrom]-(accident:FlightAccident)-[:destinedFor]->(destination_airport:Airport) RETURN DISTINCT destination_airport.name, destination_airport.location",
+    "gql_core": true,
+    "status": "match",
+    "ms": 6.9
+   },
+   {
+    "qid": "79a90866-e0fd-457c-9977-ec710fb6899e",
+    "query": "MATCH (fa:FlightAccident)-[:involves]->(am:AircraftModel) WHERE fa.name = '2015 Juba plane crash' RETURN am.name, am.length_metre",
+    "gql_core": true,
+    "status": "match",
+    "ms": 4.8
+   },
+   {
+    "qid": "59689af4-b48e-46a9-8259-db1c079bfba8",
+    "query": "MATCH (fa:FlightAccident) WHERE fa.date.year = 1988 RETURN fa.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 7.29
+   },
+   {
+    "qid": "2c69cbfb-5586-4fea-9362-dfca8d2b3974",
+    "query": "MATCH (a1:AircraftModel {name: 'Dash 7'}), (a2:AircraftModel {name: 'Bell 206'}) RETURN CASE WHEN a1.length_metre > a2.length_metre THEN a1.name WHEN a2.length_metre > a1.length_metre THEN a2.name ELSE 'They are of equal length' END",
+    "gql_core": true,
+    "status": "match",
+    "ms": 10.77
+   },
+   {
+    "qid": "75235715-7599-4a36-ae17-f1f3ad87360a",
+    "query": "MATCH (a1:AircraftModel {name: 'B-25 Mitchell'}), (a2:AircraftModel {name: 'Airbus A340'}) RETURN abs(a1.range_km - a2.range_km)",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 8.82,
+    "rows": 1
+   },
+   {
+    "qid": "b8bdc7b3-6b67-49e3-a211-b8ec455ad097",
+    "query": "MATCH (departure_airport:Airport)<-[:departsFrom]-(accident:FlightAccident)-[:destinedFor]->(destination_airport:Airport) WHERE destination_airport.name = 'Dalian Zhoushuizi International Airport' RETURN departure_airport.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 9.28
+   },
+   {
+    "qid": "81b1f0da-6037-45bf-a541-9141d56b5012",
+    "query": "MATCH (f:FlightAccident)-[:operatedBy]->(o:Operator), (f)-[:destinedFor]->(a:Airport) WHERE o.name = 'Philippine Air Force' OR a.name = 'Jolo Airport' RETURN f.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 12.96
+   },
+   {
+    "qid": "9d21a2b8-fcb1-4f0c-8631-a7470d481c85",
+    "query": "MATCH (am:AircraftManufacturer {name: 'Bombardier'})-[:manufacturedBy]-(model:AircraftModel) WHERE model.first_flight.year > 1978 RETURN model.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 12.47
+   },
+   {
+    "qid": "0f3dbdb0-6b02-4ed8-8964-b6da3f0ae9c9",
+    "query": "MATCH (a:AircraftModel)-[:manufacturedBy]->(m:AircraftManufacturer) WHERE a.name = 'S-92' RETURN m.name, m.launch_year",
+    "gql_core": true,
+    "status": "match",
+    "ms": 4.72
+   },
+   {
+    "qid": "b5c8ecfb-b8fe-46f1-a71a-815fc25176e5",
+    "query": "MATCH (accident:FlightAccident)-[:involves]->(aircraft:AircraftModel) WHERE aircraft.name = 'Dash 7' RETURN accident.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 5.48
+   },
+   {
+    "qid": "8d050038-4e73-43e4-ad18-0b7ee1a137c2",
+    "query": "MATCH (a:AircraftModel) RETURN a.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 3.0
+   },
+   {
+    "qid": "8cf1e0ba-4055-49e9-8e45-a1b7394b111d",
+    "query": "MATCH (a:FlightAccident)-[:departsFrom]->(airport:Airport)<-[:destinedFor]-(a) RETURN airport.name, airport.country",
+    "gql_core": true,
+    "status": "match",
+    "ms": 6.83
+   },
+   {
+    "qid": "400c8b2a-d232-41d9-b568-13d654523b2b",
+    "query": "MATCH (o:Operator) RETURN o.name ORDER BY o.launch_year ASC LIMIT 1",
+    "gql_core": true,
+    "status": "match",
+    "ms": 4.37
+   },
+   {
+    "qid": "6f17abc8-a541-4e77-9e77-1851477f6e57",
+    "query": "MATCH (fa1:FlightAccident)-[:destinedFor]->(a:Airport)<-[:destinedFor]-(fa2:FlightAccident) WHERE fa1.name = 'China Airlines Flight 006' AND fa2.name = 'American Airlines Flight 191' RETURN a.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 23.11
+   },
+   {
+    "qid": "d05655b0-454b-47e7-862f-5c6f362405f8",
+    "query": "MATCH (am:AircraftManufacturer {name: 'PZL Mielec'})<-[:manufacturedBy]-(ac:AircraftModel) RETURN ac.name, ac.wingspan_metre",
+    "gql_core": true,
+    "status": "match",
+    "ms": 4.95
+   },
+   {
+    "qid": "adf3c4a8-916d-4092-ad56-74436f21807b",
+    "query": "MATCH (a:FlightAccident)-[:involves]->(am:AircraftModel {name: 'Airbus A321'}), (a)-[:departsFrom]->(ap:Airport) RETURN ap.name, count(a)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 8.26
+   }
+  ],
+  "seed1": [
+   {
+    "qid": "f34ae1cf-d0b9-4e6f-851e-9df9662a6f07",
+    "query": "MATCH (f:FlightAccident)-[:departsFrom]->(a:Airport) RETURN DISTINCT a.name, a.location",
+    "gql_core": true,
+    "status": "match",
+    "ms": 10.59
+   },
+   {
+    "qid": "0c26b909-4545-4656-bc14-c86aa3c6eab2",
+    "query": "MATCH (accident:FlightAccident)-[:destinedFor]->(airport:Airport) WHERE airport.name = 'Samui Airport' AND accident.date.year = 2009 RETURN accident.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 15.38
+   },
+   {
+    "qid": "dff0e555-97ef-4a00-968a-67903ffb7d38",
+    "query": "MATCH (o1:Operator {name: '380th Air Expeditionary Wing'}), (o2:Operator {name: 'Air Botswana'}) RETURN abs(o1.launch_year - o2.launch_year)",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 7.38,
+    "rows": 1
+   },
+   {
+    "qid": "91554936-08c9-4012-a49a-d756dca42d9f",
+    "query": "MATCH (f1:FlightAccident {name: 'Noar Linhas Aéreas Flight 4896'}), (f2:FlightAccident {name: 'Air Moorea Flight 1121'}) RETURN f1.number_of_survivors - f2.number_of_survivors",
+    "gql_core": true,
+    "status": "match",
+    "ms": 8.17
+   },
+   {
+    "qid": "0548c291-bf76-4df1-b9ef-8ec933b067f9",
+    "query": "MATCH (fa:FlightAccident)-[:involves]->(am:AircraftModel), (fa)-[:operatedBy]->(o:Operator) WHERE am.name = 'Bombardier CRJ100/200' AND o.name = 'Endeavor Air' RETURN fa.name, fa.flight_number",
+    "gql_core": true,
+    "status": "match",
+    "ms": 10.95
+   },
+   {
+    "qid": "e4e05191-dcc2-420c-ac5d-88877b7d2473",
+    "query": "MATCH (p1:AircraftManufacturer {name: 'Production Corporation Polyot'}), (p2:AircraftManufacturer {name: 'Saab Group'}) RETURN CASE WHEN p1.launch_year > p2.launch_year THEN p1.name ELSE p2.name END",
+    "gql_core": true,
+    "status": "match",
+    "ms": 6.28
+   },
+   {
+    "qid": "da5ce835-6066-4424-a009-0fa57d5f9f63",
+    "query": "MATCH (fa:FlightAccident)-[:involves]->(am:AircraftModel) WHERE am.name = 'Dash 7' RETURN fa.name, fa.location",
+    "gql_core": true,
+    "status": "match",
+    "ms": 4.82
+   },
+   {
+    "qid": "6320e534-f0dd-4b28-8224-bbef3a5eb180",
+    "query": "MATCH (op:Operator)<-[:operatedBy]-(fa:FlightAccident)-[:destinedFor]->(a:Airport) WHERE a.name = 'Strasbourg Airport' RETURN op.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 5.78
+   },
+   {
+    "qid": "8d614117-e38b-44ec-9f7a-3c0bad0c996b",
+    "query": "MATCH (fa:FlightAccident)-[:involves]->(am:AircraftModel) WHERE fa.name = 'Pegasus Airlines Flight 2193' RETURN am.name, am.first_flight",
+    "gql_core": true,
+    "status": "match",
+    "ms": 5.51
+   },
+   {
+    "qid": "1aa2c918-dea8-4c6b-82ac-708641302d78",
+    "query": "MATCH (fa1:FlightAccident {name: 'Tatarstan Airlines Flight 363'}), (fa2:FlightAccident {name: 'Mandala Airlines Flight 091'}) RETURN fa1.number_of_injuries = fa2.number_of_injuries",
+    "gql_core": true,
+    "status": "match",
+    "ms": 6.04
+   },
+   {
+    "qid": "cbccfce8-9347-442e-b67d-2d22a4fadc24",
+    "query": "MATCH (fa1:FlightAccident)-[:departsFrom]->(a1:Airport) WHERE fa1.name = 'Pan Am Flight 217' WITH COLLECT(a1.name) AS airports1 MATCH (fa2:FlightAccident)-[:destinedFor]->(a2:Airport) WHERE fa2.name = 'Avianca Flight 052' WITH airports1 + COLLECT(a2.name) AS airports2 RETURN SIZE(apoc.coll.toSet(airports2))",
+    "gql_core": false,
+    "status": "error",
+    "why": "SemanticError: AmbiguousAggregationExpression: Variable 'airports1' inside aggregation is not grouped"
+   },
+   {
+    "qid": "df049c23-0a66-4290-a8ab-7d1ac1969705",
+    "query": "MATCH (f:FlightAccident)-[:destinedFor]->(a:Airport) WHERE a.name = 'Samui Airport' RETURN f.name ORDER BY f.number_of_survivors ASC LIMIT 1",
+    "gql_core": true,
+    "status": "match",
+    "ms": 7.71
+   },
+   {
+    "qid": "c7ea6bfe-380c-43f9-8a60-51a996938744",
+    "query": "MATCH (m:AircraftManufacturer)<-[:manufacturedBy]-(am1:AircraftModel {name: 'B-52 Stratofortress'}), (m)<-[:manufacturedBy]-(am2:AircraftModel {name: 'Boeing 737'}) RETURN m.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 11.83
+   },
+   {
+    "qid": "a34701df-5ecd-4591-90e5-c1e530c23c7f",
+    "query": "MATCH (accident:FlightAccident)-[:departsFrom]->(departureAirport:Airport {name: 'Gregorio Luperón International Airport'}), (accident)-[:destinedFor]->(destinationAirport:Airport {name: 'Frankfurt Airport'}) RETURN accident.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 8.48
+   },
+   {
+    "qid": "76fff9e8-22e8-4ea4-84ee-5b4a6b4b3ecd",
+    "query": "MATCH (accident:FlightAccident)-[:involves]->(aircraft:AircraftModel), (accident)-[:destinedFor]->(airport:Airport) WHERE aircraft.name = 'ATR 72' AND airport.name = 'Kinmen Airport' RETURN accident.name, accident.number_of_survivors",
+    "gql_core": true,
+    "status": "match",
+    "ms": 10.41
+   },
+   {
+    "qid": "821c6b82-d08c-4d70-b8f9-0cfcfa07dc00",
+    "query": "MATCH (f1:FlightAccident {name: 'Tatarstan Airlines Flight 363'}), (f2:FlightAccident {name: 'Mandala Airlines Flight 091'}) RETURN f1.number_of_injuries - f2.number_of_injuries",
+    "gql_core": true,
+    "status": "match",
+    "ms": 4.95
+   },
+   {
+    "qid": "5a003f58-ef11-44cf-9eff-e2d1720b1b2f",
+    "query": "MATCH (fa1:FlightAccident {name: '2008 Mexico City Learjet crash'}), (fa2:FlightAccident {name: 'PIA Flight 705'}) RETURN fa1.number_of_injuries = fa2.number_of_injuries",
+    "gql_core": true,
+    "status": "match",
+    "ms": 4.92
+   },
+   {
+    "qid": "2d155826-7a57-4012-a300-d3856662ca00",
+    "query": "MATCH (fa:FlightAccident)-[:operatedBy]->(o:Operator), (fa)-[:involves]->(am:AircraftModel) WHERE o.name = 'LATAM Airlines' AND am.name = 'BAe 146 / Avro RJ' RETURN fa.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 7.16
+   },
+   {
+    "qid": "b759ba57-97f5-4952-8566-58808efc4767",
+    "query": "MATCH (f:FlightAccident)-[:operatedBy]->(o:Operator) WHERE f.name = 'Aeroflot Flight 3603' RETURN o.name, o.country",
+    "gql_core": true,
+    "status": "match",
+    "ms": 4.35
+   },
+   {
+    "qid": "d37d6da4-7814-4f5d-af68-698f941c570e",
+    "query": "MATCH (fa1:FlightAccident)-[:operatedBy]->(op:Operator)<-[:operatedBy]-(fa2:FlightAccident) WHERE fa1.name = 'Iberia Airlines Flight 1456' RETURN fa2.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 8.84
+   },
+   {
+    "qid": "d431f2e3-a1a1-4706-952e-e4e29853442f",
+    "query": "MATCH (a:Airport) RETURN DISTINCT a.name",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 5.67,
+    "rows": 518
+   },
+   {
+    "qid": "ab891a64-2197-4f41-91e9-204b5538f3fd",
+    "query": "MATCH (fa:FlightAccident)-[:operatedBy]->(o:Operator) WHERE o.name = 'ADC Airlines' RETURN fa.name, fa.number_of_deaths",
+    "gql_core": true,
+    "status": "match",
+    "ms": 4.05
+   },
+   {
+    "qid": "210187aa-e490-431e-9e20-1375aa6cf3ee",
+    "query": "MATCH (a1:AircraftModel {name: 'Airbus A380'}), (a2:AircraftModel {name: 'Beechcraft 99 Airliner'}) RETURN a1.length_metre - a2.length_metre",
+    "gql_core": true,
+    "status": "match",
+    "ms": 4.33
+   },
+   {
+    "qid": "17275690-a3df-415b-bfd1-c4f74f0d1e6e",
+    "query": "MATCH (fa1:FlightAccident)-[:departsFrom]->(a1:Airport), (fa2:FlightAccident)-[:destinedFor]->(a2:Airport) WHERE fa1.flight_number = '3591' AND fa1.name = 'Atlas Air Flight 3591' AND fa2.flight_number = '383' AND fa2.name = 'American Airlines Flight 383' RETURN a1.name, a1.location, a2.name, a2.location",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 8.66,
+    "rows": 0
+   },
+   {
+    "qid": "45d72249-f82d-4f74-b7fe-c04d94496fc7",
+    "query": "MATCH (a1:AircraftModel {name: 'North American P-51 Mustang'}), (a2:AircraftModel {name: 'Boeing 737-500'}) RETURN abs(a1.wingspan_metre - a2.wingspan_metre)",
+    "gql_core": false,
+    "status": "mismatch",
+    "ms": 4.47,
+    "rows": 1
+   },
+   {
+    "qid": "71fde40d-fc49-48c4-a1b2-e4e3085f756c",
+    "query": "MATCH (a:FlightAccident)-[:involves]->(am:AircraftModel) WHERE am.name = 'Antonov An-124 Ruslan' RETURN a.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 4.22
+   },
+   {
+    "qid": "273a8763-5c31-429c-b8e9-78ad89efb39e",
+    "query": "MATCH (hs:AircraftManufacturer {name: 'Hawker Siddeley'}), (t:AircraftManufacturer {name: 'Tupolev'}) RETURN abs(hs.launch_year - t.launch_year)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 5.55
+   },
+   {
+    "qid": "2de16ac0-7626-4788-a91c-17b71454e1c8",
+    "query": "MATCH (f1:FlightAccident)-[:operatedBy]->(o:Operator)<-[:operatedBy]-(f2:FlightAccident) WHERE f1.name = 'TWA Flight 800' AND f2.name = 'TWA Flight 514' RETURN o.name, o.launch_year",
+    "gql_core": true,
+    "status": "match",
+    "ms": 8.12
+   },
+   {
+    "qid": "39e262c4-4430-406f-8137-ef7271998775",
+    "query": "MATCH (o1:Operator {name: 'Transair Sweden'}), (o2:Operator {name: 'LOT Polish Airlines'}) RETURN ABS(o1.launch_year - o2.launch_year)",
+    "gql_core": true,
+    "status": "match",
+    "ms": 5.65
+   },
+   {
+    "qid": "16ec5e8c-b81f-489d-8b0b-21894bde152c",
+    "query": "MATCH (fa1:FlightAccident)-[:destinedFor]->(a:Airport)<-[:departsFrom]-(fa2:FlightAccident) WHERE fa1.name = 'BOAC Flight 911' RETURN fa2.name",
+    "gql_core": true,
+    "status": "match",
+    "ms": 6.18
+   }
+  ]
+ }
+}

@@ -21,6 +21,7 @@ from typing import Any
 
 from gql_core.graph import PropertyGraph
 from gql_core.query.directions import correct_relationship_directions, schema_triples
+from gql_core.stores.base import GraphStore
 from gql_core.query.values import ValueIndex, ground_values, value_index
 
 
@@ -29,6 +30,15 @@ def value_hints(graph: PropertyGraph, labels: Iterable[str] | None = None, *,
     """One line per ``Label.property`` whose string values have at most ``max_distinct``
     distinct values, listing them exactly as stored. Empty if there are none."""
     lines = []
+    if isinstance(graph, GraphStore):
+        for label, props in sorted(graph.node_properties().items()):
+            if labels is not None and label not in labels:
+                continue
+            for prop in props:
+                stored = graph.string_values(label, prop, max_distinct + 1)
+                if stored and len(stored) <= max_distinct and max(map(len, stored)) <= max_len:
+                    lines.append(f"{label}.{prop}: " + ", ".join(repr(v) for v in sorted(stored)))
+        return "\n".join(lines)
     nodes = graph._nodes
     for label in sorted(labels if labels is not None else graph._by_label):
         values: dict[str, set[str]] = {}

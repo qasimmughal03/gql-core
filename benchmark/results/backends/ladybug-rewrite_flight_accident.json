@@ -1,0 +1,2301 @@
+{
+  "backend": "ladybug+rewrite",
+  "backend_version": "0.24.1",
+  "graph": "flight_accident",
+  "load_seconds": 2.27,
+  "load_stats": {
+    "properties_not_in_schema": 0,
+    "relations_with_undeclared_endpoints": 0
+  },
+  "counts": {
+    "nodes": 1683,
+    "edges": 2212
+  },
+  "expected_counts": {
+    "nodes": 1683,
+    "edges": 2212
+  },
+  "rss_delta_mb": 102.0,
+  "peak_working_set_mb": 163.0,
+  "on_disk_mb": 10.4,
+  "gold": [
+    {
+      "qid": "ff429c7d-42b0-4b3b-972d-1284e0164e2c",
+      "gold_cypher": "MATCH (n:AircraftModel {name: 'Antonov An-12'}), (m0:AircraftModel {name: 'ATR 42'}) RETURN n.range_km - m0.range_km AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 47.88
+    },
+    {
+      "qid": "93ab0e74-ae5c-45fa-8d5f-31fbf4d635a2",
+      "gold_cypher": "MATCH (n:AircraftModel {name: 'North American P-51 Mustang'}), (m0:AircraftModel {name: 'Boeing 737-500'}) RETURN CASE WHEN n.wingspan_metre > m0.wingspan_metre THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 24.24
+    },
+    {
+      "qid": "d8dbaf06-d2fe-4e34-903d-63b37f155ebf",
+      "gold_cypher": "MATCH (n:AircraftManufacturer) WITH DISTINCT n RETURN min(n.launch_year)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.54
+    },
+    {
+      "qid": "2c69cbfb-5586-4fea-9362-dfca8d2b3974",
+      "gold_cypher": "MATCH (n:AircraftModel {name: 'Dash 7'}), (m0:AircraftModel {name: 'Bell 206'}) RETURN CASE WHEN n.length_metre > m0.length_metre THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.12
+    },
+    {
+      "qid": "62032476-9450-40a3-a93b-35153b58479d",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:departsFrom]-(m0:FlightAccident {name: 'South African Airways Flight 201'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.76
+    },
+    {
+      "qid": "6320e534-f0dd-4b28-8224-bbef3a5eb180",
+      "gold_cypher": "MATCH (n:Operator)<-[r0:operatedBy]-(m0:FlightAccident)-[r1:destinedFor]->(m1:Airport {name: 'Strasbourg Airport'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.24
+    },
+    {
+      "qid": "77d6a1ae-1830-4943-a8d9-51a747ccb620",
+      "gold_cypher": "MATCH (n:FlightAccident {name: 'Tara Air Flight 193'}), (m0:FlightAccident {name: 'USAir Flight 1493'}) RETURN n.number_of_deaths = m0.number_of_deaths AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.34
+    },
+    {
+      "qid": "b759ba57-97f5-4952-8566-58808efc4767",
+      "gold_cypher": "MATCH (n:Operator)<-[r0:operatedBy]-(m0:FlightAccident {name: 'Aeroflot Flight 3603'}) WITH DISTINCT n RETURN n.name, n.country",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.01
+    },
+    {
+      "qid": "91554936-08c9-4012-a49a-d756dca42d9f",
+      "gold_cypher": "MATCH (n:FlightAccident {name: 'Noar Linhas Aéreas Flight 4896'}), (m0:FlightAccident {name: 'Air Moorea Flight 1121'}) RETURN n.number_of_survivors - m0.number_of_survivors AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.53
+    },
+    {
+      "qid": "79a90866-e0fd-457c-9977-ec710fb6899e",
+      "gold_cypher": "MATCH (n:AircraftModel)<-[r0:involves]-(m0:FlightAccident {name: '2015 Juba plane crash'}) WITH DISTINCT n RETURN n.name, n.length_metre",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.88
+    },
+    {
+      "qid": "a5b6a031-dbb2-4991-b5a0-b80124de5d14",
+      "gold_cypher": "MATCH (n:FlightAccident {name: 'FlyMontserrat Flight 107'}) WITH DISTINCT n RETURN n.location",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.73
+    },
+    {
+      "qid": "143d6181-d481-433f-b355-251634bc22a7",
+      "gold_cypher": "MATCH (n:AircraftManufacturer) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.18
+    },
+    {
+      "qid": "f330a387-ba8d-4895-ac32-b4b4b53857af",
+      "gold_cypher": "MATCH (n:AircraftModel {name: 'Airbus A380'}), (m0:AircraftModel {name: 'Beechcraft 99 Airliner'}) RETURN CASE WHEN n.length_metre > m0.length_metre THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.95
+    },
+    {
+      "qid": "9d8059ea-1d47-43c8-b2f0-0ce437036f4c",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:operatedBy]->(m0:Operator {name: 'ADC Airlines'}) WITH DISTINCT n RETURN n.name, n.location",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.19
+    },
+    {
+      "qid": "cbccfce8-9347-442e-b67d-2d22a4fadc24",
+      "gold_cypher": "CALL { MATCH (n:Airport)<-[r0:departsFrom]-(m0:FlightAccident {name: 'Pan Am Flight 217'}) RETURN n, m0 as m UNION MATCH (n:Airport)<-[r1:destinedFor]-(m1:FlightAccident {name: 'Avianca Flight 052'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Airport) WHERE EXISTS { MATCH (n:Airport)<-[r0:departsFrom]-(m0:FlightAccident {name: 'Pan Am Flight 217'}) } OR EXISTS { MATCH (n:Airport)<-[r1:destinedFor]-(m1:FlightAccident {name: 'Avianca Flight 052'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 20.97
+    },
+    {
+      "qid": "3b544fc4-bb90-4859-afc8-914365f137fc",
+      "gold_cypher": "MATCH (n:AircraftModel)<-[r0:involves]-(m0:FlightAccident {name: 'Pegasus Airlines Flight 2193'}) WITH DISTINCT n RETURN n.name, n.service_entry",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.07
+    },
+    {
+      "qid": "0f3dbdb0-6b02-4ed8-8964-b6da3f0ae9c9",
+      "gold_cypher": "MATCH (n:AircraftManufacturer)<-[r0:manufacturedBy]-(m0:AircraftModel {name: 'S-92'}) WITH DISTINCT n RETURN n.name, n.launch_year",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.61
+    },
+    {
+      "qid": "cf67f0ab-d4d3-4e18-842b-47428dddce33",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:departsFrom]->(m0:Airport {name: 'Yinchuan Hedong International Airport'}) WITH DISTINCT n RETURN n.name, n.number_of_injuries",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.33
+    },
+    {
+      "qid": "f7c484a2-5db9-4177-aafa-72bb7a6cee02",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:destinedFor]->(m0:Airport),(n:FlightAccident)-[r1:departsFrom]->(m0:Airport) WITH DISTINCT n RETURN n.name ORDER BY n.number_of_deaths DESC",
+      "status": "mismatch",
+      "execution_accuracy": 0.0,
+      "latency_ms": 9.57,
+      "rows": 14,
+      "sample": [
+        {
+          "n.name": "Khabarovsk United Air Group Flight 3949"
+        },
+        {
+          "n.name": "Air New Zealand Flight 901"
+        },
+        {
+          "n.name": "2021 Menzelinsk parachute Let L-410UVP-E crash"
+        }
+      ],
+      "tie_diagnosis": "tie_equivalent"
+    },
+    {
+      "qid": "9ced4ba6-f728-417e-a22c-fd4cc9366972",
+      "gold_cypher": "MATCH (n:Operator)<-[r0:operatedBy]-(m0:FlightAccident)-[r1:departsFrom]->(m1:Airport {name: 'Skopje International Airport'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.92
+    },
+    {
+      "qid": "e43d2907-daa4-4ac8-8725-ecac69a64848",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:destinedFor]-(m0:FlightAccident {name: 'assassination of Juvénal Habyarimana and Cyprien Ntaryamira'}) WITH DISTINCT n RETURN n.name, n.iata_code",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.06
+    },
+    {
+      "qid": "d40780b7-ea79-4fd1-9f59-2677e0d25d74",
+      "gold_cypher": "MATCH (n:Airport) WITH DISTINCT n RETURN n.name, n.iata_code",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.07
+    },
+    {
+      "qid": "06a0e95a-31a8-4b69-95af-24dc0d732b37",
+      "gold_cypher": "MATCH (n:AircraftModel {name: 'Douglas A-26 Invader'}), (m0:AircraftModel {name: 'Junkers Ju 52'}) RETURN n.height_metre - m0.height_metre AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.49
+    },
+    {
+      "qid": "0a81b219-7a72-4dd8-bdce-2cb4989216a6",
+      "gold_cypher": "MATCH (n:Operator)<-[r0:operatedBy]-(m0:FlightAccident)-[r1:involves]->(m1:AircraftModel {name: 'Saab 340'}) WITH DISTINCT n RETURN min(n.launch_year)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.82
+    },
+    {
+      "qid": "909a26c2-37eb-49a4-9e2a-36688b8460f6",
+      "gold_cypher": "MATCH (n:AircraftManufacturer)<-[r1:manufacturedBy]-(m1:AircraftModel {name: 'Antonov An-32'}) OPTIONAL MATCH (n:AircraftManufacturer)<-[r0:manufacturedBy]-(m0:AircraftModel) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.17
+    },
+    {
+      "qid": "4b207cc6-5054-4e62-bf40-5b95acefc489",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:departsFrom]->(m0:Airport),(n:FlightAccident)-[r1:destinedFor]->(m0:Airport) WITH DISTINCT n RETURN n.name, n.number_of_injuries",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.65
+    },
+    {
+      "qid": "0245150d-ce55-4900-abf7-37e7ac3ed0eb",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:departsFrom]->(m0:Airport {name: 'Tan Son Nhat International Airport'}),(n:FlightAccident)-[r1:operatedBy]->(m1:Operator {name: 'Vietnam Airlines'}) WITH DISTINCT n RETURN max(n.number_of_deaths)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.17
+    },
+    {
+      "qid": "34556a91-40cb-42d8-a297-7f112afb6a8b",
+      "gold_cypher": "MATCH (n:AircraftModel {name: 'Dash 7'}), (m0:AircraftModel {name: 'Bell 206'}) RETURN n.length_metre - m0.length_metre AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.58
+    },
+    {
+      "qid": "916f5e4c-3cf6-4c00-aa24-5f3497f1ccc1",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:destinedFor]-(m0:FlightAccident)-[r1:involves]->(m1:AircraftModel {name: 'Ford Trimotor'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.93
+    },
+    {
+      "qid": "0882a18e-e9ca-4d98-afef-70b3cfe557e6",
+      "gold_cypher": "MATCH (n:AircraftModel)-[r0:manufacturedBy]->(m0:AircraftManufacturer {name: 'Bombardier'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.35
+    },
+    {
+      "qid": "1cfe704a-be27-4915-849d-ada3deea6e4c",
+      "gold_cypher": "MATCH (n:AircraftModel)-[r0:manufacturedBy]->(m0:AircraftManufacturer {name: 'PZL Mielec'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.12
+    },
+    {
+      "qid": "5305e108-c717-4ba8-b70d-b276ed75609b",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:destinedFor]-(m0:FlightAccident),(n:Airport)<-[r1:departsFrom]-(m0:FlightAccident) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.38
+    },
+    {
+      "qid": "cd33e17a-1109-44fb-93e9-5a651ccb835a",
+      "gold_cypher": "CALL { MATCH (n:FlightAccident)-[r0:departsFrom]->(m0:Airport {name: 'Aeroparque Jorge Newbery'}) RETURN n, m0 as m UNION MATCH (n:FlightAccident)-[r1:destinedFor]->(m1:Airport {name: 'Ingeniero Aeronáutico Ambrosio L.V. Taravella International Airport'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:FlightAccident) WHERE EXISTS { MATCH (n:FlightAccident)-[r0:departsFrom]->(m0:Airport {name: 'Aeroparque Jorge Newbery'}) } OR EXISTS { MATCH (n:FlightAccident)-[r1:destinedFor]->(m1:Airport {name: 'Ingeniero Aeronáutico Ambrosio L.V. Taravella International Airport'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.36
+    },
+    {
+      "qid": "f9b15e37-16ee-4ee6-af62-aea2d8d5f1e0",
+      "gold_cypher": "MATCH (n:AircraftModel {name: 'MD-80 family'}) WITH DISTINCT n RETURN n.wingspan_metre",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.76
+    },
+    {
+      "qid": "1589d423-e502-4228-87af-dbdfb3e99f98",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:involves]->(m0:AircraftModel {name: 'Douglas DC-7'}),(n:FlightAccident)-[r1:departsFrom]->(m1:Airport {name: 'Douala International Airport'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.16
+    },
+    {
+      "qid": "36b522bb-62b6-45d4-aaf7-e87de99995ce",
+      "gold_cypher": "MATCH (n:AircraftModel {name: 'Douglas A-26 Invader'}), (m0:AircraftModel {name: 'Junkers Ju 52'}) RETURN CASE WHEN n.height_metre > m0.height_metre THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.63
+    },
+    {
+      "qid": "d83aaaaf-508f-42df-9911-f4b60dd40e65",
+      "gold_cypher": "MATCH (n:FlightAccident {name: 'FlyMontserrat Flight 107'}) WITH DISTINCT n RETURN n.number_of_survivors",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.34
+    },
+    {
+      "qid": "2de16ac0-7626-4788-a91c-17b71454e1c8",
+      "gold_cypher": "MATCH (n:Operator)<-[r0:operatedBy]-(m0:FlightAccident {name: 'TWA Flight 800'}),(n:Operator)<-[r1:operatedBy]-(m1:FlightAccident {name: 'TWA Flight 514'}) WITH DISTINCT n RETURN n.name, n.launch_year",
+      "sent": "MATCH (n:Operator)<-[r0:operatedBy]-(m0:FlightAccident {name: 'TWA Flight 800'}),(n:Operator)<-[r1:operatedBy]-(m1:FlightAccident {name: 'TWA Flight 514'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name, n.launch_year",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.43
+    },
+    {
+      "qid": "f265c5e3-20d1-4481-92ca-4537f93466a2",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:destinedFor]-(m0:FlightAccident {name: 'Pan Am Flight 830'}),(n:Airport)<-[r1:departsFrom]-(m1:FlightAccident {name: 'Pacific Southwest Airlines Flight 1771'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.17
+    },
+    {
+      "qid": "2d5ca45f-f5e8-4258-8a76-35806e6d7f19",
+      "gold_cypher": "CALL { MATCH (n:FlightAccident)-[r0:involves]->(m0:AircraftModel {name: 'L-410 Turbolet'}) RETURN n, m0 as m UNION MATCH (n:FlightAccident)-[r1:departsFrom]->(m1:Airport {name: 'Ramón Villeda Morales International Airport'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:FlightAccident) WHERE EXISTS { MATCH (n:FlightAccident)-[r0:involves]->(m0:AircraftModel {name: 'L-410 Turbolet'}) } OR EXISTS { MATCH (n:FlightAccident)-[r1:departsFrom]->(m1:Airport {name: 'Ramón Villeda Morales International Airport'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.29
+    },
+    {
+      "qid": "59689af4-b48e-46a9-8259-db1c079bfba8",
+      "gold_cypher": "MATCH (n:FlightAccident) WITH DISTINCT n WHERE n.date.year = 1988 RETURN n.name",
+      "sent": "MATCH (n:FlightAccident) WITH DISTINCT n WHERE date_part('year', n.date) = 1988 RETURN n.name",
+      "rewrites": [
+        "date_property_to_date_part"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 38.85
+    },
+    {
+      "qid": "39e262c4-4430-406f-8137-ef7271998775",
+      "gold_cypher": "MATCH (n:Operator {name: 'Transair Sweden'}), (m0:Operator {name: 'LOT Polish Airlines'}) RETURN n.launch_year - m0.launch_year AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.24
+    },
+    {
+      "qid": "76c911d1-148a-4dcc-95c7-cf49ed08801b",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:departsFrom]-(m0:FlightAccident {name: 'Lufthansa Flight 540'}),(n:Airport)<-[r1:departsFrom]-(m1:FlightAccident {name: 'Avianca Flight 011'}) WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Airport)<-[r0:departsFrom]-(m0:FlightAccident {name: 'Lufthansa Flight 540'}),(n:Airport)<-[r1:departsFrom]-(m1:FlightAccident {name: 'Avianca Flight 011'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.04
+    },
+    {
+      "qid": "11305436-476f-4e74-bbe4-7468a16cd68f",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:departsFrom]-(m0:FlightAccident) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.72
+    },
+    {
+      "qid": "9e39d828-775a-4b5a-9d81-6729fd59d7a3",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:departsFrom]->(m0:Airport)<-[r1:departsFrom]-(m1:FlightAccident {name: 'Austral Líneas Aéreas Flight 046'}) WITH DISTINCT n RETURN n.name, n.date",
+      "sent": "MATCH (n:FlightAccident)-[r0:departsFrom]->(m0:Airport)<-[r1:departsFrom]-(m1:FlightAccident {name: 'Austral Líneas Aéreas Flight 046'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name, n.date",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.49
+    },
+    {
+      "qid": "29f698ad-ba1e-4717-b768-998349b62965",
+      "gold_cypher": "MATCH (n:AircraftModel {name: 'Eurocopter AS350 Écureuil'}), (m0:AircraftModel {name: 'Eurocopter AS332 Super Puma'}) RETURN CASE WHEN n.first_flight > m0.first_flight THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.98
+    },
+    {
+      "qid": "ab891a64-2197-4f41-91e9-204b5538f3fd",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:operatedBy]->(m0:Operator {name: 'ADC Airlines'}) WITH DISTINCT n RETURN n.name, n.number_of_deaths",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.16
+    },
+    {
+      "qid": "d05655b0-454b-47e7-862f-5c6f362405f8",
+      "gold_cypher": "MATCH (n:AircraftModel)-[r0:manufacturedBy]->(m0:AircraftManufacturer {name: 'PZL Mielec'}) WITH DISTINCT n RETURN n.name, n.wingspan_metre",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.8
+    },
+    {
+      "qid": "17275690-a3df-415b-bfd1-c4f74f0d1e6e",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:departsFrom]-(m0:FlightAccident {name: 'Atlas Air Flight 3591'}),(n:Airport)<-[r1:destinedFor]-(m1:FlightAccident {name: 'American Airlines Flight 383'}) WITH DISTINCT n RETURN n.name, n.location",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.87
+    },
+    {
+      "qid": "281f4568-2e58-4d3f-8dff-1ce04afbc0df",
+      "gold_cypher": "CALL { MATCH (n:Airport)<-[r0:departsFrom]-(m0:FlightAccident {name: 'Sriwijaya Air Flight 182'}) RETURN n, m0 as m UNION MATCH (n:Airport)<-[r1:departsFrom]-(m1:FlightAccident {name: 'Adam Air Flight 574'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Airport) WHERE EXISTS { MATCH (n:Airport)<-[r0:departsFrom]-(m0:FlightAccident {name: 'Sriwijaya Air Flight 182'}) } OR EXISTS { MATCH (n:Airport)<-[r1:departsFrom]-(m1:FlightAccident {name: 'Adam Air Flight 574'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.51
+    },
+    {
+      "qid": "f411e690-32a5-4488-82d7-3a724b517f99",
+      "gold_cypher": "MATCH (n:FlightAccident {name: 'American Eagle Flight 5456'}), (m0:FlightAccident {name: 'All Nippon Airways Flight 60'}) RETURN CASE WHEN n.date > m0.date THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.61
+    },
+    {
+      "qid": "64cf4f37-0e9a-4b2f-964f-58e569f46af3",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:destinedFor]-(m0:FlightAccident {name: 'Air Ontario Flight 1363'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.5
+    },
+    {
+      "qid": "f581c7e9-a189-47d1-8ab6-a489635f0bdf",
+      "gold_cypher": "CALL { MATCH (n:FlightAccident)-[r0:departsFrom]->(m0:Airport {name: 'Stockholm Arlanda Airport'}) RETURN n, m0 as m UNION MATCH (n:FlightAccident)-[r1:involves]->(m1:AircraftModel {name: 'McDonnell Douglas MD-81'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:FlightAccident) WHERE EXISTS { MATCH (n:FlightAccident)-[r0:departsFrom]->(m0:Airport {name: 'Stockholm Arlanda Airport'}) } OR EXISTS { MATCH (n:FlightAccident)-[r1:involves]->(m1:AircraftModel {name: 'McDonnell Douglas MD-81'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.7
+    },
+    {
+      "qid": "22e968a6-b56b-42b2-9c13-83ad4383609b",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:involves]->(m0:AircraftModel)-[r1:manufacturedBy]->(m1:AircraftManufacturer {name: 'Fiat Aviazione'}) WITH DISTINCT n RETURN n.name, n.date",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.98
+    },
+    {
+      "qid": "17e8847e-ae80-450c-b7b0-e13a4fa94dcd",
+      "gold_cypher": "MATCH (n:AircraftManufacturer {name: 'Ulan-Ude Aviation Plant'}) WITH DISTINCT n RETURN n.country",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.53
+    },
+    {
+      "qid": "2905b85e-9d10-4366-a7a6-defd89437225",
+      "gold_cypher": "MATCH (n:Operator)<-[r0:operatedBy]-(m0:FlightAccident {name: 'American Airlines Flight 383'}) WITH DISTINCT n RETURN n.name, n.country",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.02
+    },
+    {
+      "qid": "168ce5e4-8b46-4a7a-a080-66f58fa95bd3",
+      "gold_cypher": "MATCH (n:FlightAccident {name: 'Emirates Flight 521'}) WITH DISTINCT n RETURN n.date",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.2
+    },
+    {
+      "qid": "91c17b7c-641c-4b18-9325-b6eccdf9f2e7",
+      "gold_cypher": "MATCH (n:Operator)<-[r0:operatedBy]-(m0:FlightAccident {name: 'Aeroflot Flight 3603'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.52
+    },
+    {
+      "qid": "b8bdc7b3-6b67-49e3-a211-b8ec455ad097",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:departsFrom]-(m0:FlightAccident)-[r1:destinedFor]->(m1:Airport {name: 'Dalian Zhoushuizi International Airport'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.1
+    },
+    {
+      "qid": "1aa2c918-dea8-4c6b-82ac-708641302d78",
+      "gold_cypher": "MATCH (n:FlightAccident {name: 'Tatarstan Airlines Flight 363'}), (m0:FlightAccident {name: 'Mandala Airlines Flight 091'}) RETURN n.number_of_injuries = m0.number_of_injuries AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.75
+    },
+    {
+      "qid": "498e4613-6c00-4e1c-aad4-8ef3857a775e",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:destinedFor]-(m0:FlightAccident {name: 'Air Ontario Flight 1363'}) WITH DISTINCT n RETURN n.name, n.country",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.18
+    },
+    {
+      "qid": "3f7e1fa9-c3f5-462d-8f8f-9da98dd461a3",
+      "gold_cypher": "MATCH (n:Airport {name: 'Girona-Costa Brava Airport'}) WITH DISTINCT n RETURN n.country",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.34
+    },
+    {
+      "qid": "16ec5e8c-b81f-489d-8b0b-21894bde152c",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:departsFrom]->(m0:Airport)<-[r1:destinedFor]-(m1:FlightAccident {name: 'BOAC Flight 911'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.87
+    },
+    {
+      "qid": "4d74f7ef-33f7-48d2-a9b6-5cb9042c8f4b",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:departsFrom]-(m0:FlightAccident)-[r1:involves]->(m1:AircraftModel {name: 'Airbus A300'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.3
+    },
+    {
+      "qid": "a34701df-5ecd-4591-90e5-c1e530c23c7f",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:departsFrom]->(m0:Airport {name: 'Gregorio Luperón International Airport'}),(n:FlightAccident)-[r1:destinedFor]->(m1:Airport {name: 'Frankfurt Airport'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.04
+    },
+    {
+      "qid": "6170926e-3f5e-4f07-ac53-0df9f2390ee5",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:operatedBy]->(m0:Operator {name: 'LOT Polish Airlines'}) WITH DISTINCT n RETURN min(n.number_of_injuries)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.34
+    },
+    {
+      "qid": "821c6b82-d08c-4d70-b8f9-0cfcfa07dc00",
+      "gold_cypher": "MATCH (n:FlightAccident {name: 'Tatarstan Airlines Flight 363'}), (m0:FlightAccident {name: 'Mandala Airlines Flight 091'}) RETURN n.number_of_injuries - m0.number_of_injuries AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.9
+    },
+    {
+      "qid": "e7795ef7-9edc-40c2-88d7-17dc7619be5f",
+      "gold_cypher": "MATCH (n:FlightAccident) WITH DISTINCT n RETURN n.name, n.date",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.0
+    },
+    {
+      "qid": "6612f9a2-5f1d-42f6-aa51-59756b2a17ca",
+      "gold_cypher": "MATCH (n:AircraftModel)-[r1:manufacturedBy]->(m1:AircraftManufacturer {name: 'ATR'}) OPTIONAL MATCH (n:AircraftModel)<-[r0:involves]-(m0:FlightAccident) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.71
+    },
+    {
+      "qid": "d8ebd0aa-ec94-4635-a314-c1c33b659c5a",
+      "gold_cypher": "CALL { MATCH (n:FlightAccident)-[r0:departsFrom]->(m0:Airport {name: 'Narita International Airport'}) RETURN n, m0 as m UNION MATCH (n:FlightAccident)-[r1:operatedBy]->(m1:Operator {name: 'Korean Air'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:FlightAccident) WHERE EXISTS { MATCH (n:FlightAccident)-[r0:departsFrom]->(m0:Airport {name: 'Narita International Airport'}) } OR EXISTS { MATCH (n:FlightAccident)-[r1:operatedBy]->(m1:Operator {name: 'Korean Air'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.65
+    },
+    {
+      "qid": "8d050038-4e73-43e4-ad18-0b7ee1a137c2",
+      "gold_cypher": "MATCH (n:AircraftModel) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.6
+    },
+    {
+      "qid": "ab2ad73f-ea17-4f7c-89fd-08c6b9933acd",
+      "gold_cypher": "MATCH (n:AircraftManufacturer {name: 'Novosibirsk Aircraft Production Association'}) WITH DISTINCT n RETURN n.country",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.25
+    },
+    {
+      "qid": "785e9e15-8906-4a01-9cb2-7e2362a376d2",
+      "gold_cypher": "MATCH (n:AircraftModel)-[r0:manufacturedBy]->(m0:AircraftManufacturer)<-[r1:manufacturedBy]-(m1:AircraftModel {name: 'B-52 Stratofortress'}) WITH DISTINCT n RETURN n.name ORDER BY n.first_flight ASC LIMIT 1",
+      "sent": "MATCH (n:AircraftModel)-[r0:manufacturedBy]->(m0:AircraftManufacturer)<-[r1:manufacturedBy]-(m1:AircraftModel {name: 'B-52 Stratofortress'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name ORDER BY n.first_flight ASC LIMIT 1",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.09
+    },
+    {
+      "qid": "e1f0ed29-4284-47eb-8895-37bbdca8e0d6",
+      "gold_cypher": "MATCH (n:AircraftModel {name: 'Constellation'}), (m0:AircraftModel {name: 'Anson'}) RETURN n.wingspan_metre - m0.wingspan_metre AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.78
+    },
+    {
+      "qid": "8593b48b-329d-47b3-9a4d-ecbcffa185de",
+      "gold_cypher": "MATCH (n:Operator)<-[r0:operatedBy]-(m0:FlightAccident {name: 'American Airlines Flight 383'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.46
+    },
+    {
+      "qid": "ecff50a5-6cc7-49fc-b6bd-11ba37bd5b83",
+      "gold_cypher": "MATCH (n:AircraftManufacturer {name: 'Production Corporation Polyot'}), (m0:AircraftManufacturer {name: 'Saab Group'}) RETURN n.launch_year = m0.launch_year AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.64
+    },
+    {
+      "qid": "87b87779-fb01-4097-b417-b029ec0e03c4",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:departsFrom]->(m0:Airport {name: 'Malatya Erhaç Airport'}),(n:FlightAccident)-[r1:involves]->(m1:AircraftModel {name: 'McDonnell Douglas F-4 Phantom II'}) WITH DISTINCT n RETURN n.name, n.flight_number",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.75
+    },
+    {
+      "qid": "6a164c27-ce21-4dca-b45e-4ca02e9bbcbc",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:departsFrom]->(m0:Airport),(n:FlightAccident)-[r1:destinedFor]->(m0:Airport) WITH DISTINCT n WHERE n.date > date('1943-08-01') RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.75
+    },
+    {
+      "qid": "210187aa-e490-431e-9e20-1375aa6cf3ee",
+      "gold_cypher": "MATCH (n:AircraftModel {name: 'Airbus A380'}), (m0:AircraftModel {name: 'Beechcraft 99 Airliner'}) RETURN n.length_metre - m0.length_metre AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.45
+    },
+    {
+      "qid": "0e209a1b-3460-4ce7-8aa3-81d6b0d22aa0",
+      "gold_cypher": "MATCH (n:Operator {name: 'Transair Sweden'}), (m0:Operator {name: 'LOT Polish Airlines'}) RETURN n.launch_year = m0.launch_year AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.8
+    },
+    {
+      "qid": "c5f302f2-26cd-4733-a6f8-fe6fb410bc99",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:operatedBy]->(m0:Operator {name: 'Korean Air'}),(n:FlightAccident)-[r1:destinedFor]->(m1:Airport {name: 'Mactan–Cebu International Airport'}) WITH DISTINCT n RETURN n.name, n.date",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.39
+    },
+    {
+      "qid": "203c08d7-5e3a-47f5-b05e-b2c6d27946c7",
+      "gold_cypher": "MATCH (n:Operator)<-[r0:operatedBy]-(m0:FlightAccident)-[r1:involves]->(m1:AircraftModel {name: 'Il-62'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.18
+    },
+    {
+      "qid": "93567b31-fda0-4b63-a0dc-abe3da0ce29c",
+      "gold_cypher": "MATCH (n:Operator) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.91
+    },
+    {
+      "qid": "34280834-51d2-4a51-be3a-02ae354ba3b7",
+      "gold_cypher": "MATCH (n:AircraftModel {name: 'Boeing 720'}), (m0:AircraftModel {name: 'DC-9'}) RETURN CASE WHEN n.first_flight > m0.first_flight THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.2
+    },
+    {
+      "qid": "b0b4cf12-dc8d-4d36-b516-0e1971f9abc9",
+      "gold_cypher": "CALL { MATCH (n:Airport)<-[r0:destinedFor]-(m0:FlightAccident {name: 'LOT Polish Airlines Flight 16'}) RETURN n, m0 as m UNION MATCH (n:Airport)<-[r1:destinedFor]-(m1:FlightAccident {name: 'Scandinavian Airlines System Flight 751'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Airport) WHERE EXISTS { MATCH (n:Airport)<-[r0:destinedFor]-(m0:FlightAccident {name: 'LOT Polish Airlines Flight 16'}) } OR EXISTS { MATCH (n:Airport)<-[r1:destinedFor]-(m1:FlightAccident {name: 'Scandinavian Airlines System Flight 751'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.2
+    },
+    {
+      "qid": "63157043-2ca8-4416-bd83-87c89afe8cb8",
+      "gold_cypher": "MATCH (n:Operator {name: 'Líneas Aéreas Nacionales S. A.'}) WITH DISTINCT n RETURN n.launch_year",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.33
+    },
+    {
+      "qid": "adf3c4a8-916d-4092-ad56-74436f21807b",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:departsFrom]-(m0:FlightAccident)-[r1:involves]->(m1:AircraftModel {name: 'Airbus A321'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.18
+    },
+    {
+      "qid": "7b450f61-fad7-4ca7-b408-1a6ebdfc098a",
+      "gold_cypher": "MATCH (n:Airport {name: 'Iwakuni Air Base'}) WITH DISTINCT n RETURN n.icao_code",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.23
+    },
+    {
+      "qid": "99313abe-e20b-400f-8904-7981cdeca370",
+      "gold_cypher": "MATCH (n:AircraftModel) WITH DISTINCT n RETURN n.name ORDER BY n.wingspan_metre ASC",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.74
+    },
+    {
+      "qid": "d0ef7612-14b3-4755-8a6f-4ef4b24e99bb",
+      "gold_cypher": "CALL { MATCH (n:FlightAccident)-[r0:destinedFor]->(m0:Airport {name: 'Mojave Air and Space Port at Rutan Field'}) RETURN n, m0 as m UNION MATCH (n:FlightAccident)-[r1:departsFrom]->(m1:Airport {name: 'Mojave Air and Space Port at Rutan Field'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:FlightAccident) WHERE EXISTS { MATCH (n:FlightAccident)-[r0:destinedFor]->(m0:Airport {name: 'Mojave Air and Space Port at Rutan Field'}) } OR EXISTS { MATCH (n:FlightAccident)-[r1:departsFrom]->(m1:Airport {name: 'Mojave Air and Space Port at Rutan Field'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.41
+    },
+    {
+      "qid": "9a82a465-6a85-42b3-b3e0-75299d1d68e1",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:operatedBy]->(m0:Operator {name: 'Air New Zealand'}),(n:FlightAccident)-[r1:departsFrom]->(m1:Airport {name: 'Auckland Airport'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.72
+    },
+    {
+      "qid": "75f53194-110b-45ff-80a5-ded7b57285de",
+      "gold_cypher": "MATCH (n:Operator {name: '380th Air Expeditionary Wing'}), (m0:Operator {name: 'Air Botswana'}) RETURN CASE WHEN n.launch_year > m0.launch_year THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.61
+    },
+    {
+      "qid": "52fcdd5b-ba15-4ca3-a0ed-1a56ed2c3b3c",
+      "gold_cypher": "CALL { MATCH (n:AircraftModel)-[r0:manufacturedBy]->(m0:AircraftManufacturer {name: 'LET Aircraft Industries'}) RETURN n, m0 as m UNION MATCH (n:AircraftModel)<-[r1:involves]-(m1:FlightAccident {name: '2021 Parachute Kemerovo Let L-410UVP-E crash'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:AircraftModel) WHERE EXISTS { MATCH (n:AircraftModel)-[r0:manufacturedBy]->(m0:AircraftManufacturer {name: 'LET Aircraft Industries'}) } OR EXISTS { MATCH (n:AircraftModel)<-[r1:involves]-(m1:FlightAccident {name: '2021 Parachute Kemerovo Let L-410UVP-E crash'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.11
+    },
+    {
+      "qid": "62878d72-3f00-4a63-8893-fce72a4633e5",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:destinedFor]-(m0:FlightAccident {name: 'assassination of Juvénal Habyarimana and Cyprien Ntaryamira'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.37
+    },
+    {
+      "qid": "9d433b20-15c1-4c03-b2ab-bbe50407f8fd",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:departsFrom]-(m0:FlightAccident),(n:Airport)<-[r1:destinedFor]-(m0:FlightAccident) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.02
+    },
+    {
+      "qid": "0548c291-bf76-4df1-b9ef-8ec933b067f9",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:involves]->(m0:AircraftModel {name: 'Bombardier CRJ100/200'}),(n:FlightAccident)-[r1:operatedBy]->(m1:Operator {name: 'Endeavor Air'}) WITH DISTINCT n RETURN n.name, n.flight_number",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.28
+    },
+    {
+      "qid": "df049c23-0a66-4290-a8ab-7d1ac1969705",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:destinedFor]->(m0:Airport {name: 'Samui Airport'}) WITH DISTINCT n RETURN n.name ORDER BY n.number_of_survivors ASC LIMIT 1",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.98
+    },
+    {
+      "qid": "da5ce835-6066-4424-a009-0fa57d5f9f63",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:involves]->(m0:AircraftModel {name: 'Dash 7'}) WITH DISTINCT n RETURN n.name, n.location",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.25
+    },
+    {
+      "qid": "6f17abc8-a541-4e77-9e77-1851477f6e57",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:destinedFor]-(m0:FlightAccident {name: 'China Airlines Flight 006'}),(n:Airport)<-[r1:destinedFor]-(m1:FlightAccident {name: 'American Airlines Flight 191'}) WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Airport)<-[r0:destinedFor]-(m0:FlightAccident {name: 'China Airlines Flight 006'}),(n:Airport)<-[r1:destinedFor]-(m1:FlightAccident {name: 'American Airlines Flight 191'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.42
+    },
+    {
+      "qid": "ef21d702-743f-4623-8537-754611c84765",
+      "gold_cypher": "MATCH (n:FlightAccident {name: 'Noar Linhas Aéreas Flight 4896'}), (m0:FlightAccident {name: 'Air Moorea Flight 1121'}) RETURN n.number_of_survivors = m0.number_of_survivors AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.04
+    },
+    {
+      "qid": "0deee737-e2e5-40d3-a188-c54bdfd5a268",
+      "gold_cypher": "MATCH (n:AircraftManufacturer {name: 'Novosibirsk Aircraft Production Association'}) WITH DISTINCT n RETURN n.launch_year",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.63
+    },
+    {
+      "qid": "a03ad403-9d4f-4aa5-87cc-1c4004de8804",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:destinedFor]->(m0:Airport {name: 'Winnipeg James Armstrong Richardson International Airport'}),(n:FlightAccident)-[r1:departsFrom]->(m1:Airport {name: 'Toronto Pearson International Airport'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.18
+    },
+    {
+      "qid": "d37d6da4-7814-4f5d-af68-698f941c570e",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:operatedBy]->(m0:Operator)<-[r1:operatedBy]-(m1:FlightAccident {name: 'Iberia Airlines Flight 1456'}) WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:FlightAccident)-[r0:operatedBy]->(m0:Operator)<-[r1:operatedBy]-(m1:FlightAccident {name: 'Iberia Airlines Flight 1456'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.2
+    },
+    {
+      "qid": "f34ae1cf-d0b9-4e6f-851e-9df9662a6f07",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:departsFrom]-(m0:FlightAccident) WITH DISTINCT n RETURN n.name, n.location",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.3
+    },
+    {
+      "qid": "81b1f0da-6037-45bf-a541-9141d56b5012",
+      "gold_cypher": "CALL { MATCH (n:FlightAccident)-[r0:operatedBy]->(m0:Operator {name: 'Philippine Air Force'}) RETURN n, m0 as m UNION MATCH (n:FlightAccident)-[r1:destinedFor]->(m1:Airport {name: 'Jolo Airport'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:FlightAccident) WHERE EXISTS { MATCH (n:FlightAccident)-[r0:operatedBy]->(m0:Operator {name: 'Philippine Air Force'}) } OR EXISTS { MATCH (n:FlightAccident)-[r1:destinedFor]->(m1:Airport {name: 'Jolo Airport'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.11
+    },
+    {
+      "qid": "a9de2625-45ff-45f4-b832-c2637dc46d48",
+      "gold_cypher": "MATCH (n:AircraftModel {name: 'B-25 Mitchell'}), (m0:AircraftModel {name: 'Airbus A340'}) RETURN CASE WHEN n.range_km > m0.range_km THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.4
+    },
+    {
+      "qid": "c0a24565-b569-4e65-a946-7c9a4a7d2d65",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:involves]->(m0:AircraftModel)<-[r1:involves]-(m1:FlightAccident {name: 'Southern Airways Flight 242'}) WITH DISTINCT n RETURN n.name, n.flight_number",
+      "sent": "MATCH (n:FlightAccident)-[r0:involves]->(m0:AircraftModel)<-[r1:involves]-(m1:FlightAccident {name: 'Southern Airways Flight 242'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name, n.flight_number",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.6
+    },
+    {
+      "qid": "b1f5e46e-125a-4954-ae0c-88536f946e4b",
+      "gold_cypher": "MATCH (n:Operator)<-[r0:operatedBy]-(m0:FlightAccident)-[r1:destinedFor]->(m1:Airport {name: 'Mehrabad International Airport'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.71
+    },
+    {
+      "qid": "9ebd6b65-44fc-4c08-a2e6-dc8f38870132",
+      "gold_cypher": "MATCH (n:AircraftManufacturer {name: 'Hawker Siddeley'}), (m0:AircraftManufacturer {name: 'Tupolev'}) RETURN CASE WHEN n.launch_year > m0.launch_year THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.92
+    },
+    {
+      "qid": "8485d8b6-8b58-4c80-91c5-e15f2d7c6bf8",
+      "gold_cypher": "MATCH (n:Operator {name: 'Ukraine International Airlines'}) WITH DISTINCT n RETURN n.country",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.29
+    },
+    {
+      "qid": "45d72249-f82d-4f74-b7fe-c04d94496fc7",
+      "gold_cypher": "MATCH (n:AircraftModel {name: 'North American P-51 Mustang'}), (m0:AircraftModel {name: 'Boeing 737-500'}) RETURN n.wingspan_metre - m0.wingspan_metre AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.62
+    },
+    {
+      "qid": "9d21a2b8-fcb1-4f0c-8631-a7470d481c85",
+      "gold_cypher": "MATCH (n:AircraftModel)-[r0:manufacturedBy]->(m0:AircraftManufacturer {name: 'Bombardier'}) WITH DISTINCT n WHERE n.first_flight.year > 1978 RETURN n.name",
+      "sent": "MATCH (n:AircraftModel)-[r0:manufacturedBy]->(m0:AircraftManufacturer {name: 'Bombardier'}) WITH DISTINCT n WHERE date_part('year', n.first_flight) > 1978 RETURN n.name",
+      "rewrites": [
+        "date_property_to_date_part"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.87
+    },
+    {
+      "qid": "1a05bc3a-5cd7-43b1-b6ee-880941e8c7d8",
+      "gold_cypher": "MATCH (n:AircraftModel {name: 'Constellation'}), (m0:AircraftModel {name: 'Anson'}) RETURN CASE WHEN n.wingspan_metre > m0.wingspan_metre THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.98
+    },
+    {
+      "qid": "7eef8610-a154-4d72-8db0-a0f9b5dae221",
+      "gold_cypher": "CALL { MATCH (n:FlightAccident)-[r0:destinedFor]->(m0:Airport {name: 'Gimpo International Airport'}) RETURN n, m0 as m UNION MATCH (n:FlightAccident)-[r1:involves]->(m1:AircraftModel {name: 'Boeing 707'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:FlightAccident) WHERE EXISTS { MATCH (n:FlightAccident)-[r0:destinedFor]->(m0:Airport {name: 'Gimpo International Airport'}) } OR EXISTS { MATCH (n:FlightAccident)-[r1:involves]->(m1:AircraftModel {name: 'Boeing 707'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.05
+    },
+    {
+      "qid": "da09e771-9079-4f29-9fb6-80f257485500",
+      "gold_cypher": "CALL { MATCH (n:FlightAccident)-[r0:involves]->(m0:AircraftModel {name: 'McDonnell Douglas DC-10'}) RETURN n, m0 as m UNION MATCH (n:FlightAccident)-[r1:destinedFor]->(m1:Airport {name: 'Aeropuerto Internacional Benito Juárez'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:FlightAccident) WHERE EXISTS { MATCH (n:FlightAccident)-[r0:involves]->(m0:AircraftModel {name: 'McDonnell Douglas DC-10'}) } OR EXISTS { MATCH (n:FlightAccident)-[r1:destinedFor]->(m1:Airport {name: 'Aeropuerto Internacional Benito Juárez'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.49
+    },
+    {
+      "qid": "4597621d-99ec-4059-82ee-372813631e84",
+      "gold_cypher": "MATCH (n:AircraftModel {name: 'Antonov An-12'}), (m0:AircraftModel {name: 'ATR 42'}) RETURN CASE WHEN n.range_km > m0.range_km THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.8
+    },
+    {
+      "qid": "3663de88-5f9a-4064-9a98-c103bfd42bf6",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:departsFrom]->(m0:Airport {name: 'Yinchuan Hedong International Airport'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.17
+    },
+    {
+      "qid": "75235715-7599-4a36-ae17-f1f3ad87360a",
+      "gold_cypher": "MATCH (n:AircraftModel {name: 'B-25 Mitchell'}), (m0:AircraftModel {name: 'Airbus A340'}) RETURN n.range_km - m0.range_km AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.88
+    },
+    {
+      "qid": "17e9f281-1c7c-43f6-aab1-823a4bd4413e",
+      "gold_cypher": "MATCH (n:AircraftManufacturer)<-[r0:manufacturedBy]-(m0:AircraftModel)<-[r1:involves]-(m1:FlightAccident {name: 'Yeti Airlines Flight 103'}) WITH DISTINCT n RETURN n.name, n.launch_year",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.89
+    },
+    {
+      "qid": "d3359ea1-8082-4c6d-a64a-54a1de41f7c0",
+      "gold_cypher": "MATCH (n:AircraftModel)-[r1:manufacturedBy]->(m1:AircraftManufacturer {name: 'Sukhoi'}) OPTIONAL MATCH (n:AircraftModel)<-[r0:involves]-(m0:FlightAccident) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.76
+    },
+    {
+      "qid": "839115e8-6788-428f-be5a-25c04257f57f",
+      "gold_cypher": "MATCH (n:AircraftModel)-[r0:manufacturedBy]->(m0:AircraftManufacturer {name: 'McDonnell Douglas'}),(n:AircraftModel)<-[r1:involves]-(m1:FlightAccident {name: 'Austral Líneas Aéreas Flight 2553'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.29
+    },
+    {
+      "qid": "eeef1ecf-6f47-418a-b466-cb69c7d043e0",
+      "gold_cypher": "MATCH (n:FlightAccident {name: 'FedEx Express Flight 14'}), (m0:FlightAccident {name: '2021 Piedade de Caratinga Beechcraft King Air crash'}) RETURN n.number_of_deaths = m0.number_of_deaths AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.94
+    },
+    {
+      "qid": "c34ad241-00b9-483d-a52c-6e460f29988a",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:operatedBy]->(m0:Operator {name: 'LOT Polish Airlines'}) WITH DISTINCT n RETURN n.name ORDER BY n.number_of_injuries ASC LIMIT 1",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.94
+    },
+    {
+      "qid": "3578bb63-d6da-48ab-bb1f-95829e158bca",
+      "gold_cypher": "MATCH (n:FlightAccident {name: 'Tara Air Flight 193'}), (m0:FlightAccident {name: 'USAir Flight 1493'}) RETURN n.number_of_deaths - m0.number_of_deaths AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.33
+    },
+    {
+      "qid": "93ab6592-24f8-42b4-b91a-9ad3136dce9d",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:destinedFor]->(m0:Airport)<-[r1:destinedFor]-(m1:FlightAccident {name: 'Iberia Airlines Flight 610'}) WITH DISTINCT n RETURN n.name, n.date",
+      "sent": "MATCH (n:FlightAccident)-[r0:destinedFor]->(m0:Airport)<-[r1:destinedFor]-(m1:FlightAccident {name: 'Iberia Airlines Flight 610'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name, n.date",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.84
+    },
+    {
+      "qid": "737ff3ee-a333-4c81-9f60-5a60eae0ed87",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:departsFrom]->(m0:Airport {name: 'Zvartnots International Airport'}) WITH DISTINCT n RETURN n.name, n.number_of_survivors",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.93
+    },
+    {
+      "qid": "76fff9e8-22e8-4ea4-84ee-5b4a6b4b3ecd",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:involves]->(m0:AircraftModel {name: 'ATR 72'}),(n:FlightAccident)-[r1:destinedFor]->(m1:Airport {name: 'Kinmen Airport'}) WITH DISTINCT n RETURN n.name, n.number_of_survivors",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.96
+    },
+    {
+      "qid": "d4538c89-3769-4f1c-8a12-05de4ccd975f",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:destinedFor]->(m0:Airport),(n:FlightAccident)-[r1:departsFrom]->(m0:Airport) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.45
+    },
+    {
+      "qid": "667e5b1a-1bea-4d32-8062-db1d7953f1e9",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:departsFrom]-(m0:FlightAccident)-[r1:destinedFor]->(m1:Airport {name: 'Simón Bolívar International Airport'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.31
+    },
+    {
+      "qid": "69c6a32c-d7da-44b1-ba9f-ae0cf6590f18",
+      "gold_cypher": "MATCH (n:AircraftModel {name: 'Lockheed L-1011 TriStar'}), (m0:AircraftModel {name: 'Vought A-7 Corsair II'}) RETURN CASE WHEN n.service_entry > m0.service_entry THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.9
+    },
+    {
+      "qid": "6460b43f-4950-437a-ad9e-dd4408cb5d88",
+      "gold_cypher": "MATCH (n:FlightAccident {name: 'Cougar Helicopters Flight 91'}), (m0:FlightAccident {name: 'Yemenia Flight 626'}) RETURN n.number_of_survivors - m0.number_of_survivors AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.59
+    },
+    {
+      "qid": "92e12ff9-cadd-49f6-996b-a229e6739840",
+      "gold_cypher": "MATCH (n:FlightAccident {name: 'British Airways Flight 268'}), (m0:FlightAccident {name: 'Austral Líneas Aéreas Flight 2553'}) RETURN CASE WHEN n.date > m0.date THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.72
+    },
+    {
+      "qid": "2767bf08-ef16-4634-b9fe-33430935b319",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:destinedFor]-(m0:FlightAccident)-[r1:departsFrom]->(m1:Airport {name: 'Kandahar International Airport'}) WITH DISTINCT n RETURN n.name, n.location",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.16
+    },
+    {
+      "qid": "d0658a9a-4fb0-4803-a136-80adafdf7e49",
+      "gold_cypher": "MATCH (n:AircraftModel {name: 'B-25 Mitchell'}), (m0:AircraftModel {name: 'Fokker F28 Fellowship'}) RETURN CASE WHEN n.height_metre > m0.height_metre THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.43
+    },
+    {
+      "qid": "47fe58b8-1678-4dc1-b979-9514508acebd",
+      "gold_cypher": "MATCH (n:AircraftManufacturer)<-[r0:manufacturedBy]-(m0:AircraftModel {name: 'de Havilland Canada DHC-2 Beaver'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.85
+    },
+    {
+      "qid": "0510a184-0934-48e2-af9d-75482987130b",
+      "gold_cypher": "MATCH (n:AircraftModel {name: 'Boeing 737'}), (m0:AircraftModel {name: 'BAC One-Eleven'}) RETURN CASE WHEN n.service_entry > m0.service_entry THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.02
+    },
+    {
+      "qid": "7691948b-7a81-4643-8a8a-1901612ab989",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:departsFrom]->(m0:Airport {name: 'Zvartnots International Airport'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.18
+    },
+    {
+      "qid": "9e25aa42-b560-449a-91e4-9b6a8e8620bc",
+      "gold_cypher": "MATCH (n:AircraftModel)<-[r0:involves]-(m0:FlightAccident {name: 'Ryanair Flight 4978'}),(n:AircraftModel)<-[r1:involves]-(m1:FlightAccident {name: '1983 TAAG Angola Airlines 737 Boeing crash'}) WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:AircraftModel)<-[r0:involves]-(m0:FlightAccident {name: 'Ryanair Flight 4978'}),(n:AircraftModel)<-[r1:involves]-(m1:FlightAccident {name: '1983 TAAG Angola Airlines 737 Boeing crash'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.33
+    },
+    {
+      "qid": "8cf1e0ba-4055-49e9-8e45-a1b7394b111d",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:departsFrom]-(m0:FlightAccident),(n:Airport)<-[r1:destinedFor]-(m0:FlightAccident) WITH DISTINCT n RETURN n.name, n.country",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.7
+    },
+    {
+      "qid": "cd852481-e1cb-4920-a90d-84ecc005ee11",
+      "gold_cypher": "MATCH (n:AircraftModel)<-[r0:involves]-(m0:FlightAccident)-[r1:departsFrom]->(m1:Airport {name: 'Crnl. FAP Francisco Secada Vignetta International Airport'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.9
+    },
+    {
+      "qid": "a669524d-71f1-491b-aa36-b6c89180c5a1",
+      "gold_cypher": "MATCH (n:Operator {name: 'Ukraine International Airlines'}) WITH DISTINCT n RETURN n.launch_year",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.17
+    },
+    {
+      "qid": "273a8763-5c31-429c-b8e9-78ad89efb39e",
+      "gold_cypher": "MATCH (n:AircraftManufacturer {name: 'Hawker Siddeley'}), (m0:AircraftManufacturer {name: 'Tupolev'}) RETURN n.launch_year - m0.launch_year AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.03
+    },
+    {
+      "qid": "c6b5eee2-20b5-4240-9443-6fbc960acfd1",
+      "gold_cypher": "MATCH (n:Operator {name: 'Líneas Aéreas Nacionales S. A.'}) WITH DISTINCT n RETURN n.country",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.05
+    },
+    {
+      "qid": "11e8d87d-b916-4a26-bb09-f3b52045a138",
+      "gold_cypher": "CALL { MATCH (n:AircraftManufacturer)<-[r0:manufacturedBy]-(m0:AircraftModel {name: 'Lockheed L-1049 Super Constellation'}) RETURN n, m0 as m UNION MATCH (n:AircraftManufacturer)<-[r1:manufacturedBy]-(m1:AircraftModel {name: 'KC-130 Hercules'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:AircraftManufacturer) WHERE EXISTS { MATCH (n:AircraftManufacturer)<-[r0:manufacturedBy]-(m0:AircraftModel {name: 'Lockheed L-1049 Super Constellation'}) } OR EXISTS { MATCH (n:AircraftManufacturer)<-[r1:manufacturedBy]-(m1:AircraftModel {name: 'KC-130 Hercules'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.48
+    },
+    {
+      "qid": "dff0e555-97ef-4a00-968a-67903ffb7d38",
+      "gold_cypher": "MATCH (n:Operator {name: '380th Air Expeditionary Wing'}), (m0:Operator {name: 'Air Botswana'}) RETURN n.launch_year - m0.launch_year AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.39
+    },
+    {
+      "qid": "f15ff5e2-410d-4c32-b354-840affddc3ca",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:destinedFor]-(m0:FlightAccident) WITH DISTINCT n RETURN n.name, n.location",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.83
+    },
+    {
+      "qid": "60ed8d2a-cb01-4b59-8604-5abccd125ed6",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:destinedFor]->(m0:Airport {name: 'Yichun Lindu Airport'}),(n:FlightAccident)-[r1:operatedBy]->(m1:Operator {name: 'Henan Airlines'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.17
+    },
+    {
+      "qid": "71fde40d-fc49-48c4-a1b2-e4e3085f756c",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:involves]->(m0:AircraftModel {name: 'Antonov An-124 Ruslan'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.3
+    },
+    {
+      "qid": "e2513aae-318f-4c8a-bf39-3d38011c84dc",
+      "gold_cypher": "MATCH (n:AircraftModel)<-[r0:involves]-(m0:FlightAccident)-[r1:operatedBy]->(m1:Operator {name: 'Swissair'}) WITH DISTINCT n RETURN n.name ORDER BY n.range_km ASC LIMIT 1",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.12
+    },
+    {
+      "qid": "758a29ae-3b7e-4598-acd9-76215273c0c7",
+      "gold_cypher": "CALL { MATCH (n:Airport)<-[r0:destinedFor]-(m0:FlightAccident {name: 'BOAC Flight 781'}) RETURN n, m0 as m UNION MATCH (n:Airport)<-[r1:departsFrom]-(m1:FlightAccident {name: 'Pan Am Flight 103'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Airport) WHERE EXISTS { MATCH (n:Airport)<-[r0:destinedFor]-(m0:FlightAccident {name: 'BOAC Flight 781'}) } OR EXISTS { MATCH (n:Airport)<-[r1:departsFrom]-(m1:FlightAccident {name: 'Pan Am Flight 103'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.2
+    },
+    {
+      "qid": "fcd2adb6-2269-4f86-b7b7-887245234be6",
+      "gold_cypher": "MATCH (n:FlightAccident {name: '2008 Mexico City Learjet crash'}), (m0:FlightAccident {name: 'PIA Flight 705'}) RETURN CASE WHEN n.number_of_injuries > m0.number_of_injuries THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.47
+    },
+    {
+      "qid": "d431f2e3-a1a1-4706-952e-e4e29853442f",
+      "gold_cypher": "MATCH (n:Airport) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.33
+    },
+    {
+      "qid": "8617ce5b-3bfc-4e4f-b116-48668fc7f115",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:destinedFor]-(m0:FlightAccident),(n:Airport)<-[r1:departsFrom]-(m0:FlightAccident) WITH DISTINCT n WHERE n.country <> 'New Zealand' RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 18.78
+    },
+    {
+      "qid": "23c6b9bd-a6c1-4c0d-a1c9-d45625b56f6e",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:destinedFor]->(m0:Airport {name: 'Heathrow Airport'}) WITH DISTINCT n RETURN n.name ORDER BY n.number_of_injuries DESC",
+      "status": "mismatch",
+      "execution_accuracy": 0.0,
+      "latency_ms": 10.3,
+      "rows": 7,
+      "sample": [
+        {
+          "n.name": "British Airways Flight 38"
+        },
+        {
+          "n.name": "Qantas Flight 1"
+        },
+        {
+          "n.name": "British Airways Flight 268"
+        }
+      ],
+      "tie_diagnosis": "tie_equivalent"
+    },
+    {
+      "qid": "5a003f58-ef11-44cf-9eff-e2d1720b1b2f",
+      "gold_cypher": "MATCH (n:FlightAccident {name: '2008 Mexico City Learjet crash'}), (m0:FlightAccident {name: 'PIA Flight 705'}) RETURN n.number_of_injuries = m0.number_of_injuries AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.76
+    },
+    {
+      "qid": "64ea27de-d134-474c-8082-47ddd3cb5f91",
+      "gold_cypher": "CALL { MATCH (n:FlightAccident)-[r0:involves]->(m0:AircraftModel {name: 'Douglas DC-7'}) RETURN n, m0 as m UNION MATCH (n:FlightAccident)-[r1:operatedBy]->(m1:Operator {name: 'Northwest Airlines'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:FlightAccident) WHERE EXISTS { MATCH (n:FlightAccident)-[r0:involves]->(m0:AircraftModel {name: 'Douglas DC-7'}) } OR EXISTS { MATCH (n:FlightAccident)-[r1:operatedBy]->(m1:Operator {name: 'Northwest Airlines'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 20.62
+    },
+    {
+      "qid": "8d614117-e38b-44ec-9f7a-3c0bad0c996b",
+      "gold_cypher": "MATCH (n:AircraftModel)<-[r0:involves]-(m0:FlightAccident {name: 'Pegasus Airlines Flight 2193'}) WITH DISTINCT n RETURN n.name, n.first_flight",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.96
+    },
+    {
+      "qid": "93ddfe79-a307-4728-9e4f-ef66a9de3d45",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:destinedFor]->(m0:Airport {name: 'Heathrow Airport'}) WITH DISTINCT n RETURN n.name ORDER BY n.number_of_survivors ASC",
+      "status": "mismatch",
+      "execution_accuracy": 0.0,
+      "latency_ms": 10.29,
+      "rows": 7,
+      "sample": [
+        {
+          "n.name": "Turkish Airlines Flight 981"
+        },
+        {
+          "n.name": "BOAC Flight 781"
+        },
+        {
+          "n.name": "Air India Flight 101"
+        }
+      ],
+      "tie_diagnosis": "tie_equivalent"
+    },
+    {
+      "qid": "09648530-5fbf-419d-af64-1bad55e9a834",
+      "gold_cypher": "MATCH (n:AircraftModel)<-[r0:involves]-(m0:FlightAccident)-[r1:destinedFor]->(m1:Airport {name: 'Singapore Changi Airport'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.98
+    },
+    {
+      "qid": "b6dd3572-7ad6-4813-918d-915c4c34cf4e",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:destinedFor]->(m0:Airport {name: 'Francisco Bangoy International Airport'}),(n:FlightAccident)-[r1:involves]->(m1:AircraftModel {name: 'Boeing 737'}) WITH DISTINCT n RETURN n.name, n.number_of_deaths",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.68
+    },
+    {
+      "qid": "ac64c65a-fb34-4942-9767-2c79411ffe4c",
+      "gold_cypher": "CALL { MATCH (n:FlightAccident)-[r0:destinedFor]->(m0:Airport {name: 'Manchester Airport'}) RETURN n, m0 as m UNION MATCH (n:FlightAccident)-[r1:operatedBy]->(m1:Operator {name: 'British Midland Airways Limited'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:FlightAccident) WHERE EXISTS { MATCH (n:FlightAccident)-[r0:destinedFor]->(m0:Airport {name: 'Manchester Airport'}) } OR EXISTS { MATCH (n:FlightAccident)-[r1:operatedBy]->(m1:Operator {name: 'British Midland Airways Limited'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.82
+    },
+    {
+      "qid": "2aa3ad2f-b114-4669-b6ae-b7b39733c1ea",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:involves]->(m0:AircraftModel {name: 'Antonov An-124 Ruslan'}) WITH DISTINCT n RETURN n.name, n.location",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.27
+    },
+    {
+      "qid": "a5c7a80b-2e71-4767-ba1b-e3f151a0e15b",
+      "gold_cypher": "CALL { MATCH (n:FlightAccident)-[r0:operatedBy]->(m0:Operator {name: 'Southwest Airlines'}) RETURN n, m0 as m UNION MATCH (n:FlightAccident)-[r1:involves]->(m1:AircraftModel {name: 'Boeing 737'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:FlightAccident) WHERE EXISTS { MATCH (n:FlightAccident)-[r0:operatedBy]->(m0:Operator {name: 'Southwest Airlines'}) } OR EXISTS { MATCH (n:FlightAccident)-[r1:involves]->(m1:AircraftModel {name: 'Boeing 737'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.92
+    },
+    {
+      "qid": "b5c8ecfb-b8fe-46f1-a71a-815fc25176e5",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:involves]->(m0:AircraftModel {name: 'Dash 7'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.67
+    },
+    {
+      "qid": "a55f2df9-de1b-4e03-a7f5-808c474db7f3",
+      "gold_cypher": "CALL { MATCH (n:AircraftModel)<-[r0:involves]-(m0:FlightAccident {name: 'Cubana de Aviación Flight 972'}) RETURN n, m0 as m UNION MATCH (n:AircraftModel)<-[r1:involves]-(m1:FlightAccident {name: 'Malaysian Airline System Flight 653'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:AircraftModel) WHERE EXISTS { MATCH (n:AircraftModel)<-[r0:involves]-(m0:FlightAccident {name: 'Cubana de Aviación Flight 972'}) } OR EXISTS { MATCH (n:AircraftModel)<-[r1:involves]-(m1:FlightAccident {name: 'Malaysian Airline System Flight 653'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.43
+    },
+    {
+      "qid": "d55c79cb-75f8-40d0-ac74-e6619b5211cb",
+      "gold_cypher": "MATCH (n:Operator)<-[r0:operatedBy]-(m0:FlightAccident)-[r1:departsFrom]->(m1:Airport {name: 'Chongqing Jiangbei International Airport'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.02
+    },
+    {
+      "qid": "c35d9fa7-690b-4573-b027-f0a5e510ce2b",
+      "gold_cypher": "MATCH (n:Airport {name: 'Girona-Costa Brava Airport'}) WITH DISTINCT n RETURN n.icao_code",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.06
+    },
+    {
+      "qid": "b68ffcb4-82cc-4dad-8007-c563f0ac3125",
+      "gold_cypher": "MATCH (n:AircraftModel)<-[r0:involves]-(m0:FlightAccident {name: '2015 Juba plane crash'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.01
+    },
+    {
+      "qid": "c79f6f7a-52ee-4d7b-b420-802c19a7c0e2",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:departsFrom]-(m0:FlightAccident)-[r1:operatedBy]->(m1:Operator {name: 'Conviasa'}) WITH DISTINCT n RETURN n.name, n.country",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.01
+    },
+    {
+      "qid": "063f4b61-0848-4ec8-afa4-60f353894e05",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:departsFrom]-(m0:FlightAccident {name: 'West Caribbean Airways Flight 9955'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.57
+    },
+    {
+      "qid": "1da3b437-281e-42dc-9dac-f617d2f50859",
+      "gold_cypher": "MATCH (n:AircraftManufacturer)<-[r0:manufacturedBy]-(m0:AircraftModel {name: 'S-92'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.85
+    },
+    {
+      "qid": "9af6d17e-0214-4cb4-8a66-635230fd7813",
+      "gold_cypher": "MATCH (n:FlightAccident {name: 'Emirates Flight 521'}) WITH DISTINCT n RETURN n.number_of_injuries",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.05
+    },
+    {
+      "qid": "78d5740d-f6bb-490d-b350-cc90cd7e3aff",
+      "gold_cypher": "CALL { MATCH (n:FlightAccident)-[r0:operatedBy]->(m0:Operator {name: 'China Eastern Airlines'}) RETURN n, m0 as m UNION MATCH (n:FlightAccident)-[r1:departsFrom]->(m1:Airport {name: 'Kunming Changshui International Airport'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:FlightAccident) WHERE EXISTS { MATCH (n:FlightAccident)-[r0:operatedBy]->(m0:Operator {name: 'China Eastern Airlines'}) } OR EXISTS { MATCH (n:FlightAccident)-[r1:departsFrom]->(m1:Airport {name: 'Kunming Changshui International Airport'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.92
+    },
+    {
+      "qid": "e4e05191-dcc2-420c-ac5d-88877b7d2473",
+      "gold_cypher": "MATCH (n:AircraftManufacturer {name: 'Production Corporation Polyot'}), (m0:AircraftManufacturer {name: 'Saab Group'}) RETURN CASE WHEN n.launch_year > m0.launch_year THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.53
+    },
+    {
+      "qid": "de14261c-2e97-4730-8f99-de4e91c87369",
+      "gold_cypher": "MATCH (n:AircraftModel {name: 'B-25 Mitchell'}), (m0:AircraftModel {name: 'Fokker F28 Fellowship'}) RETURN n.height_metre - m0.height_metre AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.69
+    },
+    {
+      "qid": "50bbcdc9-707d-4c8c-8dfa-25061a72369e",
+      "gold_cypher": "MATCH (n:FlightAccident {name: 'Cougar Helicopters Flight 91'}), (m0:FlightAccident {name: 'Yemenia Flight 626'}) RETURN n.number_of_survivors = m0.number_of_survivors AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.55
+    },
+    {
+      "qid": "c7ea6bfe-380c-43f9-8a60-51a996938744",
+      "gold_cypher": "MATCH (n:AircraftManufacturer)<-[r0:manufacturedBy]-(m0:AircraftModel {name: 'B-52 Stratofortress'}),(n:AircraftManufacturer)<-[r1:manufacturedBy]-(m1:AircraftModel {name: 'Boeing 737'}) WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:AircraftManufacturer)<-[r0:manufacturedBy]-(m0:AircraftModel {name: 'B-52 Stratofortress'}),(n:AircraftManufacturer)<-[r1:manufacturedBy]-(m1:AircraftModel {name: 'Boeing 737'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.87
+    },
+    {
+      "qid": "0c26b909-4545-4656-bc14-c86aa3c6eab2",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:destinedFor]->(m0:Airport {name: 'Samui Airport'}) WITH DISTINCT n WHERE n.date.year = 2009 RETURN n.name",
+      "sent": "MATCH (n:FlightAccident)-[r0:destinedFor]->(m0:Airport {name: 'Samui Airport'}) WITH DISTINCT n WHERE date_part('year', n.date) = 2009 RETURN n.name",
+      "rewrites": [
+        "date_property_to_date_part"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.35
+    },
+    {
+      "qid": "2d155826-7a57-4012-a300-d3856662ca00",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:operatedBy]->(m0:Operator {name: 'LATAM Airlines'}),(n:FlightAccident)-[r1:involves]->(m1:AircraftModel {name: 'BAe 146 / Avro RJ'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.96
+    },
+    {
+      "qid": "00c50f73-b5ed-4ee2-9d0d-8d86d21b81e8",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:destinedFor]-(m0:FlightAccident)-[r1:operatedBy]->(m1:Operator {name: 'Ukraine International Airlines'}) WITH DISTINCT n RETURN n.name, n.icao_code",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.8
+    },
+    {
+      "qid": "400c8b2a-d232-41d9-b568-13d654523b2b",
+      "gold_cypher": "MATCH (n:Operator) WITH DISTINCT n RETURN n.name ORDER BY n.launch_year ASC LIMIT 1",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.37
+    },
+    {
+      "qid": "acaf73a9-a2c2-470e-8da6-95bed6eaf54c",
+      "gold_cypher": "MATCH (n:AircraftManufacturer)<-[r0:manufacturedBy]-(m0:AircraftModel {name: 'de Havilland Canada DHC-2 Beaver'}) WITH DISTINCT n RETURN n.name, n.country",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.03
+    },
+    {
+      "qid": "2fffb0a9-e821-475a-90d4-324468d2df9a",
+      "gold_cypher": "MATCH (n:FlightAccident {name: 'FedEx Express Flight 14'}), (m0:FlightAccident {name: '2021 Piedade de Caratinga Beechcraft King Air crash'}) RETURN CASE WHEN n.number_of_deaths > m0.number_of_deaths THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.31
+    },
+    {
+      "qid": "eadf52cf-f7c1-4b3a-a17d-176f98ad249b",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:destinedFor]-(m0:FlightAccident) WITH DISTINCT n WHERE n.icao_code <> 'OMAA' RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.52
+    },
+    {
+      "qid": "c54b9f25-1d3b-4df6-88e8-bd37b9eb305e",
+      "gold_cypher": "MATCH (n:AircraftManufacturer {name: 'Ulan-Ude Aviation Plant'}) WITH DISTINCT n RETURN n.launch_year",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.3
+    },
+    {
+      "qid": "8a16ac1f-e3f9-42ea-a5db-c2c04aed8de5",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:departsFrom]-(m0:FlightAccident {name: 'South African Airways Flight 201'}) WITH DISTINCT n RETURN n.name, n.iata_code",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.55
+    },
+    {
+      "qid": "c81fbb3e-741c-49b1-a940-6e081ba1842b",
+      "gold_cypher": "MATCH (n:Airport {name: 'Iwakuni Air Base'}) WITH DISTINCT n RETURN n.iata_code",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.26
+    },
+    {
+      "qid": "1a362a72-8818-458e-a676-ea0fe100a795",
+      "gold_cypher": "MATCH (n:Airport)<-[r0:departsFrom]-(m0:FlightAccident {name: 'West Caribbean Airways Flight 9955'}) WITH DISTINCT n RETURN n.name, n.icao_code",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.81
+    },
+    {
+      "qid": "0ef793f7-1a2d-4dc7-8b8d-0942c32c08c6",
+      "gold_cypher": "MATCH (n:FlightAccident)-[r0:destinedFor]->(m0:Airport)<-[r1:departsFrom]-(m1:FlightAccident {name: 'Avianca Flight 671'}) WITH DISTINCT n WHERE n.date > date('1975-06-24') RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.58
+    }
+  ],
+  "nl": {
+    "model-only": [
+      {
+        "qid": "00c50f73-b5ed-4ee2-9d0d-8d86d21b81e8",
+        "pred_cypher": "MATCH (f:FlightAccident)-[:destinedFor]->(a:Airport), (f)-[:operatedBy]->(o:Operator) WHERE o.name = 'Ukraine International Airlines' RETURN a.name, a.icao_code",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 17.59
+      },
+      {
+        "qid": "1cfe704a-be27-4915-849d-ada3deea6e4c",
+        "pred_cypher": "MATCH (am:AircraftManufacturer {name: \"PZL Mielec\"})<-[:manufacturedBy]-(model:AircraftModel) RETURN model.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 4.63
+      },
+      {
+        "qid": "62032476-9450-40a3-a93b-35153b58479d",
+        "pred_cypher": "MATCH (f:FlightAccident)-[:departsFrom]->(a:Airport) WHERE f.name = 'South African Airways Flight 201' RETURN a.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 25.1
+      },
+      {
+        "qid": "23c6b9bd-a6c1-4c0d-a1c9-d45625b56f6e",
+        "pred_cypher": "MATCH (f:FlightAccident)-[:destinedFor]->(a:Airport) WHERE a.name = 'Heathrow Airport' RETURN f.name ORDER BY f.number_of_injuries DESC",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 7.26
+      },
+      {
+        "qid": "063f4b61-0848-4ec8-afa4-60f353894e05",
+        "pred_cypher": "MATCH (f:FlightAccident)-[:departsFrom]->(a:Airport) WHERE f.flight_number = '9955' AND EXISTS { (f)-[:operatedBy]->(o:Operator) WHERE o.name = 'West Caribbean Airways' } RETURN a.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "error",
+        "execution_accuracy": 0.0,
+        "latency_ms": 3.62,
+        "error": "RuntimeError: Parser exception: Invalid input <MATCH (f:FlightAccident)-[:departsFrom]->(a:Airport) WHERE f.flight_number = '9955' AND EXISTS { (>: expected rule oC_SingleQuery (line: 1, offset: 97)\n\"MATCH (f:FlightAccident)-[:departsFrom]->(a:Airport) WHERE f.flight_number = '9955' AND EXISTS { (f)-[:operatedBy]->(o:Operator) WHERE o.name = 'West Caribbean Airways' } RETURN a.name\"\n              "
+      },
+      {
+        "qid": "3663de88-5f9a-4064-9a98-c103bfd42bf6",
+        "pred_cypher": "MATCH (accident:FlightAccident)-[:departsFrom]->(airport:Airport) WHERE airport.name = 'Yinchuan Hedong International Airport' RETURN accident.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.24
+      },
+      {
+        "qid": "3b544fc4-bb90-4859-afc8-914365f137fc",
+        "pred_cypher": "MATCH (fa:FlightAccident)-[:involves]->(am:AircraftModel) WHERE fa.name = 'Pegasus Airlines Flight 2193' RETURN am.name, am.service_entry",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.65
+      },
+      {
+        "qid": "737ff3ee-a333-4c81-9f60-5a60eae0ed87",
+        "pred_cypher": "MATCH (accident:FlightAccident)-[:departsFrom]->(airport:Airport) WHERE airport.name = 'Zvartnots International Airport' RETURN accident.name, accident.number_of_survivors",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 4.61
+      },
+      {
+        "qid": "8617ce5b-3bfc-4e4f-b116-48668fc7f115",
+        "pred_cypher": "MATCH (a:Airport)<-[:departsFrom]-(f:FlightAccident)-[:destinedFor]->(a) WHERE NOT a.country = \"New Zealand\" RETURN a.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 9.98
+      },
+      {
+        "qid": "203c08d7-5e3a-47f5-b05e-b2c6d27946c7",
+        "pred_cypher": "MATCH (op:Operator)<-[:operatedBy]-(fa:FlightAccident)-[:involves]->(am:AircraftModel) WHERE am.name = 'Il-62' RETURN op.name, count(fa)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 7.71
+      },
+      {
+        "qid": "7eef8610-a154-4d72-8db0-a0f9b5dae221",
+        "pred_cypher": "MATCH (fa:FlightAccident)-[:destinedFor]->(a:Airport) WHERE a.name = \"Gimpo International Airport\" RETURN fa.name UNION MATCH (fa:FlightAccident)-[:involves]->(am:AircraftModel) WHERE am.name = \"Boeing 707\" RETURN fa.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 9.96
+      },
+      {
+        "qid": "11305436-476f-4e74-bbe4-7468a16cd68f",
+        "pred_cypher": "MATCH (f:FlightAccident)-[:departsFrom]->(a:Airport) RETURN a.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 7.0,
+        "rows": 507,
+        "sample": [
+          {
+            "a.name": "Jackson-Evers International Airport"
+          },
+          {
+            "a.name": "Iwakuni Air Base"
+          },
+          {
+            "a.name": "Halim Perdanakusuma Airport"
+          }
+        ]
+      },
+      {
+        "qid": "916f5e4c-3cf6-4c00-aa24-5f3497f1ccc1",
+        "pred_cypher": "MATCH (a:FlightAccident)-[:involves]->(am:AircraftModel {name: \"Ford Trimotor\"}), (a)-[:destinedFor]->(ap:Airport) RETURN ap.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 7.06
+      },
+      {
+        "qid": "eeef1ecf-6f47-418a-b466-cb69c7d043e0",
+        "pred_cypher": "MATCH (f1:FlightAccident {name: \"FedEx Express Flight 14\"}), (f2:FlightAccident {name: \"2021 Piedade de Caratinga Beechcraft King Air crash\"}) RETURN f1.number_of_deaths = f2.number_of_deaths",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2.93
+      },
+      {
+        "qid": "2767bf08-ef16-4634-b9fe-33430935b319",
+        "pred_cypher": "MATCH (departure_airport:Airport {name: \"Kandahar International Airport\"})<-[:departsFrom]-(accident:FlightAccident)-[:destinedFor]->(destination_airport:Airport) RETURN DISTINCT destination_airport.name, destination_airport.location",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 7.14
+      },
+      {
+        "qid": "79a90866-e0fd-457c-9977-ec710fb6899e",
+        "pred_cypher": "MATCH (fa:FlightAccident)-[:involves]->(am:AircraftModel) WHERE fa.name = '2015 Juba plane crash' AND fa.date.year = 2015 RETURN am.name, am.length_metre",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 14.87
+      },
+      {
+        "qid": "59689af4-b48e-46a9-8259-db1c079bfba8",
+        "pred_cypher": "MATCH (f:FlightAccident) WHERE f.date.year = 1988 RETURN f.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 7.2
+      },
+      {
+        "qid": "2c69cbfb-5586-4fea-9362-dfca8d2b3974",
+        "pred_cypher": "MATCH (a1:AircraftModel {name: \"Dash 7\"}), (a2:AircraftModel {name: \"Bell 206\"}) RETURN CASE WHEN a1.length_metre > a2.length_metre THEN a1.name WHEN a2.length_metre > a1.length_metre THEN a2.name ELSE \"They are of equal length\" END",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 3.9
+      },
+      {
+        "qid": "75235715-7599-4a36-ae17-f1f3ad87360a",
+        "pred_cypher": "MATCH (a1:AircraftModel {name: \"B-25 Mitchell\"}), (a2:AircraftModel {name: \"Airbus A340\"}) RETURN abs(a1.range_km - a2.range_km)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 5.92,
+        "rows": 1,
+        "sample": [
+          {
+            "ABS(-(a1.range_km,a2.range_km))": 11180.0
+          }
+        ]
+      },
+      {
+        "qid": "b8bdc7b3-6b67-49e3-a211-b8ec455ad097",
+        "pred_cypher": "MATCH (a:FlightAccident)-[:departsFrom]->(airport:Airport), (a)-[:destinedFor]->(dalian:Airport) WHERE dalian.name = 'Dalian Zhoushuizi International Airport' RETURN airport.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 3.56
+      },
+      {
+        "qid": "81b1f0da-6037-45bf-a541-9141d56b5012",
+        "pred_cypher": "MATCH (fa:FlightAccident)-[:operatedBy]->(op:Operator) WHERE op.name = 'Philippine Air Force' RETURN fa.name UNION MATCH (fa:FlightAccident)-[:destinedFor]->(ap:Airport) WHERE ap.name = 'Jolo Airport' RETURN fa.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 7.89
+      },
+      {
+        "qid": "9d21a2b8-fcb1-4f0c-8631-a7470d481c85",
+        "pred_cypher": "MATCH (am:AircraftManufacturer)-[:manufacturedBy]->(ac:AircraftModel) WHERE am.name = \"Bombardier\" AND ac.first_flight.year > 1978 RETURN ac.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 4.18,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "0f3dbdb0-6b02-4ed8-8964-b6da3f0ae9c9",
+        "pred_cypher": "MATCH (m:AircraftModel)-[:manufacturedBy]->(am:AircraftManufacturer) WHERE m.name = 'S-92' RETURN am.name, am.launch_year",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 4.15
+      },
+      {
+        "qid": "b5c8ecfb-b8fe-46f1-a71a-815fc25176e5",
+        "pred_cypher": "MATCH (accident:FlightAccident)-[:involves]->(aircraft:AircraftModel) WHERE aircraft.name = 'Dash 7' RETURN accident.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 4.42
+      },
+      {
+        "qid": "8d050038-4e73-43e4-ad18-0b7ee1a137c2",
+        "pred_cypher": "MATCH (a:AircraftModel) RETURN a.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 3.3
+      },
+      {
+        "qid": "8cf1e0ba-4055-49e9-8e45-a1b7394b111d",
+        "pred_cypher": "MATCH (a:FlightAccident)-[:departsFrom]->(airport:Airport)<-[:destinedFor]-(a) RETURN DISTINCT airport.name, airport.country",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 11.26
+      },
+      {
+        "qid": "400c8b2a-d232-41d9-b568-13d654523b2b",
+        "pred_cypher": "MATCH (o:Operator) RETURN o.name ORDER BY o.launch_year ASC LIMIT 1",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2.72
+      },
+      {
+        "qid": "6f17abc8-a541-4e77-9e77-1851477f6e57",
+        "pred_cypher": "MATCH (f1:FlightAccident)-[:destinedFor]->(a:Airport)<-[:destinedFor]-(f2:FlightAccident) WHERE f1.name = 'China Airlines Flight 006' AND f2.name = 'American Airlines Flight 191' RETURN a.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 5.86
+      },
+      {
+        "qid": "d05655b0-454b-47e7-862f-5c6f362405f8",
+        "pred_cypher": "MATCH (manufacturer:AircraftManufacturer {name: \"PZL Mielec\"})<-[:manufacturedBy]-(model:AircraftModel) RETURN model.name, model.wingspan_metre",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2.25
+      },
+      {
+        "qid": "adf3c4a8-916d-4092-ad56-74436f21807b",
+        "pred_cypher": "MATCH (a:Airport)<-[:departsFrom]-(fa:FlightAccident)-[:involves]->(am:AircraftModel) WHERE am.name = 'Airbus A321' RETURN a.name, count(fa)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 5.47
+      }
+    ],
+    "direction-corrected": [
+      {
+        "qid": "00c50f73-b5ed-4ee2-9d0d-8d86d21b81e8",
+        "pred_cypher": "MATCH (f:FlightAccident)-[:destinedFor]->(a:Airport), (f)-[:operatedBy]->(o:Operator) WHERE o.name = 'Ukraine International Airlines' RETURN a.name, a.icao_code",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 4.34
+      },
+      {
+        "qid": "1cfe704a-be27-4915-849d-ada3deea6e4c",
+        "pred_cypher": "MATCH (am:AircraftManufacturer {name: \"PZL Mielec\"})<-[:manufacturedBy]-(model:AircraftModel) RETURN model.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.97
+      },
+      {
+        "qid": "62032476-9450-40a3-a93b-35153b58479d",
+        "pred_cypher": "MATCH (f:FlightAccident)-[:departsFrom]->(a:Airport) WHERE f.name = 'South African Airways Flight 201' RETURN a.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 3.75
+      },
+      {
+        "qid": "23c6b9bd-a6c1-4c0d-a1c9-d45625b56f6e",
+        "pred_cypher": "MATCH (f:FlightAccident)-[:destinedFor]->(a:Airport) WHERE a.name = 'Heathrow Airport' RETURN f.name ORDER BY f.number_of_injuries DESC",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 4.59
+      },
+      {
+        "qid": "063f4b61-0848-4ec8-afa4-60f353894e05",
+        "pred_cypher": "MATCH (f:FlightAccident)-[:departsFrom]->(a:Airport) WHERE f.flight_number = '9955' AND EXISTS { (f)-[:operatedBy]->(o:Operator) WHERE o.name = 'West Caribbean Airways' } RETURN a.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "error",
+        "execution_accuracy": 0.0,
+        "latency_ms": 0.68,
+        "error": "RuntimeError: Parser exception: Invalid input <MATCH (f:FlightAccident)-[:departsFrom]->(a:Airport) WHERE f.flight_number = '9955' AND EXISTS { (>: expected rule oC_SingleQuery (line: 1, offset: 97)\n\"MATCH (f:FlightAccident)-[:departsFrom]->(a:Airport) WHERE f.flight_number = '9955' AND EXISTS { (f)-[:operatedBy]->(o:Operator) WHERE o.name = 'West Caribbean Airways' } RETURN a.name\"\n              "
+      },
+      {
+        "qid": "3663de88-5f9a-4064-9a98-c103bfd42bf6",
+        "pred_cypher": "MATCH (accident:FlightAccident)-[:departsFrom]->(airport:Airport) WHERE airport.name = 'Yinchuan Hedong International Airport' RETURN accident.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2.34
+      },
+      {
+        "qid": "3b544fc4-bb90-4859-afc8-914365f137fc",
+        "pred_cypher": "MATCH (fa:FlightAccident)-[:involves]->(am:AircraftModel) WHERE fa.name = 'Pegasus Airlines Flight 2193' RETURN am.name, am.service_entry",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2.03
+      },
+      {
+        "qid": "737ff3ee-a333-4c81-9f60-5a60eae0ed87",
+        "pred_cypher": "MATCH (accident:FlightAccident)-[:departsFrom]->(airport:Airport) WHERE airport.name = 'Zvartnots International Airport' RETURN accident.name, accident.number_of_survivors",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.89
+      },
+      {
+        "qid": "8617ce5b-3bfc-4e4f-b116-48668fc7f115",
+        "pred_cypher": "MATCH (a:Airport)<-[:departsFrom]-(f:FlightAccident)-[:destinedFor]->(a) WHERE NOT a.country = \"New Zealand\" RETURN a.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 5.49
+      },
+      {
+        "qid": "203c08d7-5e3a-47f5-b05e-b2c6d27946c7",
+        "pred_cypher": "MATCH (op:Operator)<-[:operatedBy]-(fa:FlightAccident)-[:involves]->(am:AircraftModel) WHERE am.name = 'Il-62' RETURN op.name, count(fa)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 4.57
+      },
+      {
+        "qid": "7eef8610-a154-4d72-8db0-a0f9b5dae221",
+        "pred_cypher": "MATCH (fa:FlightAccident)-[:destinedFor]->(a:Airport) WHERE a.name = \"Gimpo International Airport\" RETURN fa.name UNION MATCH (fa:FlightAccident)-[:involves]->(am:AircraftModel) WHERE am.name = \"Boeing 707\" RETURN fa.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 5.54
+      },
+      {
+        "qid": "11305436-476f-4e74-bbe4-7468a16cd68f",
+        "pred_cypher": "MATCH (f:FlightAccident)-[:departsFrom]->(a:Airport) RETURN a.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 5.66,
+        "rows": 507,
+        "sample": [
+          {
+            "a.name": "Jackson-Evers International Airport"
+          },
+          {
+            "a.name": "Iwakuni Air Base"
+          },
+          {
+            "a.name": "Halim Perdanakusuma Airport"
+          }
+        ]
+      },
+      {
+        "qid": "916f5e4c-3cf6-4c00-aa24-5f3497f1ccc1",
+        "pred_cypher": "MATCH (a:FlightAccident)-[:involves]->(am:AircraftModel {name: \"Ford Trimotor\"}), (a)-[:destinedFor]->(ap:Airport) RETURN ap.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2.76
+      },
+      {
+        "qid": "eeef1ecf-6f47-418a-b466-cb69c7d043e0",
+        "pred_cypher": "MATCH (f1:FlightAccident {name: \"FedEx Express Flight 14\"}), (f2:FlightAccident {name: \"2021 Piedade de Caratinga Beechcraft King Air crash\"}) RETURN f1.number_of_deaths = f2.number_of_deaths",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2.3
+      },
+      {
+        "qid": "2767bf08-ef16-4634-b9fe-33430935b319",
+        "pred_cypher": "MATCH (departure_airport:Airport {name: \"Kandahar International Airport\"})<-[:departsFrom]-(accident:FlightAccident)-[:destinedFor]->(destination_airport:Airport) RETURN DISTINCT destination_airport.name, destination_airport.location",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 4.77
+      },
+      {
+        "qid": "79a90866-e0fd-457c-9977-ec710fb6899e",
+        "pred_cypher": "MATCH (fa:FlightAccident)-[:involves]->(am:AircraftModel) WHERE fa.name = '2015 Juba plane crash' AND fa.date.year = 2015 RETURN am.name, am.length_metre",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 3.11
+      },
+      {
+        "qid": "59689af4-b48e-46a9-8259-db1c079bfba8",
+        "pred_cypher": "MATCH (f:FlightAccident) WHERE f.date.year = 1988 RETURN f.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.61
+      },
+      {
+        "qid": "2c69cbfb-5586-4fea-9362-dfca8d2b3974",
+        "pred_cypher": "MATCH (a1:AircraftModel {name: \"Dash 7\"}), (a2:AircraftModel {name: \"Bell 206\"}) RETURN CASE WHEN a1.length_metre > a2.length_metre THEN a1.name WHEN a2.length_metre > a1.length_metre THEN a2.name ELSE \"They are of equal length\" END",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2.06
+      },
+      {
+        "qid": "75235715-7599-4a36-ae17-f1f3ad87360a",
+        "pred_cypher": "MATCH (a1:AircraftModel {name: \"B-25 Mitchell\"}), (a2:AircraftModel {name: \"Airbus A340\"}) RETURN abs(a1.range_km - a2.range_km)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 1.58,
+        "rows": 1,
+        "sample": [
+          {
+            "ABS(-(a1.range_km,a2.range_km))": 11180.0
+          }
+        ]
+      },
+      {
+        "qid": "b8bdc7b3-6b67-49e3-a211-b8ec455ad097",
+        "pred_cypher": "MATCH (a:FlightAccident)-[:departsFrom]->(airport:Airport), (a)-[:destinedFor]->(dalian:Airport) WHERE dalian.name = 'Dalian Zhoushuizi International Airport' RETURN airport.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2.91
+      },
+      {
+        "qid": "81b1f0da-6037-45bf-a541-9141d56b5012",
+        "pred_cypher": "MATCH (fa:FlightAccident)-[:operatedBy]->(op:Operator) WHERE op.name = 'Philippine Air Force' RETURN fa.name UNION MATCH (fa:FlightAccident)-[:destinedFor]->(ap:Airport) WHERE ap.name = 'Jolo Airport' RETURN fa.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.35
+      },
+      {
+        "qid": "9d21a2b8-fcb1-4f0c-8631-a7470d481c85",
+        "pred_cypher": "MATCH (am:AircraftManufacturer)<-[:manufacturedBy]-(ac:AircraftModel) WHERE am.name = \"Bombardier\" AND ac.first_flight.year > 1978 RETURN ac.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 4.46
+      },
+      {
+        "qid": "0f3dbdb0-6b02-4ed8-8964-b6da3f0ae9c9",
+        "pred_cypher": "MATCH (m:AircraftModel)-[:manufacturedBy]->(am:AircraftManufacturer) WHERE m.name = 'S-92' RETURN am.name, am.launch_year",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2.08
+      },
+      {
+        "qid": "b5c8ecfb-b8fe-46f1-a71a-815fc25176e5",
+        "pred_cypher": "MATCH (accident:FlightAccident)-[:involves]->(aircraft:AircraftModel) WHERE aircraft.name = 'Dash 7' RETURN accident.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.51
+      },
+      {
+        "qid": "8d050038-4e73-43e4-ad18-0b7ee1a137c2",
+        "pred_cypher": "MATCH (a:AircraftModel) RETURN a.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.53
+      },
+      {
+        "qid": "8cf1e0ba-4055-49e9-8e45-a1b7394b111d",
+        "pred_cypher": "MATCH (a:FlightAccident)-[:departsFrom]->(airport:Airport)<-[:destinedFor]-(a) RETURN DISTINCT airport.name, airport.country",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 9.86
+      },
+      {
+        "qid": "400c8b2a-d232-41d9-b568-13d654523b2b",
+        "pred_cypher": "MATCH (o:Operator) RETURN o.name ORDER BY o.launch_year ASC LIMIT 1",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 3.04
+      },
+      {
+        "qid": "6f17abc8-a541-4e77-9e77-1851477f6e57",
+        "pred_cypher": "MATCH (f1:FlightAccident)-[:destinedFor]->(a:Airport)<-[:destinedFor]-(f2:FlightAccident) WHERE f1.name = 'China Airlines Flight 006' AND f2.name = 'American Airlines Flight 191' RETURN a.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.14
+      },
+      {
+        "qid": "d05655b0-454b-47e7-862f-5c6f362405f8",
+        "pred_cypher": "MATCH (manufacturer:AircraftManufacturer {name: \"PZL Mielec\"})<-[:manufacturedBy]-(model:AircraftModel) RETURN model.name, model.wingspan_metre",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2.27
+      },
+      {
+        "qid": "adf3c4a8-916d-4092-ad56-74436f21807b",
+        "pred_cypher": "MATCH (a:Airport)<-[:departsFrom]-(fa:FlightAccident)-[:involves]->(am:AircraftModel) WHERE am.name = 'Airbus A321' RETURN a.name, count(fa)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 5.93
+      }
+    ],
+    "pipeline": [
+      {
+        "qid": "00c50f73-b5ed-4ee2-9d0d-8d86d21b81e8",
+        "pred_cypher": "MATCH (f:FlightAccident)-[:destinedFor]->(a:Airport), (f)-[:operatedBy]->(o:Operator) WHERE o.name = 'Ukraine International Airlines' RETURN a.name, a.icao_code",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 3.23
+      },
+      {
+        "qid": "1cfe704a-be27-4915-849d-ada3deea6e4c",
+        "pred_cypher": "MATCH (am:AircraftManufacturer {name: 'PZL Mielec'})<-[:manufacturedBy]-(ac:AircraftModel) RETURN ac.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.45
+      },
+      {
+        "qid": "62032476-9450-40a3-a93b-35153b58479d",
+        "pred_cypher": "MATCH (f:FlightAccident)-[:departsFrom]->(a:Airport) WHERE f.name = 'South African Airways Flight 201' RETURN a.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2.34
+      },
+      {
+        "qid": "23c6b9bd-a6c1-4c0d-a1c9-d45625b56f6e",
+        "pred_cypher": "MATCH (f:FlightAccident)-[:destinedFor]->(a:Airport) WHERE a.name = 'Heathrow Airport' RETURN f.name ORDER BY f.number_of_injuries DESC",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2.56
+      },
+      {
+        "qid": "063f4b61-0848-4ec8-afa4-60f353894e05",
+        "pred_cypher": "MATCH (f:FlightAccident)-[:departsFrom]->(a:Airport) WHERE f.flight_number = '9955' AND EXISTS((f)-[:operatedBy]->(:Operator {name: 'West Caribbean Airways'})) RETURN a.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "error",
+        "execution_accuracy": 0.0,
+        "latency_ms": 0.29,
+        "error": "RuntimeError: Parser exception: Invalid input <MATCH (f:FlightAccident)-[:departsFrom]->(a:Airport) WHERE f.flight_number = '9955' AND EXISTS(>: expected rule oC_SingleQuery (line: 1, offset: 94)\n\"MATCH (f:FlightAccident)-[:departsFrom]->(a:Airport) WHERE f.flight_number = '9955' AND EXISTS((f)-[:operatedBy]->(:Operator {name: 'West Caribbean Airways'})) RETURN a.name\"\n                            "
+      },
+      {
+        "qid": "3663de88-5f9a-4064-9a98-c103bfd42bf6",
+        "pred_cypher": "MATCH (accident:FlightAccident)-[:departsFrom]->(airport:Airport) WHERE airport.name = 'Yinchuan Hedong International Airport' RETURN accident.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.24
+      },
+      {
+        "qid": "3b544fc4-bb90-4859-afc8-914365f137fc",
+        "pred_cypher": "MATCH (fa:FlightAccident)-[:involves]->(am:AircraftModel) WHERE fa.name = 'Pegasus Airlines Flight 2193' RETURN am.name, am.service_entry",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.36
+      },
+      {
+        "qid": "737ff3ee-a333-4c81-9f60-5a60eae0ed87",
+        "pred_cypher": "MATCH (accident:FlightAccident)-[:departsFrom]->(airport:Airport) WHERE airport.name = 'Zvartnots International Airport' RETURN accident.name, accident.number_of_survivors",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.6
+      },
+      {
+        "qid": "8617ce5b-3bfc-4e4f-b116-48668fc7f115",
+        "pred_cypher": "MATCH (departureAirport:Airport)<-[:departsFrom]-(accident:FlightAccident)-[:destinedFor]->(destinationAirport:Airport) WHERE departureAirport = destinationAirport AND NOT departureAirport.location = 'New Zealand' RETURN departureAirport.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 8.04,
+        "rows": 13,
+        "sample": [
+          {
+            "departureAirport.name": "Aden Adde International Airport"
+          },
+          {
+            "departureAirport.name": "San Pablo Airport"
+          },
+          {
+            "departureAirport.name": "Bradley International Airport"
+          }
+        ]
+      },
+      {
+        "qid": "203c08d7-5e3a-47f5-b05e-b2c6d27946c7",
+        "pred_cypher": "MATCH (op:Operator)<-[:operatedBy]-(fa:FlightAccident)-[:involves]->(am:AircraftModel) WHERE am.name = 'Il-62' RETURN op.name, count(fa)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.36
+      },
+      {
+        "qid": "7eef8610-a154-4d72-8db0-a0f9b5dae221",
+        "pred_cypher": "MATCH (f:FlightAccident)-[:destinedFor]->(a:Airport) WHERE a.name = 'Gimpo International Airport' RETURN f.name UNION MATCH (f:FlightAccident)-[:involves]->(am:AircraftModel) WHERE am.name = 'Boeing 707' RETURN f.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.22
+      },
+      {
+        "qid": "11305436-476f-4e74-bbe4-7468a16cd68f",
+        "pred_cypher": "MATCH (f:FlightAccident)-[:departsFrom]->(a:Airport) RETURN DISTINCT a.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 8.49
+      },
+      {
+        "qid": "916f5e4c-3cf6-4c00-aa24-5f3497f1ccc1",
+        "pred_cypher": "MATCH (a:FlightAccident)-[:involves]->(am:AircraftModel {name: 'Ford Trimotor'}), (a)-[:destinedFor]->(ap:Airport) RETURN ap.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2.65
+      },
+      {
+        "qid": "eeef1ecf-6f47-418a-b466-cb69c7d043e0",
+        "pred_cypher": "MATCH (f1:FlightAccident {name: 'FedEx Express Flight 14'}), (f2:FlightAccident {name: '2021 Piedade de Caratinga Beechcraft King Air crash'}) RETURN f1.number_of_deaths = f2.number_of_deaths",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.72
+      },
+      {
+        "qid": "2767bf08-ef16-4634-b9fe-33430935b319",
+        "pred_cypher": "MATCH (departure_airport:Airport {name: 'Kandahar International Airport'})<-[:departsFrom]-(accident:FlightAccident)-[:destinedFor]->(destination_airport:Airport) RETURN DISTINCT destination_airport.name, destination_airport.location",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 5.08
+      },
+      {
+        "qid": "79a90866-e0fd-457c-9977-ec710fb6899e",
+        "pred_cypher": "MATCH (fa:FlightAccident)-[:involves]->(am:AircraftModel) WHERE fa.name = '2015 Juba plane crash' RETURN am.name, am.length_metre",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2.96
+      },
+      {
+        "qid": "59689af4-b48e-46a9-8259-db1c079bfba8",
+        "pred_cypher": "MATCH (fa:FlightAccident) WHERE fa.date.year = 1988 RETURN fa.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.91
+      },
+      {
+        "qid": "2c69cbfb-5586-4fea-9362-dfca8d2b3974",
+        "pred_cypher": "MATCH (a1:AircraftModel {name: 'Dash 7'}), (a2:AircraftModel {name: 'Bell 206'}) RETURN CASE WHEN a1.length_metre > a2.length_metre THEN a1.name WHEN a2.length_metre > a1.length_metre THEN a2.name ELSE 'They are of equal length' END",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2.04
+      },
+      {
+        "qid": "75235715-7599-4a36-ae17-f1f3ad87360a",
+        "pred_cypher": "MATCH (a1:AircraftModel {name: 'B-25 Mitchell'}), (a2:AircraftModel {name: 'Airbus A340'}) RETURN abs(a1.range_km - a2.range_km)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 1.56,
+        "rows": 1,
+        "sample": [
+          {
+            "ABS(-(a1.range_km,a2.range_km))": 11180.0
+          }
+        ]
+      },
+      {
+        "qid": "b8bdc7b3-6b67-49e3-a211-b8ec455ad097",
+        "pred_cypher": "MATCH (departure_airport:Airport)<-[:departsFrom]-(accident:FlightAccident)-[:destinedFor]->(destination_airport:Airport) WHERE destination_airport.name = 'Dalian Zhoushuizi International Airport' RETURN departure_airport.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 3.82
+      },
+      {
+        "qid": "81b1f0da-6037-45bf-a541-9141d56b5012",
+        "pred_cypher": "MATCH (f:FlightAccident)-[:operatedBy]->(o:Operator), (f)-[:destinedFor]->(a:Airport) WHERE o.name = 'Philippine Air Force' OR a.name = 'Jolo Airport' RETURN f.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 8.96
+      },
+      {
+        "qid": "9d21a2b8-fcb1-4f0c-8631-a7470d481c85",
+        "pred_cypher": "MATCH (am:AircraftManufacturer {name: 'Bombardier'})-[:manufacturedBy]-(model:AircraftModel) WHERE model.first_flight.year > 1978 RETURN model.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 3.67
+      },
+      {
+        "qid": "0f3dbdb0-6b02-4ed8-8964-b6da3f0ae9c9",
+        "pred_cypher": "MATCH (a:AircraftModel)-[:manufacturedBy]->(m:AircraftManufacturer) WHERE a.name = 'S-92' RETURN m.name, m.launch_year",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2.33
+      },
+      {
+        "qid": "b5c8ecfb-b8fe-46f1-a71a-815fc25176e5",
+        "pred_cypher": "MATCH (accident:FlightAccident)-[:involves]->(aircraft:AircraftModel) WHERE aircraft.name = 'Dash 7' RETURN accident.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2.4
+      },
+      {
+        "qid": "8d050038-4e73-43e4-ad18-0b7ee1a137c2",
+        "pred_cypher": "MATCH (a:AircraftModel) RETURN a.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.76
+      },
+      {
+        "qid": "8cf1e0ba-4055-49e9-8e45-a1b7394b111d",
+        "pred_cypher": "MATCH (a:FlightAccident)-[:departsFrom]->(airport:Airport)<-[:destinedFor]-(a) RETURN airport.name, airport.country",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 4.64
+      },
+      {
+        "qid": "400c8b2a-d232-41d9-b568-13d654523b2b",
+        "pred_cypher": "MATCH (o:Operator) RETURN o.name ORDER BY o.launch_year ASC LIMIT 1",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.9
+      },
+      {
+        "qid": "6f17abc8-a541-4e77-9e77-1851477f6e57",
+        "pred_cypher": "MATCH (fa1:FlightAccident)-[:destinedFor]->(a:Airport)<-[:destinedFor]-(fa2:FlightAccident) WHERE fa1.name = 'China Airlines Flight 006' AND fa2.name = 'American Airlines Flight 191' RETURN a.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 4.5
+      },
+      {
+        "qid": "d05655b0-454b-47e7-862f-5c6f362405f8",
+        "pred_cypher": "MATCH (am:AircraftManufacturer {name: 'PZL Mielec'})<-[:manufacturedBy]-(ac:AircraftModel) RETURN ac.name, ac.wingspan_metre",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.69
+      },
+      {
+        "qid": "adf3c4a8-916d-4092-ad56-74436f21807b",
+        "pred_cypher": "MATCH (a:FlightAccident)-[:involves]->(am:AircraftModel {name: 'Airbus A321'}), (a)-[:departsFrom]->(ap:Airport) RETURN ap.name, count(a)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 7.58
+      }
+    ]
+  },
+  "gql_core_front_end": "0.2.0a4"
+}

@@ -1,0 +1,4011 @@
+{
+  "backend": "relate",
+  "backend_version": "1.7.0",
+  "graph": "movie",
+  "load_seconds": 232.12,
+  "load_stats": {},
+  "counts": {
+    "nodes": 459393,
+    "edges": 1892202
+  },
+  "expected_counts": {
+    "nodes": 459393,
+    "edges": 1892202
+  },
+  "rss_delta_mb": -685.1,
+  "peak_working_set_mb": 2751.3,
+  "on_disk_mb": 91.1,
+  "gold": [
+    {
+      "qid": "8ae5de16-66e3-4f25-9ee1-3b8cc4716876",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:receivesAward]->(m0:Award {name: 'Amanda Award for Best Foreign Feature Film'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Elijah Wood'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 556.63
+    },
+    {
+      "qid": "5ff3ef14-1c18-469c-94c3-a99e0c8aa40d",
+      "gold_cypher": "MATCH (n:Movie)-[r0:producedBy]->(m0:ProductionCompany {name: 'Biograf Jan Svěrák'}),(n:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Martin Bohadlo'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.05
+    },
+    {
+      "qid": "c68c1c20-4cf2-4f77-a606-f45aee3f9f5e",
+      "gold_cypher": "MATCH (n:Person)<-[r0:directedBy]-(m0:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'Pirates of the Caribbean'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.61
+    },
+    {
+      "qid": "17dfa1bd-d76c-4689-9e84-68c4d19b05b3",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:releasedIn]->(m0:Country {name: 'France'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:receivesAward]->(m1:Award {name: 'Independent Spirit Award for Best Male Lead'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 60.12
+    },
+    {
+      "qid": "3231b9a9-ec4e-4ed5-8cf8-7ca8465d9232",
+      "gold_cypher": "MATCH (n:Movie)-[r0:writtenBy]->(m0:Person)<-[r1:directedBy]-(m1:Movie {name: 'The Big Short'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 332.04
+    },
+    {
+      "qid": "d3749286-4b96-49d5-b2ea-0a0f52fbad89",
+      "gold_cypher": "MATCH (n:Movie)-[r1:releasedIn]->(m1:Country {name: 'Chile'}) OPTIONAL MATCH (n:Movie)-[r0:directedBy]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.67
+    },
+    {
+      "qid": "c83129f6-29ca-43d5-8dc6-7a4542255d2d",
+      "gold_cypher": "MATCH (n:ProductionCompany)<-[r0:producedBy]-(m0:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Kate McKinnon'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.35
+    },
+    {
+      "qid": "ca4b351f-5c23-4bb7-8d0f-9f81661a4391",
+      "gold_cypher": "MATCH (n:Person)<-[r0:directedBy]-(m0:Movie {name: 'The Blind Side'}) WITH DISTINCT n RETURN n.name, n.place_of_birth",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.6
+    },
+    {
+      "qid": "127b5b52-565f-4cd3-818a-d221b301626b",
+      "gold_cypher": "MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie)-[r1:originatesFrom]->(m1:Country {name: 'Republic of Ireland'}) WITH DISTINCT n WHERE n.place_of_birth = 'Kilmore' RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.19
+    },
+    {
+      "qid": "e850af92-3d52-458d-b9e7-371f4c53f52a",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre {name: 'nature documentary'}) WITH DISTINCT n RETURN n.name, n.original_language",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.54
+    },
+    {
+      "qid": "2e9da807-ab5c-45fd-97cd-7412a16ca594",
+      "gold_cypher": "MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie {name: 'Argo'}) WITH DISTINCT n RETURN n.name ORDER BY n.date_of_birth DESC LIMIT 1",
+      "status": "mismatch",
+      "execution_accuracy": 0.0,
+      "latency_ms": 2.37,
+      "rows": 1,
+      "sample": [
+        {
+          "n.name": "Christopher Denham"
+        }
+      ],
+      "tie_diagnosis": "tie_equivalent"
+    },
+    {
+      "qid": "5e951812-78f6-40e7-9bd8-00dcf40a3302",
+      "gold_cypher": "MATCH (n:Country)<-[r0:releasedIn]-(m0:Movie {name: 'Omen IV: The Awakening'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 30.38
+    },
+    {
+      "qid": "f3871480-3819-4859-93aa-5a87284173a0",
+      "gold_cypher": "MATCH (n:Country)<-[r0:releasedIn]-(m0:Movie)-[r1:receivesAward]->(m1:Award {name: 'Sundance World Cinema Audience Award: Documentary'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.42
+    },
+    {
+      "qid": "ea0df7bc-3095-437f-926e-85a44c605aa7",
+      "gold_cypher": "MATCH (n:Genre)<-[r1:hasGenre]-(m1:Movie {name: 'Creed III'}) OPTIONAL MATCH (n:Genre)<-[r0:hasGenre]-(m0:Movie) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 163.8
+    },
+    {
+      "qid": "3e16adc1-d9d6-4bc8-9774-800e6508a4fd",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person)<-[r1:hasCastMember]-(m1:Movie {name: 'Spider-Man 3'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.66
+    },
+    {
+      "qid": "8163f80b-8323-4300-9697-1910ded21b18",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre {name: 'action film'}),(n:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'Relativity Media'}) WITH DISTINCT n RETURN n.name, n.original_language",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.46
+    },
+    {
+      "qid": "1ece1296-4940-4dc5-8468-8b5e6df7bc95",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Movie)-[r1:hasGenre]->(m1:Genre {name: 'musical film'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.33
+    },
+    {
+      "qid": "18046b50-2e62-451f-b3fc-b160d5e5248a",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person)<-[r1:writtenBy]-(m1:Movie {name: 'The Lord of the Rings: The Two Towers'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.61
+    },
+    {
+      "qid": "29a2adfd-4dbd-4ec1-b54b-4c00a19128ac",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:directedBy]->(m0:Person {name: 'Tom Hooper'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:receivesAward]->(m1:Award {name: 'Queer Lion'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 768.44
+    },
+    {
+      "qid": "d6867f5c-273c-46ed-9511-f2f27256607e",
+      "gold_cypher": "MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie),(n:Person)<-[r1:directedBy]-(m0:Movie) WITH DISTINCT n UNWIND n.country_of_citizenship AS prop RETURN DISTINCT prop",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1563.29
+    },
+    {
+      "qid": "8028ae5c-041e-44d0-989a-9664d6a1d202",
+      "gold_cypher": "MATCH (n:Genre) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.74
+    },
+    {
+      "qid": "c64fb6db-669b-4d2a-9b69-46c0506e29e0",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:producedBy]->(m0:ProductionCompany {name: 'Metro-Goldwyn-Mayer'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'The Pink Panther'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 39.55
+    },
+    {
+      "qid": "976b7742-8845-4968-a726-44fa0bf7201e",
+      "gold_cypher": "MATCH (n:Country)<-[r0:originatesFrom]-(m0:Movie)-[r1:hasGenre]->(m1:Genre {name: 'road movie'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.37
+    },
+    {
+      "qid": "a8f83587-4095-416a-86ee-f46352bd73e3",
+      "gold_cypher": "MATCH (n:Movie)-[r0:releasedIn]->(m0:Country {name: 'Israel'}) WITH DISTINCT n RETURN n.name, n.global_box_office_usd",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.25
+    },
+    {
+      "qid": "bb673809-eb83-4f93-9108-e11884b6b5b7",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:partOfSeries]->(m0:FilmSeries {name: 'Bourne'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:receivesAward]->(m1:Award {name: 'Academy Award for Best Sound'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.34
+    },
+    {
+      "qid": "a70453db-6a4d-4796-8aac-2f7375a6c9a3",
+      "gold_cypher": "CALL { MATCH (n:Person)<-[r0:directedBy]-(m0:Movie {name: 'Star Wars: Episode III – Revenge of the Sith'}) RETURN n, m0 as m UNION MATCH (n:Person)<-[r1:writtenBy]-(m1:Movie {name: 'Star Wars: Episode II – Attack of the Clones'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.94
+    },
+    {
+      "qid": "7ff1bfe1-3be5-4340-948c-4440606f66aa",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre {name: 'nature documentary'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:releasedIn]->(m1:Country {name: 'Switzerland'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.98
+    },
+    {
+      "qid": "1642f0a8-c294-41dc-bf67-c0f82c3ee11b",
+      "gold_cypher": "MATCH (n:Movie)-[r1:receivesAward]->(m1:Award {name: 'National Society of Film Critics Award for Best Actress'}) OPTIONAL MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.91
+    },
+    {
+      "qid": "8519e7c8-f2d4-45a2-8e18-80f24c003e6c",
+      "gold_cypher": "MATCH (n:Movie)-[r0:releasedIn]->(m0:Country),(n:Movie)-[r1:originatesFrom]->(m0:Country) WITH DISTINCT n UNWIND n.filming_location AS prop RETURN DISTINCT prop",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 311.95
+    },
+    {
+      "qid": "830f139c-0511-4282-82f7-4d590dc32020",
+      "gold_cypher": "CALL { MATCH (n:Award)<-[r0:receivesAward]-(m0:Movie {name: 'Bram Stoker\\'s Dracula'}) RETURN n, m0 as m UNION MATCH (n:Award)<-[r1:receivesAward]-(m1:Movie {name: 'The Iron Lady'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 58.53
+    },
+    {
+      "qid": "913f3474-ec84-4fef-a50c-e4fc21dabbee",
+      "gold_cypher": "MATCH (n:Genre)<-[r0:hasGenre]-(m0:Movie)-[r1:writtenBy]->(m1:Person {name: 'Curtis Hanson'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.17
+    },
+    {
+      "qid": "9f5b936f-0e1c-475a-9a06-8480b4ca03d8",
+      "gold_cypher": "MATCH (n:Person {name: 'Jack Thompson'}) WITH DISTINCT n RETURN n.place_of_birth",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.16
+    },
+    {
+      "qid": "418631e1-3a1e-41f8-990e-8953973bdd6b",
+      "gold_cypher": "MATCH (n:Award)<-[r1:receivesAward]-(m1:Movie {name: 'Caché'}) OPTIONAL MATCH (n:Award)<-[r0:receivesAward]-(m0:Movie) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.48
+    },
+    {
+      "qid": "676e1f12-2464-4042-8790-6d2d24eda2d6",
+      "gold_cypher": "MATCH (n:Movie)-[r0:directedBy]->(m0:Person {name: 'Jonathan Lynn'}) WITH DISTINCT n RETURN n.name, n.filming_location",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 224.74
+    },
+    {
+      "qid": "5b263348-416c-4da0-8e8b-b673dfffa1b7",
+      "gold_cypher": "MATCH (n:Person)<-[r0:directedBy]-(m0:Movie {name: 'Ray'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.51
+    },
+    {
+      "qid": "6c685919-b654-4569-85d5-3cb9886bcc45",
+      "gold_cypher": "MATCH (n:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'Eon Productions'}) OPTIONAL MATCH (n:Movie)-[r0:writtenBy]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.03
+    },
+    {
+      "qid": "2f69c49f-df8e-41f3-ba02-5a81b9d4be69",
+      "gold_cypher": "MATCH (n:Person {name: 'Denny Martin Flinn'}), (m0:Person {name: 'Patrick Swayze'}) RETURN CASE WHEN n.date_of_death > m0.date_of_death THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.64
+    },
+    {
+      "qid": "5adfc121-fa32-4a9b-a373-e5040b6bf37e",
+      "gold_cypher": "MATCH (n:Genre)<-[r0:hasGenre]-(m0:Movie)-[r1:releasedIn]->(m1:Country {name: 'Qatar'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.04
+    },
+    {
+      "qid": "88be101d-2093-4d85-8b65-d8b42aeb495b",
+      "gold_cypher": "MATCH (n:FilmSeries)<-[r0:partOfSeries]-(m0:Movie {name: 'Birds of Prey'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.17
+    },
+    {
+      "qid": "9dc576e7-7d69-4b47-ab7e-03549594c266",
+      "gold_cypher": "MATCH (n:FilmSeries)<-[r0:partOfSeries]-(m0:Movie)-[r1:originatesFrom]->(m1:Country {name: 'Czech Republic'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.06
+    },
+    {
+      "qid": "fb6e5787-153f-434e-9968-1efb25307773",
+      "gold_cypher": "MATCH (n:Movie)-[r0:partOfSeries]->(m0:FilmSeries) WITH DISTINCT n RETURN n.name ORDER BY n.runtime_minute DESC LIMIT 1",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 28.95
+    },
+    {
+      "qid": "2d02ec00-deba-4fa3-a911-445c1dd0d4d9",
+      "gold_cypher": "MATCH (n:Movie)-[r0:originatesFrom]->(m0:Country {name: 'Turkey'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.24
+    },
+    {
+      "qid": "d423efdb-2fa2-4a56-a87f-1848951f35fc",
+      "gold_cypher": "MATCH (n:ProductionCompany)<-[r0:producedBy]-(m0:Movie)-[r1:hasGenre]->(m1:Genre {name: 'pirate film'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.18
+    },
+    {
+      "qid": "fe690ace-5a2b-406f-a50e-9006540147d6",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:producedBy]->(m0:ProductionCompany {name: 'Imagine Entertainment'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:receivesAward]->(m1:Award {name: 'Academy Award for Best Supporting Actress'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.66
+    },
+    {
+      "qid": "3fa839d0-7c40-48d3-95f5-74eab98ae644",
+      "gold_cypher": "MATCH (n:ProductionCompany) WITH DISTINCT n RETURN count(DISTINCT n.country)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.5
+    },
+    {
+      "qid": "4c3bd959-c2a9-4360-85a6-9008d4c29855",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'The Red Curtain Trilogy'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.89
+    },
+    {
+      "qid": "0fe76a86-d9e1-4ace-8d8d-1b1e96009306",
+      "gold_cypher": "MATCH (n:Movie)-[r0:originatesFrom]->(m0:Country {name: 'Turkey'}) WITH DISTINCT n RETURN n.name, n.original_language",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 49.81
+    },
+    {
+      "qid": "e6ddf8c8-59d7-475f-b446-d772e503bdaa",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:receivesAward]->(m0:Award {name: 'Lux Prize'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:receivesAward]->(m1:Award {name: 'European Film Award for Best Film'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.15
+    },
+    {
+      "qid": "a23da57d-fabb-4221-b049-83eee73b05df",
+      "gold_cypher": "MATCH (n:Movie)-[r0:releasedIn]->(m0:Country {name: 'Canada'}),(n:Movie)-[r1:directedBy]->(m1:Person {name: 'Spike Jonze'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.22
+    },
+    {
+      "qid": "f9a79aba-86e0-4e12-9993-6c45edc5ae45",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Kathy Burke'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 133.27
+    },
+    {
+      "qid": "59655898-50be-4dad-baff-6647fafe848b",
+      "gold_cypher": "MATCH (n:Country)<-[r0:releasedIn]-(m0:Movie)-[r1:writtenBy]->(m1:Person {name: 'Simon Pegg'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 149.56
+    },
+    {
+      "qid": "1ca83069-a9b6-4c47-bcf2-acfd579b190b",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person {name: 'Anatoly Sagalevich'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:receivesAward]->(m1:Award {name: 'Academy Award for Best Costume Design'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.89
+    },
+    {
+      "qid": "861aace7-0d68-466a-91f3-73d3818318f6",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:releasedIn]->(m0:Country {name: 'Australia'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'Bazmark'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.94
+    },
+    {
+      "qid": "aaf60c04-bdd1-4e30-bfc4-43ba9d643426",
+      "gold_cypher": "MATCH (n:FilmSeries)<-[r0:partOfSeries]-(m0:Movie)-[r1:originatesFrom]->(m1:Country {name: 'Germany'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.71
+    },
+    {
+      "qid": "69e46fb5-53f4-4a1d-b2ea-a246a659f376",
+      "gold_cypher": "MATCH (n:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'James Bond'}) OPTIONAL MATCH (n:Movie)-[r0:directedBy]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.12
+    },
+    {
+      "qid": "23bcc7ef-1c73-401d-b8fc-3a224c33b35b",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre)<-[r1:hasGenre]-(m1:Movie {name: 'Jurassic Park'}) WITH DISTINCT n RETURN avg(n.global_box_office_usd)",
+      "status": "mismatch",
+      "execution_accuracy": 0.0,
+      "latency_ms": 263.04,
+      "rows": 1,
+      "sample": [
+        {
+          "avg(n.global_box_office_usd)": 303333867.68741524
+        }
+      ]
+    },
+    {
+      "qid": "34a0fb0d-a9da-4aae-bc4b-7171d76fbcaf",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Movie {name: 'The Pianist'}),(n:Award)<-[r1:receivesAward]-(m1:Movie {name: 'Apollo 13'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 39.88
+    },
+    {
+      "qid": "cd3b2a45-e2fd-454d-8f1b-79415b1022e0",
+      "gold_cypher": "MATCH (n:Movie)-[r0:directedBy]->(m0:Person)<-[r1:writtenBy]-(m1:Movie {name: 'Dreamgirls'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.32
+    },
+    {
+      "qid": "c6cd7576-61a5-4e38-8e3f-906918ac7ffc",
+      "gold_cypher": "MATCH (n:Movie)-[r0:directedBy]->(m0:Person)<-[r1:directedBy]-(m1:Movie {name: 'Men in Black 3'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.08
+    },
+    {
+      "qid": "8bbe5942-82cb-4c81-aac1-f71835e821af",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:producedBy]->(m0:ProductionCompany {name: 'Jersey Films'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:releasedIn]->(m1:Country {name: 'United States of America'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 109.04
+    },
+    {
+      "qid": "db0dc8c2-9dcb-464c-8a0a-858d87770217",
+      "gold_cypher": "MATCH (n:Movie)-[r1:receivesAward]->(m1:Award {name: 'Academy Award for Best Live Action Short Film'}) OPTIONAL MATCH (n:Movie)-[r0:receivesAward]->(m0:Award) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.04
+    },
+    {
+      "qid": "c33e7a04-a88e-49c7-a4c3-d788297069aa",
+      "gold_cypher": "MATCH (n:Movie)-[r0:writtenBy]->(m0:Person {name: 'Michael Crichton'}) WITH DISTINCT n RETURN n.name, n.original_language",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 107.93
+    },
+    {
+      "qid": "0c2a5b0f-bb43-4f8a-bc81-42d59272a04e",
+      "gold_cypher": "CALL { MATCH (n:Country)<-[r0:originatesFrom]-(m0:Movie {name: 'Fantastic Beasts: The Crimes of Grindelwald'}) RETURN n, m0 as m UNION MATCH (n:Country)<-[r1:releasedIn]-(m1:Movie {name: 'Rocky V'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 127.09
+    },
+    {
+      "qid": "d5600a5c-7985-4ee2-a533-639075127459",
+      "gold_cypher": "MATCH (n:Movie {name: 'Amadeus'}) WITH DISTINCT n RETURN n.filming_location",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.69
+    },
+    {
+      "qid": "78d081ac-d636-4a1d-8acb-111621fa91af",
+      "gold_cypher": "MATCH (n:Movie)-[r1:releasedIn]->(m1:Country {name: 'Slovenia'}) OPTIONAL MATCH (n:Movie)-[r0:releasedIn]->(m0:Country) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.27
+    },
+    {
+      "qid": "91f35d0e-7df1-4cea-9421-795a8c096aeb",
+      "gold_cypher": "MATCH (n:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'Element Pictures'}) OPTIONAL MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 34.32
+    },
+    {
+      "qid": "3a28c516-bc88-4714-b8f5-8195ae2039a1",
+      "gold_cypher": "MATCH (n:Movie)-[r0:directedBy]->(m0:Person)<-[r1:hasCastMember]-(m1:Movie {name: 'Quantum of Solace'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.0
+    },
+    {
+      "qid": "e93fde82-b545-4daf-b14d-562086b1fda3",
+      "gold_cypher": "MATCH (n:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'Anonymous Content'}) OPTIONAL MATCH (n:Movie)-[r0:receivesAward]->(m0:Award) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.12
+    },
+    {
+      "qid": "5cc06786-edd4-4ca2-80c9-9cade85c645b",
+      "gold_cypher": "MATCH (n:FilmSeries) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.29
+    },
+    {
+      "qid": "20ff323d-a459-467f-a05b-5d5ffc504325",
+      "gold_cypher": "MATCH (n:Movie)-[r0:receivesAward]->(m0:Award {name: 'Academy Award for Best Original Song'}),(n:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'Peter Jackson\\'s Middle-earth film series'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.56
+    },
+    {
+      "qid": "573c0103-5018-4bac-b9c6-5a913fea2f92",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:writtenBy]->(m0:Person {name: 'David Twohy'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Andreas Katsulas'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 615.33
+    },
+    {
+      "qid": "7771c07a-4ef6-4cb8-9a70-0ddbec81f3b6",
+      "gold_cypher": "CALL { MATCH (n:Genre)<-[r0:hasGenre]-(m0:Movie {name: 'Good Will Hunting'}) RETURN n, m0 as m UNION MATCH (n:Genre)<-[r1:hasGenre]-(m1:Movie {name: 'Chicago'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.94
+    },
+    {
+      "qid": "06ad0df7-2d56-4794-a765-70324ae3f62a",
+      "gold_cypher": "MATCH (n:Genre)<-[r0:hasGenre]-(m0:Movie)-[r1:receivesAward]->(m1:Award {name: 'AACTA International Award for Best Actress'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.59
+    },
+    {
+      "qid": "3d881007-65ed-400a-8d8b-4279867c5966",
+      "gold_cypher": "MATCH (n:Country)<-[r0:releasedIn]-(m0:Movie)-[r1:hasGenre]->(m1:Genre {name: 'crossover fiction'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.95
+    },
+    {
+      "qid": "92bfafc9-71d7-4871-9f9c-8fdde9f923b4",
+      "gold_cypher": "MATCH (n:ProductionCompany)<-[r0:producedBy]-(m0:Movie {name: 'Star Trek Into Darkness'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 27.64
+    },
+    {
+      "qid": "6fd2aac1-85d3-46cc-b045-fc5d5b1a741a",
+      "gold_cypher": "MATCH (n:Movie)-[r0:partOfSeries]->(m0:FilmSeries {name: 'Batman in film'}),(n:Movie)-[r1:receivesAward]->(m1:Award {name: 'Golden Trailer Awards'}) WITH DISTINCT n RETURN n.name, n.global_box_office_usd",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.33
+    },
+    {
+      "qid": "abb2301e-e616-46f8-a044-494c3c461588",
+      "gold_cypher": "MATCH (n:FilmSeries)<-[r0:partOfSeries]-(m0:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Michael Paul Chan'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 18.25
+    },
+    {
+      "qid": "baec6063-e583-406a-929f-55ed823113cd",
+      "gold_cypher": "MATCH (n:Movie {name: 'The Long Way Home'}), (m0:Movie {name: 'The Father'}) RETURN n.runtime_minute - m0.runtime_minute AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.26
+    },
+    {
+      "qid": "1c525fb7-39d6-49fa-9bce-70f084bade3d",
+      "gold_cypher": "MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie),(n:Person)<-[r1:hasCastMember]-(m0:Movie) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1024.87
+    },
+    {
+      "qid": "d50d36de-417a-444f-b632-ee44045c2fb4",
+      "gold_cypher": "MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'Saturn Films'}) WITH DISTINCT n RETURN n.name, n.date_of_death",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.57
+    },
+    {
+      "qid": "42430320-84ed-43be-af25-e0a3400195b2",
+      "gold_cypher": "MATCH (n:Genre)<-[r0:hasGenre]-(m0:Movie)-[r1:writtenBy]->(m1:Person {name: 'Curtis Hanson'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.86
+    },
+    {
+      "qid": "51b7cc57-6240-4fc0-8721-0657943f7f3b",
+      "gold_cypher": "MATCH (n:Movie)-[r0:directedBy]->(m0:Person {name: 'Allie Light'}),(n:Movie)-[r1:hasGenre]->(m1:Genre {name: 'documentary film'}) WITH DISTINCT n RETURN n.name, n.global_box_office_usd",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.9
+    },
+    {
+      "qid": "80e4bf7f-fe8a-4c97-b313-d7d819e6eb94",
+      "gold_cypher": "MATCH (n:Genre)<-[r0:hasGenre]-(m0:Movie)-[r1:directedBy]->(m1:Person {name: 'John McTiernan'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.32
+    },
+    {
+      "qid": "9582a9e6-ebba-44a5-ab9b-3b4d1d3b3413",
+      "gold_cypher": "MATCH (n:ProductionCompany {name: 'Mirage Enterprises'}) WITH DISTINCT n RETURN n.country",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.63
+    },
+    {
+      "qid": "095156aa-3624-45d4-a196-645017c5110f",
+      "gold_cypher": "MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie)-[r1:hasGenre]->(m1:Genre {name: 'boxing film'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 20.49
+    },
+    {
+      "qid": "6225ae95-8c6a-45fe-8639-f785041a686f",
+      "gold_cypher": "MATCH (n:Movie)-[r0:partOfSeries]->(m0:FilmSeries {name: 'James Bond'}),(n:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'United Artists Corporation'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.57
+    },
+    {
+      "qid": "dcca899b-2c01-4e95-ab95-f8f3d37700f8",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre {name: 'absurdist fiction'}) WITH DISTINCT n RETURN n.name, n.filming_location",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.0
+    },
+    {
+      "qid": "d088ef2b-9cce-4170-9193-379a6cef8b50",
+      "gold_cypher": "MATCH (n:Person)<-[r0:directedBy]-(m0:Movie)-[r1:hasGenre]->(m1:Genre {name: 'high fantasy'}) WITH DISTINCT n RETURN n.name, n.date_of_birth",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.18
+    },
+    {
+      "qid": "a82a964d-e05d-46e5-9b34-0119d11abc57",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Movie)-[r1:releasedIn]->(m1:Country {name: 'Serbia'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.83
+    },
+    {
+      "qid": "23c806e7-786e-4400-8130-ae5181035330",
+      "gold_cypher": "MATCH (n:FilmSeries)<-[r0:partOfSeries]-(m0:Movie)-[r1:releasedIn]->(m1:Country {name: 'France'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.32
+    },
+    {
+      "qid": "96628b14-516e-480a-afe8-81cd04ea3a23",
+      "gold_cypher": "MATCH (n:Movie)-[r0:writtenBy]->(m0:Person {name: 'Billy Ray'}),(n:Movie)-[r1:releasedIn]->(m1:Country {name: 'Australia'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.96
+    },
+    {
+      "qid": "7378325c-219d-4980-8aab-f8c84274ab60",
+      "gold_cypher": "MATCH (n:Movie)-[r0:writtenBy]->(m0:Person {name: 'Josh Friedman'}),(n:Movie)-[r1:hasGenre]->(m1:Genre {name: 'science fiction film'}) WITH DISTINCT n WHERE 'Na\\'vi' IN n.original_language RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.62
+    },
+    {
+      "qid": "b1d36033-a3b8-4bc4-a779-3e8e5e4abbdd",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:originatesFrom]->(m0:Country {name: 'Taiwan'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:releasedIn]->(m1:Country {name: 'Estonia'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.58
+    },
+    {
+      "qid": "3c4e2396-dcab-4ff8-9c72-23de2b6a3b7a",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person {name: 'Brad Beyer'}),(n:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Stefania Spampinato'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.0
+    },
+    {
+      "qid": "f6767939-71a3-4032-b46a-b304b43ccf6d",
+      "gold_cypher": "MATCH (n:Movie)-[r0:originatesFrom]->(m0:Country),(n:Movie)-[r1:releasedIn]->(m0:Country) WITH DISTINCT n RETURN n.name ORDER BY n.global_box_office_usd ASC LIMIT 1",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 225.26
+    },
+    {
+      "qid": "9fc482c4-c8bc-4db4-a8a1-b7d1d7495319",
+      "gold_cypher": "MATCH (n:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Bill Nighy'}) OPTIONAL MATCH (n:Movie)-[r0:directedBy]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.51
+    },
+    {
+      "qid": "ae4f5d36-ed39-4fbf-9d0b-c690ad900509",
+      "gold_cypher": "MATCH (n:Country)<-[r0:originatesFrom]-(m0:Movie)-[r1:directedBy]->(m1:Person {name: 'Yōjirō Takita'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.46
+    },
+    {
+      "qid": "f1661ef9-85ac-4e08-9a87-20cd8ade393e",
+      "gold_cypher": "MATCH (n:Genre)<-[r0:hasGenre]-(m0:Movie {name: 'The Queen of Basketball'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.81
+    },
+    {
+      "qid": "4c465de9-07c6-450d-86c7-d30a0beb714a",
+      "gold_cypher": "MATCH (n:Movie)-[r1:originatesFrom]->(m1:Country {name: 'Australia'}) OPTIONAL MATCH (n:Movie)-[r0:directedBy]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 160.8
+    },
+    {
+      "qid": "2fe62a0b-cf6e-4db0-ad84-e8aedb80003e",
+      "gold_cypher": "MATCH (n:Movie)-[r0:producedBy]->(m0:ProductionCompany {name: 'Regency Enterprises'}),(n:Movie)-[r1:directedBy]->(m1:Person {name: 'Alejandro González Iñárritu'}) WITH DISTINCT n RETURN n.name, n.original_language",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.3
+    },
+    {
+      "qid": "a8076024-730b-4d75-b9d6-74958f72583c",
+      "gold_cypher": "MATCH (n:Country)<-[r0:releasedIn]-(m0:Movie)-[r1:receivesAward]->(m1:Award {name: 'Boston Society of Film Critics Award for Best Supporting Actor'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.22
+    },
+    {
+      "qid": "71c744a2-45a5-4683-9578-7c393dfa970d",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:receivesAward]->(m0:Award {name: 'Academy Award for Best Cinematography'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:hasGenre]->(m1:Genre {name: 'fantasy film'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 49.36
+    },
+    {
+      "qid": "80edc73a-144b-42a5-a190-18c01f92eefc",
+      "gold_cypher": "MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'Bourne'}) WITH DISTINCT n RETURN n.name ORDER BY n.date_of_birth ASC",
+      "status": "mismatch",
+      "execution_accuracy": 0.0,
+      "latency_ms": 1.92,
+      "rows": 8,
+      "sample": [
+        {
+          "n.name": "Robert Ludlum"
+        },
+        {
+          "n.name": "Paul Greengrass"
+        },
+        {
+          "n.name": "Tony Gilroy"
+        }
+      ],
+      "tie_diagnosis": "tie_equivalent"
+    },
+    {
+      "qid": "1ffe2ecf-581b-4cd1-8db1-eeb752f432ef",
+      "gold_cypher": "MATCH (n:Person)<-[r1:writtenBy]-(m1:Movie {name: 'King Kong'}) OPTIONAL MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.91
+    },
+    {
+      "qid": "769956fc-22b8-4efb-83cc-8c64c55b1927",
+      "gold_cypher": "MATCH (n:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'Walt Disney Animation Studios film'}) OPTIONAL MATCH (n:Movie)-[r0:releasedIn]->(m0:Country) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.78
+    },
+    {
+      "qid": "ffda78bf-7f61-49f8-8baa-fcf5fa7f22b8",
+      "gold_cypher": "MATCH (n:Movie {name: 'The Long Way Home'}), (m0:Movie {name: 'The Father'}) RETURN CASE WHEN n.runtime_minute > m0.runtime_minute THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.56
+    },
+    {
+      "qid": "87cd6469-3e70-458f-8609-abc4c0abdbff",
+      "gold_cypher": "MATCH (n:Country)<-[r0:releasedIn]-(m0:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'Goosebumps'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.49
+    },
+    {
+      "qid": "2f510b5a-fa11-40a4-9308-9eb896deafb8",
+      "gold_cypher": "MATCH (n:Movie)-[r0:producedBy]->(m0:ProductionCompany {name: 'Spyglass Media Group'}),(n:Movie)-[r1:releasedIn]->(m1:Country {name: 'Hungary'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.55
+    },
+    {
+      "qid": "bb51adf8-c432-48ae-ac4d-8476bd465274",
+      "gold_cypher": "MATCH (n:Person)<-[r0:directedBy]-(m0:Movie),(n:Person)<-[r1:hasCastMember]-(m0:Movie) WITH DISTINCT n RETURN n.name ORDER BY n.date_of_birth DESC LIMIT 1",
+      "status": "mismatch",
+      "execution_accuracy": 0.0,
+      "latency_ms": 2312.29,
+      "rows": 1,
+      "sample": [
+        {
+          "n.name": "Okechukwu Oku"
+        }
+      ],
+      "tie_diagnosis": "tie_equivalent"
+    },
+    {
+      "qid": "bc45db08-f592-4088-af4a-703c00630ad1",
+      "gold_cypher": "MATCH (n:Movie)-[r0:releasedIn]->(m0:Country {name: 'Argentina'}),(n:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Maxence Mailfort'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.62
+    },
+    {
+      "qid": "df350dfa-86c3-42b2-b6d1-091fa236a391",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person {name: 'Larry Pine'}),(n:Movie)-[r1:directedBy]->(m1:Person {name: 'Tim Robbins'}) WITH DISTINCT n RETURN n.name, n.filming_location",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1049.75
+    },
+    {
+      "qid": "4e8630d6-7d7b-43ba-b705-d64b8c9a81e3",
+      "gold_cypher": "MATCH (n:Country)<-[r0:releasedIn]-(m0:Movie)-[r1:originatesFrom]->(m1:Country {name: 'Thailand'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.95
+    },
+    {
+      "qid": "50666401-b7a4-4214-806d-ef054c2394b3",
+      "gold_cypher": "MATCH (n:FilmSeries)<-[r0:partOfSeries]-(m0:Movie {name: 'Jurassic World: Fallen Kingdom'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.07
+    },
+    {
+      "qid": "00f0c31d-8b89-4932-977e-0daaad7ddfbf",
+      "gold_cypher": "MATCH (n:Country)<-[r0:originatesFrom]-(m0:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'Himenoptero'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.21
+    },
+    {
+      "qid": "30d3b77b-1f22-44a3-81d6-d13b3f615d8e",
+      "gold_cypher": "MATCH (n:Movie)-[r0:receivesAward]->(m0:Award) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 83.69
+    },
+    {
+      "qid": "76b05b0a-7a1f-4426-a0c3-87b8d6f88314",
+      "gold_cypher": "MATCH (n:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Heath Ledger'}) OPTIONAL MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.1
+    },
+    {
+      "qid": "8b5766f0-1ccd-4754-b698-9d0a71827c87",
+      "gold_cypher": "CALL { MATCH (n:Person)<-[r0:directedBy]-(m0:Movie {name: 'Marie Antoinette'}) RETURN n, m0 as m UNION MATCH (n:Person)<-[r1:directedBy]-(m1:Movie {name: 'Lost in Translation'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.46
+    },
+    {
+      "qid": "110312ee-1a71-43d0-bb26-2c5ddf5ffd81",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre {name: 'superhero film'}),(n:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'Superman in film'}) WITH DISTINCT n RETURN min(n.global_box_office_usd)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.27
+    },
+    {
+      "qid": "b0200691-b498-420f-9331-a30013b5d6a9",
+      "gold_cypher": "MATCH (n:Movie {name: 'Spectre'}), (m0:Movie {name: 'The Lost World: Jurassic Park'}) RETURN CASE WHEN n.global_box_office_usd > m0.global_box_office_usd THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.78
+    },
+    {
+      "qid": "98567602-2103-4c4d-8601-ce6e0491e579",
+      "gold_cypher": "MATCH (n:Person)<-[r1:hasCastMember]-(m1:Movie {name: 'Django Unchained'}) OPTIONAL MATCH (n:Person)<-[r0:directedBy]-(m0:Movie) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.92
+    },
+    {
+      "qid": "428873fd-c79a-4d8a-a351-d3e1a70f41fa",
+      "gold_cypher": "MATCH (n:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'The Saul Zaentz Company'}) OPTIONAL MATCH (n:Movie)-[r0:directedBy]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.39
+    },
+    {
+      "qid": "acc5e36a-7f9c-4052-803c-2fb9fda58667",
+      "gold_cypher": "MATCH (n:Country)<-[r0:releasedIn]-(m0:Movie {name: 'The Theory of Everything'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 33.57
+    },
+    {
+      "qid": "d15a97ff-51c4-4f99-9d03-ce345acd4881",
+      "gold_cypher": "MATCH (n:Movie)-[r1:releasedIn]->(m1:Country {name: 'Denmark'}) OPTIONAL MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 35.41
+    },
+    {
+      "qid": "fe8a0f47-7ab2-46d1-8804-a8174018fe9c",
+      "gold_cypher": "MATCH (n:Movie)-[r0:producedBy]->(m0:ProductionCompany {name: 'Aardman Animations'}),(n:Movie)-[r1:originatesFrom]->(m1:Country {name: 'United States of America'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 46.98
+    },
+    {
+      "qid": "7c844ebb-b34d-4c9e-b817-fe194c0c8678",
+      "gold_cypher": "MATCH (n:Movie)-[r0:partOfSeries]->(m0:FilmSeries {name: 'Star Wars'}),(n:Movie)-[r1:releasedIn]->(m1:Country {name: 'Hungary'}) WITH DISTINCT n UNWIND n.original_language AS prop RETURN DISTINCT prop",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.51
+    },
+    {
+      "qid": "b7b99c6f-22ca-40b4-9d35-6dba81379ba4",
+      "gold_cypher": "MATCH (n:Movie)-[r0:receivesAward]->(m0:Award {name: 'National Board of Review Award for Best Cast'}),(n:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Pete Postlethwaite'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.0
+    },
+    {
+      "qid": "e49f824b-0ad5-474b-b459-dcfb3618606f",
+      "gold_cypher": "MATCH (n:Movie)-[r0:releasedIn]->(m0:Country {name: 'Armenia'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.52
+    },
+    {
+      "qid": "4e12ff81-53b4-4536-8bc1-76af5cc385a5",
+      "gold_cypher": "MATCH (n:Movie)-[r0:receivesAward]->(m0:Award {name: 'National Society of Film Critics Award for Best Screenplay'}) WITH DISTINCT n RETURN n.name ORDER BY n.global_box_office_usd DESC",
+      "status": "mismatch",
+      "execution_accuracy": 0.0,
+      "latency_ms": 1.86,
+      "rows": 7,
+      "sample": [
+        {
+          "n.name": "The Queen"
+        },
+        {
+          "n.name": "Bonnie and Clyde"
+        },
+        {
+          "n.name": "Melvin and Howard"
+        }
+      ],
+      "tie_diagnosis": "tie_equivalent"
+    },
+    {
+      "qid": "c1685f0a-f57d-4a90-9ec7-04741946d475",
+      "gold_cypher": "MATCH (n:Movie)-[r0:writtenBy]->(m0:Person)<-[r1:hasCastMember]-(m1:Movie {name: 'The Motorcycle Diaries'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.87
+    },
+    {
+      "qid": "6fc890fa-018a-487b-bb02-622babec868b",
+      "gold_cypher": "MATCH (n:Movie {name: 'Amadeus'}) WITH DISTINCT n RETURN n.global_box_office_usd",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.43
+    },
+    {
+      "qid": "f30a5822-69a5-4499-9a60-91865e9441d3",
+      "gold_cypher": "MATCH (n:Movie)-[r0:producedBy]->(m0:ProductionCompany {name: 'Columbia Pictures'}),(n:Movie)-[r1:receivesAward]->(m1:Award {name: 'Hugo Award for Best Dramatic Presentation, Long Form'}) WITH DISTINCT n RETURN n.name, n.global_box_office_usd",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.74
+    },
+    {
+      "qid": "ce10f59a-4cfc-4a12-8dfd-ab1bcf663568",
+      "gold_cypher": "MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie {name: 'The Elementary School'}),(n:Person)<-[r1:writtenBy]-(m1:Movie {name: 'Kolya'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.91
+    },
+    {
+      "qid": "71912239-257e-4c58-a8a1-5d4b9fa0c66c",
+      "gold_cypher": "MATCH (n:Movie {name: 'Children of Men'}) WITH DISTINCT n RETURN n.filming_location",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.03
+    },
+    {
+      "qid": "aa229414-c6a5-4b46-92ef-8d617a4b5db9",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre {name: 'gothic film'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:hasGenre]->(m1:Genre {name: 'slasher film'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 26.56
+    },
+    {
+      "qid": "35e3e23c-72dc-4074-993d-8385c9aa3dd1",
+      "gold_cypher": "MATCH (n:Movie {name: 'Jerry Maguire'}), (m0:Movie {name: 'Dead Poets Society'}) RETURN CASE WHEN n.global_box_office_usd > m0.global_box_office_usd THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.42
+    },
+    {
+      "qid": "7de97cdc-09af-411e-aa9c-ed092a8ba940",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre {name: 'science fiction film'}),(n:Movie)-[r1:hasCastMember]->(m1:Person {name: 'M.C. Gainey'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 36.96
+    },
+    {
+      "qid": "9e080d75-c4a8-49f9-8cce-798cb1b93685",
+      "gold_cypher": "MATCH (n:Movie)-[r1:directedBy]->(m1:Person {name: 'Jon Watts'}) OPTIONAL MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 226.93
+    },
+    {
+      "qid": "664c53a5-df44-4b98-b180-f76629ca3649",
+      "gold_cypher": "MATCH (n:Person)<-[r1:writtenBy]-(m1:Movie {name: 'The Duchess'}) OPTIONAL MATCH (n:Person)<-[r0:directedBy]-(m0:Movie) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.49
+    },
+    {
+      "qid": "df99b819-2b6f-4f05-b4ea-44f34b040d35",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:partOfSeries]->(m0:FilmSeries {name: 'EON James Bond series'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:directedBy]->(m1:Person {name: 'Roger Spottiswoode'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1455.79
+    },
+    {
+      "qid": "326d7ef2-6e73-4154-b39b-27078f7f6db7",
+      "gold_cypher": "MATCH (n:Person)<-[r1:hasCastMember]-(m1:Movie {name: 'The Lord of the Rings: The Two Towers'}) OPTIONAL MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.58
+    },
+    {
+      "qid": "c80ca7f5-7ae4-422a-90c2-523890ce3cae",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person {name: 'Frank Köbe'}),(n:Movie)-[r1:writtenBy]->(m1:Person {name: 'Ronald Harwood'}) WITH DISTINCT n RETURN n.name, n.runtime_minute",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 625.63
+    },
+    {
+      "qid": "fc5d08a5-5397-4b9f-9f66-ea84d8eb1575",
+      "gold_cypher": "MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie {name: 'Rocky V'}),(n:Person)<-[r1:hasCastMember]-(m1:Movie {name: 'Men in Black'}) WITH DISTINCT n RETURN n.name, n.date_of_death",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.26
+    },
+    {
+      "qid": "004e347b-3209-4606-b2be-9536d407897b",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person),(n:Movie)-[r1:directedBy]->(m0:Person) WITH DISTINCT n WHERE NOT 'Honolulu Zoo' IN n.filming_location RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1515.87
+    },
+    {
+      "qid": "1ee41641-257e-4159-b973-713badfd7201",
+      "gold_cypher": "MATCH (n:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'Rocky'}) OPTIONAL MATCH (n:Movie)-[r0:receivesAward]->(m0:Award) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.6
+    },
+    {
+      "qid": "1af5d61d-8fa9-4fbf-9f57-9741fba50d04",
+      "gold_cypher": "MATCH (n:Country)<-[r0:originatesFrom]-(m0:Movie {name: 'I, Tonya'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.75
+    },
+    {
+      "qid": "f256f5e7-8e1c-438a-b7fc-bf14ad88bd1d",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person),(n:Movie)-[r1:writtenBy]->(m0:Person) WITH DISTINCT n RETURN min(n.global_box_office_usd)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1085.22
+    },
+    {
+      "qid": "b1401f87-01b7-4bd9-85a4-32ee83e233b9",
+      "gold_cypher": "MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie)-[r1:hasGenre]->(m1:Genre {name: 'Gothic romance film'}) WITH DISTINCT n UNWIND n.country_of_citizenship AS prop RETURN DISTINCT prop",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.32
+    },
+    {
+      "qid": "6e669046-9331-490a-ba3d-e615feedfb46",
+      "gold_cypher": "MATCH (n:Movie)-[r0:writtenBy]->(m0:Person)<-[r1:writtenBy]-(m1:Movie {name: 'Pirates of the Caribbean: The Curse of the Black Pearl'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.85
+    },
+    {
+      "qid": "ff5c78b3-4bba-4112-a7d5-522387600ef4",
+      "gold_cypher": "MATCH (n:ProductionCompany)<-[r0:producedBy]-(m0:Movie {name: 'The Matrix Reloaded'}),(n:ProductionCompany)<-[r1:producedBy]-(m1:Movie {name: 'The Departed'}) WITH DISTINCT n RETURN n.name, n.country",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 87.87
+    },
+    {
+      "qid": "c6cf9227-8fcf-4cbf-a318-040316af1671",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person {name: 'Jon Favreau'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Martha Kelly'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.59
+    },
+    {
+      "qid": "72f89407-4458-4641-ad47-0e4eb30eba90",
+      "gold_cypher": "MATCH (n:Movie)-[r1:originatesFrom]->(m1:Country {name: 'Denmark'}) OPTIONAL MATCH (n:Movie)-[r0:writtenBy]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 74.53
+    },
+    {
+      "qid": "8cff2b82-6a4e-4c29-8091-a01256e7e47c",
+      "gold_cypher": "MATCH (n:Movie)-[r0:partOfSeries]->(m0:FilmSeries {name: 'Terminator'}),(n:Movie)-[r1:writtenBy]->(m1:Person {name: 'Billy Ray'}) WITH DISTINCT n RETURN n.name, n.filming_location",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.12
+    },
+    {
+      "qid": "3a411842-e641-4a38-aad8-2852c4356436",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:directedBy]->(m0:Person {name: 'Peter Jackson'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'The Hobbit trilogy'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1267.89
+    },
+    {
+      "qid": "d5e5e275-0a7e-49ed-ac5f-3cc635655eda",
+      "gold_cypher": "MATCH (n:Movie)-[r0:directedBy]->(m0:Person {name: 'Barry Sonnenfeld'}),(n:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'Columbia Pictures'}) WITH DISTINCT n RETURN n.name, n.runtime_minute",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.48
+    },
+    {
+      "qid": "24d171f1-2113-403c-a47e-7952acd433df",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person)<-[r1:hasCastMember]-(m1:Movie {name: 'Memoirs of a Geisha'}) WITH DISTINCT n RETURN max(n.runtime_minute)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.49
+    },
+    {
+      "qid": "226d80ed-7666-4a96-9f74-65d70660e1b4",
+      "gold_cypher": "MATCH (n:Movie)-[r0:releasedIn]->(m0:Country {name: 'Armenia'}) WITH DISTINCT n RETURN n.name, n.global_box_office_usd",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.14
+    },
+    {
+      "qid": "3742dfc9-a326-47df-a310-a74fb0787eeb",
+      "gold_cypher": "MATCH (n:Movie)-[r0:releasedIn]->(m0:Country {name: 'Israel'}) WITH DISTINCT n RETURN n.name ORDER BY n.runtime_minute DESC",
+      "status": "mismatch",
+      "execution_accuracy": 0.0,
+      "latency_ms": 2.08,
+      "rows": 85,
+      "sample": [
+        {
+          "n.name": "The Sun Is Also a Star"
+        },
+        {
+          "n.name": "Plus Tard"
+        },
+        {
+          "n.name": "The Secret Life of Pets 2"
+        }
+      ],
+      "tie_diagnosis": "tie_equivalent"
+    },
+    {
+      "qid": "426b157b-8b52-4c27-a1df-ba0f52276392",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:writtenBy]->(m0:Person {name: 'Ivan Raimi'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:directedBy]->(m1:Person {name: 'Sam Raimi'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 795.53
+    },
+    {
+      "qid": "538fa8b9-09cd-4ff1-adbe-7cbd1ba5a7a0",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre {name: 'melodrama'}),(n:Movie)-[r1:hasGenre]->(m1:Genre {name: 'epic film'}) WITH DISTINCT n RETURN n.name, n.original_language",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.43
+    },
+    {
+      "qid": "db6fa8b9-51f2-4935-8d53-4612838a0571",
+      "gold_cypher": "MATCH (n:Movie)-[r1:originatesFrom]->(m1:Country {name: 'Sweden'}) OPTIONAL MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 93.8
+    },
+    {
+      "qid": "87c89366-dbaa-4ca8-8073-a9e7e193ffec",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre {name: 'adventure film'}),(n:Movie)-[r1:receivesAward]->(m1:Award {name: 'BAFTA Award for Best Production Design'}) WITH DISTINCT n RETURN n.name, n.global_box_office_usd",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.43
+    },
+    {
+      "qid": "47711171-34f7-432b-80dc-909eeeae0028",
+      "gold_cypher": "MATCH (n:Movie)-[r0:producedBy]->(m0:ProductionCompany {name: 'Pixar'}),(n:Movie)-[r1:writtenBy]->(m1:Person {name: 'John Lasseter'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.93
+    },
+    {
+      "qid": "4ed51cb4-74ef-4fdb-a806-6bb183e38f99",
+      "gold_cypher": "MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie)-[r1:receivesAward]->(m1:Award {name: 'Satellite Award for Best Original Score'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.23
+    },
+    {
+      "qid": "074a8dca-e026-4348-bc9f-430a387f9d54",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:partOfSeries]->(m0:FilmSeries {name: 'Star Trek'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Leonard Nimoy'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.91
+    },
+    {
+      "qid": "63dd0415-b82e-4631-9d95-b717962eacd7",
+      "gold_cypher": "MATCH (n:Movie)-[r1:releasedIn]->(m1:Country {name: 'Norway'}) OPTIONAL MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 36.14
+    },
+    {
+      "qid": "ce02eb6c-1e89-4f9c-b968-b14917269349",
+      "gold_cypher": "MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie {name: 'Argo'}) WITH DISTINCT n RETURN n.name ORDER BY n.date_of_death ASC LIMIT 1",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.06
+    },
+    {
+      "qid": "951520a6-c78d-4ca5-b040-f31450badf39",
+      "gold_cypher": "MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie)-[r1:directedBy]->(m1:Person {name: 'Neil Jordan'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.98
+    },
+    {
+      "qid": "7e3169b9-2699-4bcc-aa01-a28062f43025",
+      "gold_cypher": "MATCH (n:Person)<-[r0:directedBy]-(m0:Movie),(n:Person)<-[r1:hasCastMember]-(m0:Movie) WITH DISTINCT n RETURN max(n.date_of_birth.year)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1353.86
+    },
+    {
+      "qid": "ae334078-cca5-40bf-a525-94446808d1d6",
+      "gold_cypher": "MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Holliday Grainger'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.47
+    },
+    {
+      "qid": "0ae6e891-7475-4fb9-8eeb-808f752a2fa3",
+      "gold_cypher": "MATCH (n:Movie)-[r0:directedBy]->(m0:Person)<-[r1:writtenBy]-(m1:Movie {name: 'Yi Yi'}) WITH DISTINCT n RETURN n.name, n.original_language",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.95
+    },
+    {
+      "qid": "01c5fafa-479e-4f55-9be5-7eacc0fd3dff",
+      "gold_cypher": "MATCH (n:Person)<-[r0:directedBy]-(m0:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'TSG Entertainment'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.1
+    },
+    {
+      "qid": "e0cad59a-5afc-4e92-abe5-f14e85236db7",
+      "gold_cypher": "MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'The Infinity Saga'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.43
+    },
+    {
+      "qid": "766dc85c-8239-4cc1-8bb1-cf9096747621",
+      "gold_cypher": "MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie)-[r1:writtenBy]->(m1:Person {name: 'Furio Scarpelli'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.36
+    },
+    {
+      "qid": "584a0908-1681-440e-9299-04afd39da02a",
+      "gold_cypher": "MATCH (n:Country)<-[r0:originatesFrom]-(m0:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'Warner Bros. Pictures'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.98
+    },
+    {
+      "qid": "18ea513a-6655-4dce-8f47-f0f482003813",
+      "gold_cypher": "MATCH (n:Movie)-[r1:releasedIn]->(m1:Country {name: 'Switzerland'}) OPTIONAL MATCH (n:Movie)-[r0:directedBy]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.45
+    },
+    {
+      "qid": "31e31b5a-bf54-46f4-87ad-89f7f87dddb0",
+      "gold_cypher": "CALL { MATCH (n:Person)<-[r0:directedBy]-(m0:Movie {name: 'Schindler\\'s List'}) RETURN n, m0 as m UNION MATCH (n:Person)<-[r1:hasCastMember]-(m1:Movie {name: 'Men in Black'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.28
+    },
+    {
+      "qid": "558e00a7-adbc-48f9-b00a-b139afd66064",
+      "gold_cypher": "MATCH (n:Movie)-[r0:producedBy]->(m0:ProductionCompany {name: 'Jersey Group'}) WITH DISTINCT n RETURN n.name, n.global_box_office_usd",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.77
+    },
+    {
+      "qid": "e1735e49-5bd9-4ef2-9246-0c91497725e3",
+      "gold_cypher": "MATCH (n:Movie)-[r0:receivesAward]->(m0:Award {name: 'National Society of Film Critics Award for Best Screenplay'}) WITH DISTINCT n RETURN n.name ORDER BY n.runtime_minute DESC",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.71
+    },
+    {
+      "qid": "b3599d11-3bea-42cc-b433-a231a799c679",
+      "gold_cypher": "CALL { MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie {name: 'The Amazing Spider-Man 2'}) RETURN n, m0 as m UNION MATCH (n:Person)<-[r1:writtenBy]-(m1:Movie {name: 'Star Trek Beyond'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.67
+    },
+    {
+      "qid": "ac026fcf-0c8f-4e05-b78c-678aa955c07f",
+      "gold_cypher": "MATCH (n:Genre)<-[r0:hasGenre]-(m0:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'American Zoetrope'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.45
+    },
+    {
+      "qid": "2ef8a9f6-d05e-422a-921a-749508d68ab8",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre {name: 'action thriller'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'Eon Productions'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.37
+    },
+    {
+      "qid": "e149c8ad-bcfe-43de-88c7-8f405095fba1",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Movie)-[r1:hasGenre]->(m1:Genre {name: 'romance film'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.64
+    },
+    {
+      "qid": "f6cae653-e78f-4de7-991f-9b1f0579aa31",
+      "gold_cypher": "MATCH (n:FilmSeries)<-[r0:partOfSeries]-(m0:Movie)-[r1:releasedIn]->(m1:Country {name: 'Colombia'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.32
+    },
+    {
+      "qid": "12b78ef9-9942-4164-bf03-eb158e2aefeb",
+      "gold_cypher": "MATCH (n:Person {name: 'Alysia Reiner'}), (m0:Person {name: 'Pip Torrens'}) RETURN n.gender = m0.gender AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.57
+    },
+    {
+      "qid": "3768f097-4fb6-4238-a6d6-4b4dad7ec11a",
+      "gold_cypher": "MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie)-[r1:writtenBy]->(m1:Person {name: 'Tony Mendez'}) WITH DISTINCT n RETURN n.name ORDER BY n.date_of_death DESC",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.61
+    },
+    {
+      "qid": "39e20a36-2165-4eba-a101-56835d787dba",
+      "gold_cypher": "MATCH (n:FilmSeries)<-[r0:partOfSeries]-(m0:Movie)-[r1:receivesAward]->(m1:Award {name: 'Academy Award for Best Director'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.78
+    },
+    {
+      "qid": "073fde24-1e54-4751-86ab-b816bc16a32c",
+      "gold_cypher": "MATCH (n:FilmSeries)<-[r1:partOfSeries]-(m1:Movie {name: 'Spider-Man: Homecoming'}) OPTIONAL MATCH (n:FilmSeries)<-[r0:partOfSeries]-(m0:Movie) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.56
+    },
+    {
+      "qid": "e767552b-8feb-4d8a-82ed-7bea6e044bbe",
+      "gold_cypher": "MATCH (n:Movie)-[r0:directedBy]->(m0:Person {name: 'Olivier Dahan'}) WITH DISTINCT n RETURN n.name, n.runtime_minute",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 141.51
+    },
+    {
+      "qid": "ba31c4bd-7a20-4cb5-93e3-3376c10d7fb5",
+      "gold_cypher": "MATCH (n:Movie)-[r0:releasedIn]->(m0:Country)<-[r1:releasedIn]-(m1:Movie {name: 'Pirates of the Caribbean: Dead Men Tell No Tales'}) WITH DISTINCT n RETURN n.name ORDER BY n.runtime_minute ASC LIMIT 1",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 268.45
+    },
+    {
+      "qid": "916039fa-9ecc-4013-a265-7047bbf16184",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:originatesFrom]->(m0:Country {name: 'United States of America'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:writtenBy]->(m1:Person {name: 'Mark Jonathan Harris'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 873.04
+    },
+    {
+      "qid": "a765cfb6-a3aa-4fe0-8e77-b01eb6702e1a",
+      "gold_cypher": "MATCH (n:ProductionCompany) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.3
+    },
+    {
+      "qid": "5eed37c1-f900-4b6f-ae9c-de91e1e508c8",
+      "gold_cypher": "MATCH (n:Movie)-[r0:releasedIn]->(m0:Country),(n:Movie)-[r1:originatesFrom]->(m0:Country) WITH DISTINCT n RETURN n.name ORDER BY n.runtime_minute ASC LIMIT 1",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 309.78
+    },
+    {
+      "qid": "404f6dac-b32b-4761-b3bd-3996c36bd535",
+      "gold_cypher": "MATCH (n:Person {name: 'David Zayas'}), (m0:Person {name: 'Dylan Bruno'}) RETURN CASE WHEN n.date_of_birth > m0.date_of_birth THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.29
+    },
+    {
+      "qid": "0cb74235-e925-4081-a946-6e6abe6dc3ee",
+      "gold_cypher": "MATCH (n:Movie)-[r0:originatesFrom]->(m0:Country {name: 'United Kingdom'}),(n:Movie)-[r1:directedBy]->(m1:Person {name: 'Martin Campbell'}) WITH DISTINCT n RETURN n.name, n.global_box_office_usd",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 31.75
+    },
+    {
+      "qid": "80a0d519-bbf3-4dd9-b460-2295a6edaefb",
+      "gold_cypher": "MATCH (n:Genre)<-[r0:hasGenre]-(m0:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'Bourne'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.25
+    },
+    {
+      "qid": "c2c72911-e911-489c-a0fa-142b2030eefe",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Jean-Pierre Martins'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 152.66
+    },
+    {
+      "qid": "6348fd89-19d5-41ca-986a-cfb011ace75a",
+      "gold_cypher": "MATCH (n:Country)<-[r0:originatesFrom]-(m0:Movie),(n:Country)<-[r1:releasedIn]-(m0:Movie) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 166.08
+    },
+    {
+      "qid": "379900c1-bfb7-483c-b6a9-fe92f446a3da",
+      "gold_cypher": "MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie),(n:Person)<-[r1:hasCastMember]-(m0:Movie) WITH DISTINCT n UNWIND n.country_of_citizenship AS prop RETURN DISTINCT prop",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1361.57
+    },
+    {
+      "qid": "73bca8ff-7bdb-487c-b4c6-80f1fd35dfbd",
+      "gold_cypher": "MATCH (n:Genre)<-[r0:hasGenre]-(m0:Movie {name: 'Batman v Superman: Dawn of Justice'}),(n:Genre)<-[r1:hasGenre]-(m1:Movie {name: 'Master and Commander: The Far Side of the World'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 35.17
+    },
+    {
+      "qid": "535e8dc7-2432-43e7-a6b8-d6c54d0b52e4",
+      "gold_cypher": "MATCH (n:Movie)-[r0:directedBy]->(m0:Person {name: 'Michael Apted'}),(n:Movie)-[r1:writtenBy]->(m1:Person {name: 'Richard LaGravenese'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.62
+    },
+    {
+      "qid": "2596b4e7-2cbb-4b03-911f-a36b0fb9ef2e",
+      "gold_cypher": "MATCH (n:ProductionCompany)<-[r0:producedBy]-(m0:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'Spider-Verse'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.15
+    },
+    {
+      "qid": "977bbbbe-a5e9-48ae-8fa0-8a0d08c5ad27",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre {name: 'nature documentary'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.45
+    },
+    {
+      "qid": "32bfeaa5-e43a-4999-9d19-4228010d8681",
+      "gold_cypher": "MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie {name: 'Life is Beautiful'}) WITH DISTINCT n RETURN n.name ORDER BY n.date_of_death DESC",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.07
+    },
+    {
+      "qid": "ca7bac64-6306-4446-9351-9a80c75a324f",
+      "gold_cypher": "MATCH (n:FilmSeries)<-[r0:partOfSeries]-(m0:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'Sony Pictures Animation'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.83
+    },
+    {
+      "qid": "3d1fdcf9-6c53-4037-9461-47f468b50d50",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person {name: 'Chris Parnell'}),(n:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'Goosebumps'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.05
+    },
+    {
+      "qid": "4dc6cbb0-4b43-4871-82c9-047d0f04b3bd",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:receivesAward]->(m0:Award {name: 'Academy Award for Best Sound Editing'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:directedBy]->(m1:Person {name: 'Lana Wachowski'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 726.21
+    },
+    {
+      "qid": "683e11b9-19e9-46b1-8b39-fa9ee6a7e008",
+      "gold_cypher": "MATCH (n:Movie)-[r1:hasGenre]->(m1:Genre {name: 'fantasy film'}) OPTIONAL MATCH (n:Movie)-[r0:directedBy]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 60.82
+    },
+    {
+      "qid": "00a3fbdb-2237-48e6-9e10-5efb0f4cbbad",
+      "gold_cypher": "CALL { MATCH (n:Country)<-[r0:releasedIn]-(m0:Movie {name: 'A Star Is Born'}) RETURN n, m0 as m UNION MATCH (n:Country)<-[r1:originatesFrom]-(m1:Movie {name: 'Dead Poets Society'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 113.6
+    },
+    {
+      "qid": "ccc9dab0-13d3-4fe0-99d8-cb092bf65081",
+      "gold_cypher": "MATCH (n:Movie)-[r1:hasCastMember]->(m1:Person {name: 'David Warner'}) OPTIONAL MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.82
+    },
+    {
+      "qid": "dfe29560-5178-4ab0-b53e-014e32ce1f81",
+      "gold_cypher": "MATCH (n:Person)<-[r0:directedBy]-(m0:Movie)-[r1:releasedIn]->(m1:Country {name: 'Canada'}) WITH DISTINCT n WHERE n.date_of_death = date('2006-11-20') RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 24.41
+    },
+    {
+      "qid": "5dcfb753-6692-41e0-bf59-1333ee4b34a1",
+      "gold_cypher": "MATCH (n:Movie)-[r0:writtenBy]->(m0:Person {name: 'Zdeněk Svěrák'}),(n:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Pavel Taussig'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 656.77
+    },
+    {
+      "qid": "636c0f1e-1627-4aca-8b83-de453c234534",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person {name: 'Robert Curtis Brown'}) WITH DISTINCT n RETURN n.name, n.filming_location",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.15
+    },
+    {
+      "qid": "a527197d-9f44-4bae-ba90-1d62b532417f",
+      "gold_cypher": "MATCH (n:Movie)-[r0:receivesAward]->(m0:Award {name: 'César Award for Best Foreign Film'}),(n:Movie)-[r1:directedBy]->(m1:Person {name: 'Peter Weir'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.16
+    },
+    {
+      "qid": "95f986c4-bdf2-4818-ac7a-9a97216cc906",
+      "gold_cypher": "MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie)-[r1:receivesAward]->(m1:Award {name: 'Critics\\' Choice Movie Award for Best Actress in an Action Movie'}) WITH DISTINCT n UNWIND n.country_of_citizenship AS prop RETURN DISTINCT prop",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.98
+    },
+    {
+      "qid": "440f2732-7d9a-47ec-aae2-ebc0f36a144d",
+      "gold_cypher": "CALL { MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie {name: 'Dunkirk'}) RETURN n, m0 as m UNION MATCH (n:Person)<-[r1:directedBy]-(m1:Movie {name: 'Interstellar'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.49
+    },
+    {
+      "qid": "af3659c9-8f6f-4ec9-a91f-5464952bf5bb",
+      "gold_cypher": "MATCH (n:Genre)<-[r0:hasGenre]-(m0:Movie)-[r1:writtenBy]->(m1:Person {name: 'Ian McEwan'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.13
+    },
+    {
+      "qid": "773ee5a9-f48c-4b92-9f8f-1e65bc3c6a23",
+      "gold_cypher": "MATCH (n:Person)<-[r0:directedBy]-(m0:Movie {name: 'Lincoln'}),(n:Person)<-[r1:directedBy]-(m1:Movie {name: 'Schindler\\'s List'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.92
+    },
+    {
+      "qid": "40794d82-f9d3-427c-b385-0318a39ed9ae",
+      "gold_cypher": "MATCH (n:Person {name: 'Victor Spinetti'}), (m0:Person {name: 'Joan Potau'}) RETURN CASE WHEN n.date_of_death > m0.date_of_death THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.46
+    },
+    {
+      "qid": "2fb7c461-046b-4897-8be1-bac800fd4249",
+      "gold_cypher": "MATCH (n:ProductionCompany)<-[r0:producedBy]-(m0:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Michael Jackson'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.11
+    },
+    {
+      "qid": "34362a41-8b90-4e50-a43e-6a2305c5379d",
+      "gold_cypher": "MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Patrick Bergin'}) WITH DISTINCT n RETURN DISTINCT n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.98
+    },
+    {
+      "qid": "d39b7871-50c9-4732-8e1f-dcb42fe1995a",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Movie)-[r1:writtenBy]->(m1:Person {name: 'Kundō Koyama'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 76.78
+    },
+    {
+      "qid": "4b205d1a-dd4f-409c-9303-437982cd1ba7",
+      "gold_cypher": "MATCH (n:Person)<-[r0:directedBy]-(m0:Movie {name: 'Ray'}) WITH DISTINCT n RETURN n.name, n.country_of_citizenship",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.23
+    },
+    {
+      "qid": "a3534ea7-bcaf-4292-9a43-b974ea8bee75",
+      "gold_cypher": "MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie)-[r1:writtenBy]->(m1:Person {name: 'Cormac McCarthy'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.49
+    },
+    {
+      "qid": "735076e2-53d6-491f-8ed3-8f51513f2346",
+      "gold_cypher": "CALL { MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie {name: '12 Years a Slave'}) RETURN n, m0 as m UNION MATCH (n:Person)<-[r1:hasCastMember]-(m1:Movie {name: 'A River Runs Through It'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.11
+    },
+    {
+      "qid": "479d67e6-9755-453e-af15-942846902191",
+      "gold_cypher": "MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie {name: 'Life is Beautiful'}) WITH DISTINCT n RETURN n.name, n.date_of_birth",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.97
+    },
+    {
+      "qid": "e16c5967-19f9-4703-89d2-712204ad44e7",
+      "gold_cypher": "MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie)-[r1:receivesAward]->(m1:Award {name: 'Queer Lion'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.28
+    },
+    {
+      "qid": "2fc84693-a3e6-4463-860a-a7d6e787c75e",
+      "gold_cypher": "MATCH (n:Movie)-[r1:hasGenre]->(m1:Genre {name: 'thriller'}) OPTIONAL MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.72
+    },
+    {
+      "qid": "d51c7f24-1e1c-4bcd-80da-2e2b8a484051",
+      "gold_cypher": "CALL { MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie {name: 'Sling Blade'}) RETURN n, m0 as m UNION MATCH (n:Person)<-[r1:writtenBy]-(m1:Movie {name: 'Sling Blade'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.96
+    },
+    {
+      "qid": "478797ba-4f44-4e4f-9bd0-4eb2e5aa7ee0",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person {name: 'Billy Connolly'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:hasGenre]->(m1:Genre {name: 'comedy film'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 460.08
+    },
+    {
+      "qid": "8684e4fe-1080-4894-be58-cf16176aac81",
+      "gold_cypher": "MATCH (n:Person)<-[r1:hasCastMember]-(m1:Movie {name: 'Men in Black'}) OPTIONAL MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.99
+    },
+    {
+      "qid": "ab44d2ce-806f-4425-9d6e-946a8ecd4e9c",
+      "gold_cypher": "MATCH (n:Movie)-[r0:receivesAward]->(m0:Award)<-[r1:receivesAward]-(m1:Movie {name: 'My Cousin Vinny'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.56
+    },
+    {
+      "qid": "ebe4e916-3876-4a39-8544-174fdab5e1fa",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Movie {name: 'The Motorcycle Diaries'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.39
+    },
+    {
+      "qid": "1d26a2d1-520e-445f-8a46-874a1f58f206",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person {name: 'Gemma Arterton'}),(n:Movie)-[r1:hasGenre]->(m1:Genre {name: 'adventure film'}) WITH DISTINCT n RETURN n.name, n.filming_location",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 30.22
+    },
+    {
+      "qid": "cb4cad25-2c66-4232-9501-a0162a166e72",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:receivesAward]->(m0:Award {name: 'Academy Award for Best Production Design'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:writtenBy]->(m1:Person {name: 'Michael Ondaatje'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 705.63
+    },
+    {
+      "qid": "8e79ab40-d630-4f52-937e-3c8edb3c9670",
+      "gold_cypher": "MATCH (n:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'Indiana Jones'}) OPTIONAL MATCH (n:Movie)-[r0:writtenBy]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.04
+    },
+    {
+      "qid": "dafa22ab-f1dc-40af-897c-95c21fe9b059",
+      "gold_cypher": "MATCH (n:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'Legendary Pictures'}) OPTIONAL MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.15
+    },
+    {
+      "qid": "e46af6ea-a895-4233-bd05-d61c89a1412b",
+      "gold_cypher": "MATCH (n:Country)<-[r0:releasedIn]-(m0:Movie)-[r1:receivesAward]->(m1:Award {name: 'AACTA International Award for Best Screenplay'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.62
+    },
+    {
+      "qid": "73e35fc6-8ed7-4a4d-8b49-b8ecc361c86e",
+      "gold_cypher": "MATCH (n:Person)<-[r0:directedBy]-(m0:Movie)-[r1:originatesFrom]->(m1:Country {name: 'Peru'}) WITH DISTINCT n RETURN n.name, n.date_of_birth",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.73
+    },
+    {
+      "qid": "7903cb73-fb9e-42dc-8c27-f15e85c21abe",
+      "gold_cypher": "MATCH (n:Movie)-[r0:originatesFrom]->(m0:Country {name: 'India'}) WITH DISTINCT n RETURN max(n.runtime_minute)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 109.87
+    },
+    {
+      "qid": "ba816d49-defc-4fa4-b565-f9df1e5356a7",
+      "gold_cypher": "MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie {name: 'Another Round'}) WITH DISTINCT n RETURN n.name, n.place_of_birth",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.93
+    },
+    {
+      "qid": "eca9189c-ef0f-4d14-9153-d4ad413d7e42",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Movie)-[r1:receivesAward]->(m1:Award {name: 'Jameson People\\'s Choice Award for Best Actor'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.01
+    },
+    {
+      "qid": "5f5e0e69-ec30-4b50-85ed-b4442ad092fb",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre {name: 'animated film'}),(n:Movie)-[r1:directedBy]->(m1:Person {name: 'Joel Crawford'}) WITH DISTINCT n RETURN n.name, n.original_language",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.75
+    },
+    {
+      "qid": "f3b7da1d-e7c1-4f9c-ac7e-d46718ed685a",
+      "gold_cypher": "MATCH (n:Person)<-[r0:directedBy]-(m0:Movie)-[r1:originatesFrom]->(m1:Country {name: 'Austria'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.75
+    },
+    {
+      "qid": "41100654-adf8-4a93-a016-b7a8e765a4ec",
+      "gold_cypher": "MATCH (n:Genre)<-[r0:hasGenre]-(m0:Movie)-[r1:originatesFrom]->(m1:Country {name: 'Germany'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 173.9
+    },
+    {
+      "qid": "5c59136d-e9b0-4557-8a3c-120e1496287e",
+      "gold_cypher": "MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie),(n:Person)<-[r1:directedBy]-(m0:Movie) WITH DISTINCT n RETURN n.name, n.place_of_birth",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1628.74
+    },
+    {
+      "qid": "0887ca93-e531-4f9b-b5e7-1700db425f39",
+      "gold_cypher": "MATCH (n:Genre)<-[r0:hasGenre]-(m0:Movie {name: 'Skyfall'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.01
+    },
+    {
+      "qid": "969caa9b-ff53-48e3-9ad4-0485bfc00013",
+      "gold_cypher": "MATCH (n:Movie)-[r1:hasGenre]->(m1:Genre {name: 'comedy drama'}) OPTIONAL MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 173.87
+    },
+    {
+      "qid": "ebf8f3ae-18a5-466b-8015-b7c7035ff2d0",
+      "gold_cypher": "MATCH (n:Movie)-[r1:originatesFrom]->(m1:Country {name: 'Belgium'}) OPTIONAL MATCH (n:Movie)-[r0:writtenBy]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 40.32
+    },
+    {
+      "qid": "97cfbac0-4dbd-4b2f-9307-cc70d91d8cc7",
+      "gold_cypher": "MATCH (n:Genre)<-[r0:hasGenre]-(m0:Movie)-[r1:hasGenre]->(m1:Genre {name: 'arthouse science fiction film'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.56
+    },
+    {
+      "qid": "62f97f24-acb7-4c8b-ae7b-3083c1bb938c",
+      "gold_cypher": "MATCH (n:ProductionCompany {name: 'Wega Film'}) WITH DISTINCT n RETURN n.country",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.72
+    },
+    {
+      "qid": "7b5441b8-5ecb-4a56-8223-ad255403cc6e",
+      "gold_cypher": "MATCH (n:Movie)-[r0:writtenBy]->(m0:Person)<-[r1:writtenBy]-(m1:Movie {name: 'Training Day'}) WITH DISTINCT n RETURN n.name, n.filming_location",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.91
+    },
+    {
+      "qid": "4c1bc1ba-6a9b-4bd2-aa41-4958f4850b4c",
+      "gold_cypher": "MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie {name: 'Django Unchained'}) WITH DISTINCT n WHERE n.place_of_birth = 'Flat Creek' RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.91
+    },
+    {
+      "qid": "f63c99e3-a10c-4ede-8563-4fa684e94e12",
+      "gold_cypher": "MATCH (n:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'Alien'}) OPTIONAL MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.18
+    },
+    {
+      "qid": "a7d5d823-9ad4-40d9-9fb0-f23941c78c3f",
+      "gold_cypher": "MATCH (n:Movie)-[r0:releasedIn]->(m0:Country {name: 'Thailand'}),(n:Movie)-[r1:receivesAward]->(m1:Award {name: 'Academy Award for Best International Feature Film'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.99
+    },
+    {
+      "qid": "a7fe2c9f-ea70-4570-8189-2437ec3b4c81",
+      "gold_cypher": "MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie)-[r1:hasGenre]->(m1:Genre {name: 'independent film'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.76
+    },
+    {
+      "qid": "6defd450-6e8e-447d-a61a-fa2da3c6d982",
+      "gold_cypher": "MATCH (n:Person)<-[r0:directedBy]-(m0:Movie)-[r1:directedBy]->(m1:Person {name: 'Elizabeth Chai Vasarhelyi'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.07
+    },
+    {
+      "qid": "2b5c45b1-9584-4b6f-8d78-1bdd3cd73f25",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person {name: 'Jennifer Stafford'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:writtenBy]->(m1:Person {name: 'Rick Jaffa'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 560.22
+    },
+    {
+      "qid": "38dd0126-72a3-4f4d-b7d6-55b631406090",
+      "gold_cypher": "MATCH (n:Country)<-[r0:originatesFrom]-(m0:Movie {name: 'Goosebumps 2: Haunted Halloween'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.81
+    },
+    {
+      "qid": "2ac169ba-4f99-4d1f-9a97-101fe37f9d91",
+      "gold_cypher": "MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie)-[r1:originatesFrom]->(m1:Country {name: 'Turkey'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.84
+    },
+    {
+      "qid": "a6032b64-f7ac-4e99-8e0b-e60c59a3ae0e",
+      "gold_cypher": "MATCH (n:FilmSeries)<-[r0:partOfSeries]-(m0:Movie)-[r1:writtenBy]->(m1:Person {name: 'William Peter Blatty'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.55
+    },
+    {
+      "qid": "1dc7a59d-5ac9-445c-b89c-6be8e6b67a7a",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:producedBy]->(m0:ProductionCompany {name: 'Goldcrest Films'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Simon Chandler'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.35
+    },
+    {
+      "qid": "9af35754-39dd-4752-b065-c422f5094f2c",
+      "gold_cypher": "MATCH (n:Person)<-[r0:directedBy]-(m0:Movie {name: 'The Blind Side'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.65
+    },
+    {
+      "qid": "a027d938-2227-4303-b1db-85ad130e7872",
+      "gold_cypher": "CALL { MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie {name: 'Rocky Balboa'}) RETURN n, m0 as m UNION MATCH (n:Person)<-[r1:hasCastMember]-(m1:Movie {name: 'Creed'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.62
+    },
+    {
+      "qid": "b4f0b743-7317-4d45-b8cf-1db0b0c51d29",
+      "gold_cypher": "MATCH (n:ProductionCompany)<-[r0:producedBy]-(m0:Movie)-[r1:receivesAward]->(m1:Award {name: 'Satellite Award for Best Original Screenplay'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.68
+    },
+    {
+      "qid": "9e9b301e-5254-429a-8c90-4ac569d366d5",
+      "gold_cypher": "MATCH (n:Movie)-[r0:releasedIn]->(m0:Country {name: 'Germany'}),(n:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'El Deseo'}) WITH DISTINCT n UNWIND n.filming_location AS prop RETURN DISTINCT prop",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.75
+    },
+    {
+      "qid": "8d2fd674-6a48-43c6-a7f8-509b017dce20",
+      "gold_cypher": "MATCH (n:Movie)-[r1:releasedIn]->(m1:Country {name: 'Netherlands'}) OPTIONAL MATCH (n:Movie)-[r0:writtenBy]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 27.31
+    },
+    {
+      "qid": "59165129-be1a-48c9-94f5-ebcdf31db8c5",
+      "gold_cypher": "MATCH (n:Movie {name: 'Another Round'}), (m0:Movie {name: 'The Salesman'}) RETURN CASE WHEN n.runtime_minute > m0.runtime_minute THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.35
+    },
+    {
+      "qid": "9831fff9-5473-4a51-b8b1-9edc82e6160b",
+      "gold_cypher": "MATCH (n:Movie {name: 'Spectre'}), (m0:Movie {name: 'The Lost World: Jurassic Park'}) RETURN n.global_box_office_usd - m0.global_box_office_usd AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.82
+    },
+    {
+      "qid": "8834f66d-ce72-45e5-b77b-66b8aaa65d59",
+      "gold_cypher": "MATCH (n:ProductionCompany {name: 'Rough House Pictures'}), (m0:ProductionCompany {name: 'Opus Film'}) RETURN n.country = m0.country AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.57
+    },
+    {
+      "qid": "378cbece-fd8d-42a8-9592-85b32444a9c8",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:releasedIn]->(m0:Country {name: 'Czech Republic'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:originatesFrom]->(m1:Country {name: 'Japan'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 84.42
+    },
+    {
+      "qid": "f127c96f-5362-4643-a808-9f50c1149765",
+      "gold_cypher": "MATCH (n:Movie)-[r0:writtenBy]->(m0:Person),(n:Movie)-[r1:hasCastMember]->(m0:Person) WITH DISTINCT n RETURN n.name ORDER BY n.runtime_minute ASC",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 981.61
+    },
+    {
+      "qid": "3ee94cc6-23b5-4b18-b221-8c813ad46d9d",
+      "gold_cypher": "MATCH (n:Movie)-[r0:directedBy]->(m0:Person {name: 'Jonathan Lynn'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 127.63
+    },
+    {
+      "qid": "b288440a-83e4-478b-8e8e-a38061417e41",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person {name: 'Magali Noël'}) WITH DISTINCT n RETURN n.name, n.runtime_minute",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.17
+    },
+    {
+      "qid": "a5dc7060-8148-4543-86fb-19f80ec408c7",
+      "gold_cypher": "MATCH (n:Movie)-[r1:receivesAward]->(m1:Award {name: 'Los Angeles Film Critics Association Award for Best Actress'}) OPTIONAL MATCH (n:Movie)-[r0:directedBy]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.3
+    },
+    {
+      "qid": "ae485025-1cca-4052-b1e4-51e0120c6ff5",
+      "gold_cypher": "MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie)-[r1:hasGenre]->(m1:Genre {name: 'submarine film'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.86
+    },
+    {
+      "qid": "967c9e0e-440e-4d5c-8945-348e9e101cc8",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:writtenBy]->(m0:Person {name: 'Amanda Silver'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'Lightstorm Entertainment'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 552.48
+    },
+    {
+      "qid": "411a9b2b-7961-43c7-a316-85db1cccf021",
+      "gold_cypher": "MATCH (n:Movie)-[r0:writtenBy]->(m0:Person {name: 'Michael Crichton'}) WITH DISTINCT n RETURN n.name, n.filming_location",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 103.06
+    },
+    {
+      "qid": "ac39a531-83ca-4a1e-a8e4-f1aa3e2066c5",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person)<-[r1:directedBy]-(m1:Movie {name: 'Hugo'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.77
+    },
+    {
+      "qid": "2816b588-b849-4c46-9c4a-26d483f162bc",
+      "gold_cypher": "MATCH (n:Person)<-[r0:directedBy]-(m0:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Minae Noji'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.67
+    },
+    {
+      "qid": "b22f3fce-c1c8-4a45-8a90-94358df0415d",
+      "gold_cypher": "MATCH (n:Person {name: 'Michael France'}), (m0:Person {name: 'Tom Wu'}) RETURN CASE WHEN n.date_of_birth > m0.date_of_birth THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.33
+    },
+    {
+      "qid": "a31bed45-0c9a-490d-a096-de9142251de6",
+      "gold_cypher": "MATCH (n:Country)<-[r1:releasedIn]-(m1:Movie {name: 'The Imitation Game'}) OPTIONAL MATCH (n:Country)<-[r0:releasedIn]-(m0:Movie) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 140.77
+    },
+    {
+      "qid": "40681055-591c-4617-8d5f-36a4482bf805",
+      "gold_cypher": "MATCH (n:Country)<-[r0:originatesFrom]-(m0:Movie {name: 'I, Tonya'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.12
+    },
+    {
+      "qid": "3ff7779c-a1d4-40f7-8a03-039750f5b530",
+      "gold_cypher": "MATCH (n:Country)<-[r0:releasedIn]-(m0:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Sarah McLeod'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.0
+    },
+    {
+      "qid": "19660635-10ac-4a3a-ae70-21be9477b34e",
+      "gold_cypher": "MATCH (n:Genre)<-[r0:hasGenre]-(m0:Movie)-[r1:releasedIn]->(m1:Country {name: 'Spain'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.34
+    },
+    {
+      "qid": "aa645272-0f65-4eb1-bb15-e3d62fb67f2a",
+      "gold_cypher": "MATCH (n:Movie)-[r0:receivesAward]->(m0:Award {name: 'Gaudí a la millor actriu secundària'}) WITH DISTINCT n RETURN n.name, n.global_box_office_usd",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.3
+    },
+    {
+      "qid": "bad8b197-f1ba-41f7-ba38-d1c19bc01bd0",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person),(n:Movie)-[r1:writtenBy]->(m0:Person) WITH DISTINCT n WHERE n.global_box_office_usd > 70000000 RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1505.05
+    },
+    {
+      "qid": "c59ee9a2-36f1-4b73-bef5-1c3860dbdb64",
+      "gold_cypher": "MATCH (n:Movie)-[r0:directedBy]->(m0:Person),(n:Movie)-[r1:writtenBy]->(m0:Person) WITH DISTINCT n RETURN n.name ORDER BY n.global_box_office_usd ASC LIMIT 1",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 455.66
+    },
+    {
+      "qid": "24ce50a1-0f69-487e-a1aa-da7f3a8f6031",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:directedBy]->(m0:Person {name: 'Brad Bird'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:releasedIn]->(m1:Country {name: 'United States of America'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 781.42
+    },
+    {
+      "qid": "cc372b93-7fce-4f05-8d50-6554be312c6f",
+      "gold_cypher": "MATCH (n:Genre)<-[r0:hasGenre]-(m0:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'Shine Global'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.01
+    },
+    {
+      "qid": "7ec38709-a641-456d-ad75-9c703918a1b5",
+      "gold_cypher": "MATCH (n:Movie)-[r0:directedBy]->(m0:Person {name: 'Jan Svěrák'}),(n:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Božidara Turzonovová'}) WITH DISTINCT n RETURN n.name, n.runtime_minute",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 799.72
+    },
+    {
+      "qid": "0f254d81-0d68-4df5-bfa4-0d8ea58c9503",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Movie {name: 'Caché'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.74
+    },
+    {
+      "qid": "64b2de85-c076-4a9d-afe8-587a69451cbc",
+      "gold_cypher": "MATCH (n:Movie)-[r0:partOfSeries]->(m0:FilmSeries {name: 'The Hobbit trilogy'}) WITH DISTINCT n WHERE n.global_box_office_usd < 960000000 RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.12
+    },
+    {
+      "qid": "db06a436-9c70-4774-a9c6-4bb3475ec828",
+      "gold_cypher": "MATCH (n:Movie {name: 'Children of Men'}) WITH DISTINCT n RETURN n.global_box_office_usd",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.91
+    },
+    {
+      "qid": "0431ec1b-11b2-498d-b8de-b8a56c6883a3",
+      "gold_cypher": "MATCH (n:Movie)-[r0:producedBy]->(m0:ProductionCompany)<-[r1:producedBy]-(m1:Movie {name: 'The Bourne Supremacy'}) WITH DISTINCT n RETURN avg(n.global_box_office_usd)",
+      "status": "mismatch",
+      "execution_accuracy": 0.0,
+      "latency_ms": 12.79,
+      "rows": 1,
+      "sample": [
+        {
+          "avg(n.global_box_office_usd)": 288251722.4382022
+        }
+      ]
+    },
+    {
+      "qid": "ec82bd45-92ab-44a5-94ea-7831fca0bec3",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre {name: 'science fiction film'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:directedBy]->(m1:Person {name: 'Alfonso Cuarón'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 906.58
+    },
+    {
+      "qid": "2eed0a89-959c-496f-82f9-cdf75c5e26b6",
+      "gold_cypher": "MATCH (n:FilmSeries) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.52
+    },
+    {
+      "qid": "3e5ebca4-4030-4421-9cee-ca3d90f28272",
+      "gold_cypher": "MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie)-[r1:hasCastMember]->(m1:Person {name: 'David Fraser'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.93
+    },
+    {
+      "qid": "91c8311e-6164-4373-bd0d-f76572a3f478",
+      "gold_cypher": "MATCH (n:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'Peter Jackson\\'s Middle-earth film series'}) OPTIONAL MATCH (n:Movie)-[r0:receivesAward]->(m0:Award) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.69
+    },
+    {
+      "qid": "6c8ba9e9-f845-4c14-8791-880f89cab355",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre {name: 'absurdist fiction'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.75
+    },
+    {
+      "qid": "ce9b157e-d971-46a8-a07d-71288e6a5abe",
+      "gold_cypher": "MATCH (n:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'DreamWorks Animation feature films'}) OPTIONAL MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.19
+    },
+    {
+      "qid": "499fb8a9-f19f-4cd4-8e5d-5fb8a2731682",
+      "gold_cypher": "MATCH (n:Movie)-[r0:producedBy]->(m0:ProductionCompany {name: 'Jersey Group'}) WITH DISTINCT n RETURN n.name, n.runtime_minute",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.13
+    },
+    {
+      "qid": "10ad09e3-206b-4b39-b96c-da89df2b0366",
+      "gold_cypher": "MATCH (n:Movie)-[r0:writtenBy]->(m0:Person {name: 'Jim Cash'}),(n:Movie)-[r1:writtenBy]->(m1:Person {name: 'Jack Epps, Jr.'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.49
+    },
+    {
+      "qid": "5e37a467-e9a0-474e-ba14-9790e341bdfc",
+      "gold_cypher": "MATCH (n:Movie)-[r0:originatesFrom]->(m0:Country)<-[r1:originatesFrom]-(m1:Movie {name: 'Arrival'}) WITH DISTINCT n UNWIND n.filming_location AS prop RETURN DISTINCT prop",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 375.34
+    },
+    {
+      "qid": "e8121a97-bd7e-4431-b1a6-9d44bc86d641",
+      "gold_cypher": "MATCH (n:Country)<-[r0:releasedIn]-(m0:Movie)-[r1:directedBy]->(m1:Person {name: 'Clint Eastwood'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 92.87
+    },
+    {
+      "qid": "03bb2d34-e372-4bc3-80cc-f317ee1caa78",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:directedBy]->(m0:Person {name: 'Woody Allen'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'Miramax'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1195.71
+    },
+    {
+      "qid": "f8374cea-275c-49f1-be06-e986717912c9",
+      "gold_cypher": "MATCH (n:Movie)-[r0:directedBy]->(m0:Person {name: 'Olivier Dahan'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 148.42
+    },
+    {
+      "qid": "508e8aa7-e117-4c0d-ad59-faf302bf7ebf",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre {name: 'comedy film'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'Pirates of the Caribbean'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 338.1
+    },
+    {
+      "qid": "c31bfc29-7d01-4314-a86e-85cd44b75405",
+      "gold_cypher": "MATCH (n:Movie)-[r0:writtenBy]->(m0:Person {name: 'Pete Docter'}) WITH DISTINCT n WHERE n.runtime_minute > 81 RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 105.11
+    },
+    {
+      "qid": "3f9202cd-d1ce-4580-84a7-290b50458002",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:receivesAward]->(m0:Award {name: 'Academy Award for Best Visual Effects'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'The Lord of the Rings trilogy'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.18
+    },
+    {
+      "qid": "3e5151d1-e4cd-416e-a012-b1fb16606624",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:releasedIn]->(m0:Country {name: 'Tajikistan'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:releasedIn]->(m1:Country {name: 'Spain'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.96
+    },
+    {
+      "qid": "293976ef-030e-4816-9062-3de1e819caa9",
+      "gold_cypher": "MATCH (n:Movie)-[r0:receivesAward]->(m0:Award {name: 'New York Film Critics Circle Award for Best Screenplay'}),(n:Movie)-[r1:originatesFrom]->(m1:Country {name: 'Italy'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.21
+    },
+    {
+      "qid": "8be069df-25f0-4d07-9136-34b7fa9db293",
+      "gold_cypher": "MATCH (n:Movie)-[r0:partOfSeries]->(m0:FilmSeries {name: 'Spider-Verse'}) WITH DISTINCT n RETURN n.name ORDER BY n.runtime_minute ASC LIMIT 1",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.87
+    },
+    {
+      "qid": "e0d942c1-b7c9-44a8-ab19-1ab5e20f890d",
+      "gold_cypher": "MATCH (n:Movie)-[r0:partOfSeries]->(m0:FilmSeries {name: 'Pirates of the Caribbean'}),(n:Movie)-[r1:hasGenre]->(m1:Genre {name: 'swashbuckler film'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.88
+    },
+    {
+      "qid": "f65f5546-6bcc-4ec8-a950-20c309770088",
+      "gold_cypher": "MATCH (n:Award) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.61
+    },
+    {
+      "qid": "97334794-2d50-40dd-b168-2d1f7b2ebab2",
+      "gold_cypher": "MATCH (n:Movie {name: 'Jerry Maguire'}), (m0:Movie {name: 'Dead Poets Society'}) RETURN n.global_box_office_usd - m0.global_box_office_usd AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.66
+    },
+    {
+      "qid": "9c138df0-694e-4c13-a86e-4161e8f2a7d0",
+      "gold_cypher": "MATCH (n:FilmSeries)<-[r0:partOfSeries]-(m0:Movie)-[r1:originatesFrom]->(m1:Country {name: 'Mexico'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.57
+    },
+    {
+      "qid": "d44c2e8f-797e-4a79-b0b6-2375bcb5f717",
+      "gold_cypher": "MATCH (n:Movie)-[r1:directedBy]->(m1:Person {name: 'Sofia Coppola'}) OPTIONAL MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 151.23
+    },
+    {
+      "qid": "941e0ee5-73bb-4df0-b8b0-55a33c98ab45",
+      "gold_cypher": "MATCH (n:Person)<-[r1:hasCastMember]-(m1:Movie {name: 'Romeo + Juliet'}) OPTIONAL MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.99
+    },
+    {
+      "qid": "12d7b5ed-4d14-4ce7-9f57-370041c3c933",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:producedBy]->(m0:ProductionCompany {name: '1492 Pictures'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:hasGenre]->(m1:Genre {name: 'comedy drama'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 86.85
+    },
+    {
+      "qid": "9d5e5971-fe77-48a4-b982-ad852352386a",
+      "gold_cypher": "MATCH (n:Movie)-[r1:originatesFrom]->(m1:Country {name: 'India'}) OPTIONAL MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 505.42
+    },
+    {
+      "qid": "7e4456e1-4b83-42e9-ada9-0091fff20754",
+      "gold_cypher": "MATCH (n:Country)<-[r0:releasedIn]-(m0:Movie {name: 'The English Patient'}),(n:Country)<-[r1:releasedIn]-(m1:Movie {name: 'Beginners'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 157.49
+    },
+    {
+      "qid": "31fd7e4c-b6e5-4938-a23b-2cea6e37754d",
+      "gold_cypher": "MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie),(n:Person)<-[r1:writtenBy]-(m0:Movie) WITH DISTINCT n UNWIND n.country_of_citizenship AS prop RETURN DISTINCT prop",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 999.74
+    },
+    {
+      "qid": "7dc16293-b1fb-4541-9f81-63538a3c69e3",
+      "gold_cypher": "MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie {name: 'The King\\'s Speech'}),(n:Person)<-[r1:hasCastMember]-(m1:Movie {name: 'The English Patient'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.34
+    },
+    {
+      "qid": "34646f11-80a5-4347-9aa4-6367041c3afa",
+      "gold_cypher": "MATCH (n:Country)<-[r0:releasedIn]-(m0:Movie)-[r1:hasGenre]->(m1:Genre {name: 'epic film'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.77
+    },
+    {
+      "qid": "8e6fcdba-7f72-4f7e-8d5b-f3a80a152797",
+      "gold_cypher": "MATCH (n:Movie)-[r0:partOfSeries]->(m0:FilmSeries {name: 'Toy Story'}),(n:Movie)-[r1:originatesFrom]->(m1:Country {name: 'United States of America'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.3
+    },
+    {
+      "qid": "39d185b7-e61d-422f-8cd1-a297966a3b38",
+      "gold_cypher": "MATCH (n:Movie {name: 'Another Round'}), (m0:Movie {name: 'The Salesman'}) RETURN n.runtime_minute - m0.runtime_minute AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.66
+    },
+    {
+      "qid": "f82e2696-6804-48e2-8eeb-fdb0b301dd19",
+      "gold_cypher": "MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie)-[r1:receivesAward]->(m1:Award {name: 'Australian Film Institute International Award for Best Actress'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.83
+    },
+    {
+      "qid": "001c7b05-b4ee-4ca6-a425-523102ca86ad",
+      "gold_cypher": "MATCH (n:FilmSeries)<-[r0:partOfSeries]-(m0:Movie)-[r1:releasedIn]->(m1:Country {name: 'Italy'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.33
+    },
+    {
+      "qid": "aa8f6cd5-e9c4-4533-8b97-d2a1a72b41d3",
+      "gold_cypher": "MATCH (n:Person)<-[r0:directedBy]-(m0:Movie),(n:Person)<-[r1:writtenBy]-(m0:Movie) WITH DISTINCT n RETURN DISTINCT n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 367.76
+    },
+    {
+      "qid": "e7852ae2-c6ee-40e5-a2cb-0efe6f199f3a",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person {name: 'Lili Taylor'}),(n:Movie)-[r1:originatesFrom]->(m1:Country {name: 'United States of America'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 221.91
+    },
+    {
+      "qid": "a62ac696-2ad3-4e34-a7ae-63f848215709",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:releasedIn]->(m0:Country {name: 'Canada'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:writtenBy]->(m1:Person {name: 'Florian Zeller'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 804.69
+    },
+    {
+      "qid": "d3fdd371-0120-4b88-ba73-0e9570d90b51",
+      "gold_cypher": "MATCH (n:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'The Infinity Saga'}) OPTIONAL MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.87
+    },
+    {
+      "qid": "cf5185c7-da34-4910-9c6b-906804cbede2",
+      "gold_cypher": "MATCH (n:Movie)-[r1:hasGenre]->(m1:Genre {name: 'transgender film'}) OPTIONAL MATCH (n:Movie)-[r0:directedBy]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.05
+    },
+    {
+      "qid": "d2c0e3eb-59de-485e-9fcf-a5020a7ccc4f",
+      "gold_cypher": "MATCH (n:Genre)<-[r0:hasGenre]-(m0:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'The Pink Panther'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.72
+    },
+    {
+      "qid": "a2354586-04e0-4d0b-a00f-812a929077ec",
+      "gold_cypher": "MATCH (n:Country)<-[r1:releasedIn]-(m1:Movie {name: 'Spider-Man: No Way Home'}) OPTIONAL MATCH (n:Country)<-[r0:releasedIn]-(m0:Movie) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 214.52
+    },
+    {
+      "qid": "4c7f9273-a46c-4f14-9726-81bca3fd3708",
+      "gold_cypher": "MATCH (n:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'Anonymous Content'}) OPTIONAL MATCH (n:Movie)-[r0:directedBy]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.87
+    },
+    {
+      "qid": "ed19e956-2766-4edc-b24e-62e5ce28e786",
+      "gold_cypher": "MATCH (n:Movie)-[r1:hasGenre]->(m1:Genre {name: 'pirate film'}) OPTIONAL MATCH (n:Movie)-[r0:releasedIn]->(m0:Country) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.55
+    },
+    {
+      "qid": "47231728-d254-4ddb-a877-f45e77b98d02",
+      "gold_cypher": "MATCH (n:Genre) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.69
+    },
+    {
+      "qid": "d59d8da2-87a4-4c7d-9c49-3edc857d8fb5",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:writtenBy]->(m0:Person {name: 'James Toback'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:receivesAward]->(m1:Award {name: 'Academy Award for Best Production Design'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 875.18
+    },
+    {
+      "qid": "d8b63ff8-628e-4fb7-9de7-41aef4709da2",
+      "gold_cypher": "MATCH (n:ProductionCompany)<-[r0:producedBy]-(m0:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'Marvel Cinematic Universe Phase Four'}) WITH DISTINCT n RETURN count(DISTINCT n.country)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.22
+    },
+    {
+      "qid": "568beac5-4a96-45e5-b977-a206c134b680",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:writtenBy]->(m0:Person {name: 'Federico Fellini'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:writtenBy]->(m1:Person {name: 'Ennio Flaiano'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 612.58
+    },
+    {
+      "qid": "98f2087f-eea3-44e5-bf7b-c5a4a0fc5b1e",
+      "gold_cypher": "MATCH (n:Person {name: 'Diane Venora'}), (m0:Person {name: 'Jacqueline Macaulay'}) RETURN n.gender = m0.gender AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.69
+    },
+    {
+      "qid": "c69fb679-cac0-4ceb-8f1a-c9a92d851f0d",
+      "gold_cypher": "MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie),(n:Person)<-[r1:directedBy]-(m0:Movie) WITH DISTINCT n RETURN count(DISTINCT n.gender)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 336.14
+    },
+    {
+      "qid": "116c77be-f25a-41fb-9681-38474e87e935",
+      "gold_cypher": "MATCH (n:ProductionCompany)<-[r0:producedBy]-(m0:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'Death Trilogy'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.16
+    },
+    {
+      "qid": "0e7bceb5-2e4a-4d29-88a3-5570d7571fa8",
+      "gold_cypher": "MATCH (n:ProductionCompany {name: 'Creado Film'}), (m0:ProductionCompany {name: 'DC Studios'}) RETURN n.country = m0.country AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.57
+    },
+    {
+      "qid": "cdeb4be3-f6c9-4a0d-8174-c17ace1ef87e",
+      "gold_cypher": "MATCH (n:Person)<-[r1:hasCastMember]-(m1:Movie {name: 'Tomorrow Never Dies'}) OPTIONAL MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.46
+    },
+    {
+      "qid": "6325ced2-3043-467d-ad9d-9ba5ca23c004",
+      "gold_cypher": "MATCH (n:Person)<-[r0:directedBy]-(m0:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'WingNut Films'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.85
+    },
+    {
+      "qid": "0eceafac-1863-44cb-a3ac-a47f57a73236",
+      "gold_cypher": "MATCH (n:ProductionCompany)<-[r0:producedBy]-(m0:Movie)-[r1:releasedIn]->(m1:Country {name: 'Thailand'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.14
+    },
+    {
+      "qid": "4bbd0efb-c789-43ea-a47d-a89b89c9c8b9",
+      "gold_cypher": "MATCH (n:Person)<-[r0:directedBy]-(m0:Movie {name: 'Wonder Woman'}),(n:Person)<-[r1:writtenBy]-(m1:Movie {name: 'Monster'}) WITH DISTINCT n RETURN n.name, n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.81
+    },
+    {
+      "qid": "0843daac-e0a2-41dc-a042-aade78eeface",
+      "gold_cypher": "MATCH (n:Country)<-[r0:releasedIn]-(m0:Movie {name: 'The Theory of Everything'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 28.57
+    },
+    {
+      "qid": "d8749ca7-54b8-49d9-9861-2187437f1c8b",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:directedBy]->(m0:Person {name: 'Thomas Vinterberg'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:writtenBy]->(m1:Person {name: 'Tobias Lindholm'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 784.83
+    },
+    {
+      "qid": "456086ea-9107-4db3-a50e-627f6b07c398",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person {name: 'Dean Norris'}),(n:Movie)-[r1:receivesAward]->(m1:Award {name: 'Grand prix du Festival de Deauville'}) WITH DISTINCT n RETURN n.name, n.runtime_minute",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.44
+    },
+    {
+      "qid": "48ab333f-6d24-4990-99e9-ab679569c885",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:releasedIn]->(m0:Country {name: 'Iceland'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:hasGenre]->(m1:Genre {name: 'space opera'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.92
+    },
+    {
+      "qid": "17aa8c66-c159-4de9-a20d-2b2997461f01",
+      "gold_cypher": "MATCH (n:Person)<-[r0:directedBy]-(m0:Movie)-[r1:receivesAward]->(m1:Award {name: 'César Award for Best Director'}) WITH DISTINCT n RETURN n.name, n.place_of_birth",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.06
+    },
+    {
+      "qid": "8d02591a-08f5-481a-b45f-d1ae96ce8b4f",
+      "gold_cypher": "MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie {name: 'Another Round'}) WITH DISTINCT n RETURN DISTINCT n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.97
+    },
+    {
+      "qid": "965af98c-2014-43bf-b898-0e22af8f0697",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:directedBy]->(m0:Person {name: 'Caroline Link'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Herbert Knaup'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 788.39
+    },
+    {
+      "qid": "38b8d257-ac95-429a-b5df-c2a05120c1e9",
+      "gold_cypher": "MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'Mandeville Films'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.55
+    },
+    {
+      "qid": "4c266daa-7d9c-478b-a47e-f426456da221",
+      "gold_cypher": "MATCH (n:Person)<-[r1:writtenBy]-(m1:Movie {name: 'Apollo 13'}) OPTIONAL MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.97
+    },
+    {
+      "qid": "83210dc6-7d3f-4a70-8d89-b18bd6ecd55d",
+      "gold_cypher": "MATCH (n:Movie)-[r0:writtenBy]->(m0:Person {name: 'Pierre Bismuth'}),(n:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'Focus Features'}) WITH DISTINCT n RETURN n.name, n.original_language",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.81
+    },
+    {
+      "qid": "b309af34-f1ca-4712-ba6b-3cf2e503a18f",
+      "gold_cypher": "MATCH (n:Movie)-[r0:partOfSeries]->(m0:FilmSeries {name: 'Spider-Verse'}) WITH DISTINCT n RETURN n.name ORDER BY n.global_box_office_usd DESC LIMIT 1",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.5
+    },
+    {
+      "qid": "555a06a5-c69d-4a8a-bd24-b418220b37b3",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'James Bond'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.66
+    },
+    {
+      "qid": "83960278-ac3e-487c-9b35-de05556bbf50",
+      "gold_cypher": "MATCH (n:Movie)-[r0:originatesFrom]->(m0:Country)<-[r1:releasedIn]-(m1:Movie {name: 'The Fighter'}) WITH DISTINCT n RETURN n.name ORDER BY n.global_box_office_usd DESC LIMIT 1",
+      "status": "mismatch",
+      "execution_accuracy": 0.0,
+      "latency_ms": 141.81,
+      "rows": 1,
+      "sample": [
+        {
+          "n.name": "The Children from Number 67"
+        }
+      ],
+      "tie_diagnosis": "tie_equivalent"
+    },
+    {
+      "qid": "e8477a49-0730-46ca-8785-d83d846eab7a",
+      "gold_cypher": "MATCH (n:Movie)-[r0:receivesAward]->(m0:Award)<-[r1:receivesAward]-(m1:Movie {name: 'The Blind Side'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.29
+    },
+    {
+      "qid": "25bd0e6d-7433-4205-b326-f07c6407c863",
+      "gold_cypher": "MATCH (n:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'DC Extended Universe'}) OPTIONAL MATCH (n:Movie)-[r0:writtenBy]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.9
+    },
+    {
+      "qid": "42cefee8-e067-489c-b78c-0db1ae8f1ff5",
+      "gold_cypher": "MATCH (n:Person)<-[r0:hasCastMember]-(m0:Movie {name: 'Django Unchained'}) WITH DISTINCT n WHERE 'Australia' IN n.country_of_citizenship RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.97
+    },
+    {
+      "qid": "b0f9a000-878b-4d7b-b364-bca1c47fe642",
+      "gold_cypher": "MATCH (n:Movie)-[r0:partOfSeries]->(m0:FilmSeries {name: 'The Hobbit trilogy'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.69
+    },
+    {
+      "qid": "0e636c19-6e55-414f-b728-e5d8c47d51f4",
+      "gold_cypher": "MATCH (n:ProductionCompany)<-[r0:producedBy]-(m0:Movie {name: 'Life is Beautiful'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 23.12
+    },
+    {
+      "qid": "f1ffb6d4-ed69-426b-bd06-5c0c2ce71d9b",
+      "gold_cypher": "MATCH (n:Movie)-[r0:partOfSeries]->(m0:FilmSeries) WITH DISTINCT n WHERE NOT 'German' IN n.original_language RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 33.69
+    },
+    {
+      "qid": "62e7ddcc-c796-420a-b117-7aa45ab990c9",
+      "gold_cypher": "MATCH (n:Movie)-[r0:directedBy]->(m0:Person)<-[r1:directedBy]-(m1:Movie {name: 'The Matrix Reloaded'}) WITH DISTINCT n RETURN n.name ORDER BY n.runtime_minute ASC",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.75
+    },
+    {
+      "qid": "66f69766-8154-4e67-8ae7-ddbe7b51b4e1",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:writtenBy]->(m0:Person {name: 'J. J. Abrams'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'Star Wars'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 633.56
+    },
+    {
+      "qid": "0421178a-370a-48b5-8f42-c45a7fc57b45",
+      "gold_cypher": "MATCH (n:Movie)-[r0:releasedIn]->(m0:Country {name: 'Switzerland'}),(n:Movie)-[r1:hasGenre]->(m1:Genre {name: 'film based on a novel'}) WITH DISTINCT n RETURN n.name, n.filming_location",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.86
+    },
+    {
+      "qid": "e6912bec-5556-4c77-ba8b-6fbbb6e6d0a3",
+      "gold_cypher": "MATCH (n:FilmSeries)<-[r0:partOfSeries]-(m0:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Raymond Cruz'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 60.96
+    },
+    {
+      "qid": "48a43370-3ba5-4fd8-9f33-a33a08673953",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Movie)-[r1:hasCastMember]->(m1:Person {name: 'John Sibi-Okumu'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 187.27
+    },
+    {
+      "qid": "05ef6c14-7d5f-4de6-a9a7-0ed6977d3615",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:partOfSeries]->(m0:FilmSeries {name: 'EON James Bond series'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:writtenBy]->(m1:Person {name: 'Phoebe Waller-Bridge'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 824.22
+    },
+    {
+      "qid": "5e338b77-feca-46f1-abe5-45fc1d1dbaa4",
+      "gold_cypher": "MATCH (n:Person)<-[r0:writtenBy]-(m0:Movie)-[r1:releasedIn]->(m1:Country {name: 'Madagascar'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.31
+    },
+    {
+      "qid": "90b2cef8-8928-4f08-8bdd-62b294c957ee",
+      "gold_cypher": "MATCH (n:Movie)-[r0:originatesFrom]->(m0:Country {name: 'United States of America'}),(n:Movie)-[r1:hasGenre]->(m1:Genre {name: 'vampire film'}) WITH DISTINCT n RETURN n.name, n.global_box_office_usd",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.13
+    },
+    {
+      "qid": "c26cba25-4817-454e-8479-5b5ecf0aa3b6",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person)<-[r1:directedBy]-(m1:Movie {name: 'Star Trek: Insurrection'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.09
+    },
+    {
+      "qid": "de1a6108-0520-4dde-bc77-bd9fa3c34e07",
+      "gold_cypher": "MATCH (n:Movie)-[r0:directedBy]->(m0:Person {name: 'George Lucas'}),(n:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'Star Wars prequel trilogy'}) WITH DISTINCT n RETURN n.name ORDER BY n.runtime_minute ASC",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.91
+    },
+    {
+      "qid": "1e110da2-ae5c-4c63-bdfb-5bcce3a322b9",
+      "gold_cypher": "MATCH (n:Genre)<-[r0:hasGenre]-(m0:Movie)-[r1:releasedIn]->(m1:Country {name: 'Russia'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.6
+    },
+    {
+      "qid": "e406691b-c986-48b9-895f-4d0198cb7a53",
+      "gold_cypher": "MATCH (n:Movie)-[r0:originatesFrom]->(m0:Country {name: 'Germany'}),(n:Movie)-[r1:receivesAward]->(m1:Award {name: 'Silver Bear Grand Jury Prize'}) WITH DISTINCT n RETURN n.name, n.filming_location",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.12
+    },
+    {
+      "qid": "727e8aed-2c95-44b7-98e0-f7b39eaf2d5c",
+      "gold_cypher": "MATCH (n:ProductionCompany)<-[r0:producedBy]-(m0:Movie)-[r1:originatesFrom]->(m1:Country {name: 'Japan'}) WITH DISTINCT n RETURN n.name, n.country",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.74
+    },
+    {
+      "qid": "68786195-9e40-40b9-a927-7bc60c63b5f0",
+      "gold_cypher": "MATCH (n:Movie)-[r0:receivesAward]->(m0:Award {name: 'Vancouver Film Critics Circle Award for Best Actress'}),(n:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'Pathé'}) WITH DISTINCT n RETURN n.name, n.filming_location",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.97
+    },
+    {
+      "qid": "f360d7b8-7d63-41ef-92ab-15a7caa56fac",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:directedBy]->(m0:Person {name: 'Woody Allen'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:hasGenre]->(m1:Genre {name: 'gangster film'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 808.14
+    },
+    {
+      "qid": "552acbeb-aac8-4877-8812-1acd445f4ed0",
+      "gold_cypher": "MATCH (n:Movie)-[r0:originatesFrom]->(m0:Country {name: 'United States of America'}),(n:Movie)-[r1:producedBy]->(m1:ProductionCompany {name: 'DEJ Productions'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 28.78
+    },
+    {
+      "qid": "2486e4b4-743a-47be-98d4-d5cf77a29f21",
+      "gold_cypher": "CALL { MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre {name: 'road movie'}) RETURN n, m0 as m UNION MATCH (n:Movie)-[r1:receivesAward]->(m1:Award {name: 'Dorian Award for Film of the Year'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.38
+    },
+    {
+      "qid": "8db0f771-0629-4ae8-8357-3d242b651fb2",
+      "gold_cypher": "MATCH (n:Movie)-[r0:producedBy]->(m0:ProductionCompany {name: 'Media Cooperation One'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.99
+    },
+    {
+      "qid": "8b31ab10-9c4f-43e3-8a80-7f7b72afbb50",
+      "gold_cypher": "MATCH (n:Movie)-[r0:directedBy]->(m0:Person),(n:Movie)-[r1:hasCastMember]->(m0:Person) WITH DISTINCT n RETURN n.name ORDER BY n.global_box_office_usd DESC LIMIT 1",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1350.88
+    },
+    {
+      "qid": "ac6f91ed-93a9-47a5-994f-7d3fc9243cb2",
+      "gold_cypher": "MATCH (n:ProductionCompany)<-[r0:producedBy]-(m0:Movie)-[r1:hasGenre]->(m1:Genre {name: 'absurdist fiction'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.11
+    },
+    {
+      "qid": "0bf0d1cc-cd13-4b79-a239-3aa5e1b67b3b",
+      "gold_cypher": "MATCH (n:Movie)-[r0:directedBy]->(m0:Person {name: 'Colin Trevorrow'}),(n:Movie)-[r1:releasedIn]->(m1:Country {name: 'Germany'}) WITH DISTINCT n WHERE n.global_box_office_usd > 1000000000 RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.31
+    },
+    {
+      "qid": "4f58c7d2-088d-4cf9-87fe-a1a863948515",
+      "gold_cypher": "MATCH (n:Movie)-[r0:receivesAward]->(m0:Award {name: 'Gaudí a la millor actriu secundària'}) WITH DISTINCT n RETURN n.name, n.filming_location",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.46
+    },
+    {
+      "qid": "f5dfc6da-9892-4782-8a40-787e1c1dfb8b",
+      "gold_cypher": "MATCH (n:FilmSeries)<-[r0:partOfSeries]-(m0:Movie)-[r1:hasGenre]->(m1:Genre {name: 'war film'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.55
+    },
+    {
+      "qid": "cffc5b55-d3ad-456d-a126-ca81df7b63c8",
+      "gold_cypher": "MATCH (n:Movie)-[r0:hasCastMember]->(m0:Person {name: 'Robert Curtis Brown'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.09
+    },
+    {
+      "qid": "ea1b0522-a2c5-4fbb-97c9-24ac51468922",
+      "gold_cypher": "MATCH (n:Movie)-[r0:directedBy]->(m0:Person)<-[r1:hasCastMember]-(m1:Movie {name: 'Star Trek: First Contact'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.05
+    },
+    {
+      "qid": "ec9b5589-2183-430e-94c6-5fb29e20b8a9",
+      "gold_cypher": "MATCH (n:Movie)-[r0:receivesAward]->(m0:Award {name: 'Academy Award for Best Writing, Adapted Screenplay'}),(n:Movie)-[r1:releasedIn]->(m1:Country {name: 'South Korea'}) WITH DISTINCT n RETURN n.name, n.original_language",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.8
+    },
+    {
+      "qid": "2a244053-2804-40a5-b674-945677109f37",
+      "gold_cypher": "MATCH (n:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'Alien'}) OPTIONAL MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.36
+    },
+    {
+      "qid": "dbafacdb-fd42-4a80-8590-3e073d3db34d",
+      "gold_cypher": "MATCH (n:Movie)-[r1:partOfSeries]->(m1:FilmSeries {name: 'Batman in film'}) OPTIONAL MATCH (n:Movie)-[r0:directedBy]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.57
+    },
+    {
+      "qid": "e5ea95a0-3fee-4dea-971b-e514457dd017",
+      "gold_cypher": "MATCH (n:Award) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 15.92
+    },
+    {
+      "qid": "5af3bdd8-4ab8-4cb5-9e0c-6dfff3268844",
+      "gold_cypher": "MATCH (n:Movie)-[r0:producedBy]->(m0:ProductionCompany {name: 'Media Cooperation One'}) WITH DISTINCT n RETURN n.name, n.global_box_office_usd",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.16
+    },
+    {
+      "qid": "4aeb1185-5b06-422d-a5fe-f0c78553915d",
+      "gold_cypher": "MATCH (n:Person {name: 'Ho Yi'}) WITH DISTINCT n RETURN n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.92
+    },
+    {
+      "qid": "182dd6a8-8a4d-4489-a09b-f44087456e47",
+      "gold_cypher": "MATCH (n:ProductionCompany)<-[r0:producedBy]-(m0:Movie)-[r1:releasedIn]->(m1:Country {name: 'Madagascar'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 0.93
+    },
+    {
+      "qid": "352b46b5-0175-4f9a-81e4-a4bb5619f30e",
+      "gold_cypher": "MATCH (n:Movie)-[r1:hasCastMember]->(m1:Person {name: 'Quentin Tarantino'}) OPTIONAL MATCH (n:Movie)-[r0:writtenBy]->(m0:Person) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.23
+    }
+  ],
+  "nl": {
+    "model-only": [
+      {
+        "qid": "ae4f5d36-ed39-4fbf-9d0b-c690ad900509",
+        "pred_cypher": "MATCH (p:Person)-[:directedBy]->(m:Movie)-[:originatesFrom]->(c:Country) WHERE p.name = 'Yōjirō Takita' RETURN c.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 466.55,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "83960278-ac3e-487c-9b35-de05556bbf50",
+        "pred_cypher": "MATCH (theFighter:Movie {name: \"The Fighter\"})-[:releasedIn]->(country:Country) WITH country MATCH (movie:Movie)-[:originatesFrom]->(country) RETURN movie.name ORDER BY movie.global_box_office_usd DESC LIMIT 1",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 192.01
+      },
+      {
+        "qid": "ebf8f3ae-18a5-466b-8015-b7c7035ff2d0",
+        "pred_cypher": "MATCH (movie:Movie)-[:originatesFrom]->(country:Country {name: \"Belgium\"}) OPTIONAL MATCH (movie)-[:writtenBy]->(writer:Person) RETURN movie.name, count(writer)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 32.65,
+        "rows": 1603,
+        "sample": [
+          {
+            "movie.name": "Should the Wind Drop",
+            "count(writer)": 0
+          },
+          {
+            "movie.name": "L'emmerdeur",
+            "count(writer)": 1
+          },
+          {
+            "movie.name": "Vatersland",
+            "count(writer)": 1
+          }
+        ]
+      },
+      {
+        "qid": "df350dfa-86c3-42b2-b6d1-091fa236a391",
+        "pred_cypher": "MATCH (movie:Movie)-[:hasCastMember]->(person1:Person), (movie)-[:directedBy]->(person2:Person) WHERE person1.name = 'Larry Pine' AND person2.name = 'Tim Robbins' RETURN movie.name, movie.filming_location",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.73
+      },
+      {
+        "qid": "baec6063-e583-406a-929f-55ed823113cd",
+        "pred_cypher": "MATCH (movie1:Movie {name: \"The Long Way Home\"}), (movie2:Movie {name: \"The Father\"}) RETURN ABS(movie1.runtime_minute - movie2.runtime_minute)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 2.21,
+        "rows": 30,
+        "sample": [
+          {
+            "ABS(movie1.runtime_minute - movie2.runtime_minute)": null
+          },
+          {
+            "ABS(movie1.runtime_minute - movie2.runtime_minute)": null
+          },
+          {
+            "ABS(movie1.runtime_minute - movie2.runtime_minute)": null
+          }
+        ]
+      },
+      {
+        "qid": "e1735e49-5bd9-4ef2-9246-0c91497725e3",
+        "pred_cypher": "MATCH (movie:Movie)-[:receivesAward]->(award:Award) WHERE award.name = 'National Society of Film Critics Award for Best Screenplay' RETURN movie.name ORDER BY movie.runtime_minute DESC",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.13
+      },
+      {
+        "qid": "fb6e5787-153f-434e-9968-1efb25307773",
+        "pred_cypher": "MATCH (m:Movie)-[:partOfSeries]->(:FilmSeries) RETURN m.name ORDER BY m.runtime_minute DESC LIMIT 1",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 8.09
+      },
+      {
+        "qid": "66f69766-8154-4e67-8ae7-ddbe7b51b4e1",
+        "pred_cypher": "MATCH (m:Movie) WHERE EXISTS((m)-[:writtenBy]->(:Person {name: \"J. J. Abrams\"})) OR EXISTS((m)-[:partOfSeries]->(:FilmSeries {name: \"Star Wars series\"})) RETURN count(DISTINCT m.name)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 1085.65,
+        "rows": 1,
+        "sample": [
+          {
+            "count(DISTINCT m.name)": 9
+          }
+        ]
+      },
+      {
+        "qid": "b0f9a000-878b-4d7b-b364-bca1c47fe642",
+        "pred_cypher": "MATCH (movie:Movie)-[:partOfSeries]->(filmSeries:FilmSeries) WHERE filmSeries.name = 'The Hobbit trilogy' RETURN movie.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.13
+      },
+      {
+        "qid": "40794d82-f9d3-427c-b385-0318a39ed9ae",
+        "pred_cypher": "MATCH (p1:Person {name: 'Victor Spinetti'}), (p2:Person {name: 'Joan Potau'}) RETURN CASE WHEN p1.date_of_death > p2.date_of_death THEN p1.name WHEN p2.date_of_death > p1.date_of_death THEN p2.name ELSE 'Both passed away at the same time or one or both dates are unknown' END",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.41
+      },
+      {
+        "qid": "1642f0a8-c294-41dc-bf67-c0f82c3ee11b",
+        "pred_cypher": "MATCH (movie:Movie)-[:receivesAward]->(award:Award) WHERE award.name = 'National Society of Film Critics Award for Best Actress' WITH movie MATCH (movie)-[:hasGenre]->(genre:Genre) RETURN movie.name, count(DISTINCT genre.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 53.29
+      },
+      {
+        "qid": "2eed0a89-959c-496f-82f9-cdf75c5e26b6",
+        "pred_cypher": "MATCH (f:FilmSeries) RETURN count(DISTINCT f.name)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 2.53,
+        "rows": 1,
+        "sample": [
+          {
+            "count(DISTINCT f.name)": 592
+          }
+        ]
+      },
+      {
+        "qid": "0843daac-e0a2-41dc-a042-aade78eeface",
+        "pred_cypher": "MATCH (m:Movie)-[:releasedIn]->(c:Country) WHERE m.name = 'The Theory of Everything' RETURN count(c.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 44.18
+      },
+      {
+        "qid": "3a411842-e641-4a38-aad8-2852c4356436",
+        "pred_cypher": "MATCH (movie:Movie) WHERE EXISTS((movie)-[:directedBy]->(:Person {name: \"Peter Jackson\"})) OR EXISTS((movie)-[:partOfSeries]->(:FilmSeries {name: \"The Hobbit trilogy\"})) RETURN movie.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1451.54
+      },
+      {
+        "qid": "f3b7da1d-e7c1-4f9c-ac7e-d46718ed685a",
+        "pred_cypher": "MATCH (movie:Movie)-[:directedBy]->(person:Person), (movie)-[:originatesFrom]->(country:Country) WHERE country.name = 'Austria' RETURN person.name, count(DISTINCT movie)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 6.78,
+        "rows": 774,
+        "sample": [
+          {
+            "person.name": "Paul Verhoeven",
+            "count(DISTINCT movie)": 1
+          },
+          {
+            "person.name": "Paul Martin",
+            "count(DISTINCT movie)": 5
+          },
+          {
+            "person.name": "Walter Bannert",
+            "count(DISTINCT movie)": 2
+          }
+        ]
+      },
+      {
+        "qid": "3742dfc9-a326-47df-a310-a74fb0787eeb",
+        "pred_cypher": "MATCH (movie:Movie)-[:releasedIn]->(country:Country) WHERE country.name = 'Israel' RETURN movie.name ORDER BY movie.runtime_minute DESC",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 1.32,
+        "rows": 85,
+        "sample": [
+          {
+            "movie.name": "The Sun Is Also a Star"
+          },
+          {
+            "movie.name": "Plus Tard"
+          },
+          {
+            "movie.name": "The Secret Life of Pets 2"
+          }
+        ]
+      },
+      {
+        "qid": "31e31b5a-bf54-46f4-87ad-89f7f87dddb0",
+        "pred_cypher": "MATCH (m1:Movie {name: \"Schindler's List\"})-[:directedBy]->(p:Person), (m2:Movie {name: \"Men in Black\"})-[:hasCastMember]->(p:Person) RETURN count(DISTINCT p.name)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 0.76,
+        "rows": 1,
+        "sample": [
+          {
+            "count(DISTINCT p.name)": 1
+          }
+        ]
+      },
+      {
+        "qid": "d2c0e3eb-59de-485e-9fcf-a5020a7ccc4f",
+        "pred_cypher": "MATCH (series:FilmSeries {name: \"The Pink Panther series\"})<-[:partOfSeries]-(movie:Movie)-[:hasGenre]->(genre:Genre) RETURN genre.name, count(movie)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 0.79,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "51b7cc57-6240-4fc0-8721-0657943f7f3b",
+        "pred_cypher": "MATCH (movie:Movie)-[:directedBy]->(person:Person), (movie)-[:hasGenre]->(genre:Genre) WHERE person.name = 'Allie Light' AND genre.name = 'Documentary' RETURN movie.name, movie.global_box_office_usd",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 0.88,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "10ad09e3-206b-4b39-b96c-da89df2b0366",
+        "pred_cypher": "MATCH (movie:Movie)-[:writtenBy]->(person1:Person {name: \"Jim Cash\"}), (movie)-[:writtenBy]->(person2:Person {name: \"Jack Epps, Jr.\"}) RETURN movie.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 519.25
+      },
+      {
+        "qid": "c69fb679-cac0-4ceb-8f1a-c9a92d851f0d",
+        "pred_cypher": "MATCH (p:Person)-[:writtenBy]->(m:Movie), (p)-[:directedBy]->(m) RETURN count(DISTINCT p.gender)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 16.31,
+        "rows": 1,
+        "sample": [
+          {
+            "count(DISTINCT p.gender)": 0
+          }
+        ]
+      },
+      {
+        "qid": "7ec38709-a641-456d-ad75-9c703918a1b5",
+        "pred_cypher": "MATCH (movie:Movie)-[:directedBy]->(director:Person), (movie)-[:hasCastMember]->(actor:Person) WHERE director.name = 'Jan Svěrák' AND actor.name = 'Božidara Turzonovová' RETURN movie.name, movie.runtime_minute",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 685.64
+      },
+      {
+        "qid": "8b31ab10-9c4f-43e3-8a80-7f7b72afbb50",
+        "pred_cypher": "MATCH (movie:Movie)-[:directedBy]->(person:Person), (movie)-[:hasCastMember]->(person) RETURN movie.name ORDER BY movie.global_box_office_usd DESC LIMIT 1",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 267.36
+      },
+      {
+        "qid": "5cc06786-edd4-4ca2-80c9-9cade85c645b",
+        "pred_cypher": "MATCH (f:FilmSeries) RETURN f.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 26.87
+      },
+      {
+        "qid": "e5ea95a0-3fee-4dea-971b-e514457dd017",
+        "pred_cypher": "MATCH (a:Award) RETURN a.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 4.31
+      },
+      {
+        "qid": "b22f3fce-c1c8-4a45-8a90-94358df0415d",
+        "pred_cypher": "MATCH (p1:Person {name: 'Michael France'}), (p2:Person {name: 'Tom Wu'}) RETURN CASE WHEN p1.date_of_birth > p2.date_of_birth THEN p1.name ELSE p2.name END",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.28
+      },
+      {
+        "qid": "ffda78bf-7f61-49f8-8baa-fcf5fa7f22b8",
+        "pred_cypher": "MATCH (m1:Movie {name: 'The Long Way Home'}), (m2:Movie {name: 'The Father'}) RETURN CASE WHEN m1.runtime_minute > m2.runtime_minute THEN m1.name WHEN m2.runtime_minute > m1.runtime_minute THEN m2.name ELSE 'Both movies have the same runtime' END",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 0.99,
+        "rows": 30,
+        "sample": [
+          {
+            "CASE WHEN m1.runtime_minute > m2.runtime_minute THEN m1.name WHEN m2.runtime_minute > m1.runtime_minute THEN m2.name ELSE 'Both movies have the same runtime' END": "Both movies have the same runtime"
+          },
+          {
+            "CASE WHEN m1.runtime_minute > m2.runtime_minute THEN m1.name WHEN m2.runtime_minute > m1.runtime_minute THEN m2.name ELSE 'Both movies have the same runtime' END": "Both movies have the same runtime"
+          },
+          {
+            "CASE WHEN m1.runtime_minute > m2.runtime_minute THEN m1.name WHEN m2.runtime_minute > m1.runtime_minute THEN m2.name ELSE 'Both movies have the same runtime' END": "Both movies have the same runtime"
+          }
+        ]
+      },
+      {
+        "qid": "9e9b301e-5254-429a-8c90-4ac569d366d5",
+        "pred_cypher": "MATCH (movie:Movie)-[:releasedIn]->(country:Country), (movie)-[:producedBy]->(company:ProductionCompany) WHERE country.name = 'Germany' AND company.name = 'El Deseo' RETURN DISTINCT movie.filming_location",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 59.97,
+        "rows": 7,
+        "sample": [
+          {
+            "movie.filming_location": [
+              "Vancouver"
+            ]
+          },
+          {
+            "movie.filming_location": [
+              "Madrid"
+            ]
+          },
+          {
+            "movie.filming_location": null
+          }
+        ]
+      },
+      {
+        "qid": "17aa8c66-c159-4de9-a20d-2b2997461f01",
+        "pred_cypher": "MATCH (movie:Movie)-[:receivesAward]->(award:Award {name: \"César Award for Best Director\"}), (movie)-[:directedBy]->(director:Person) RETURN director.name, director.place_of_birth",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 1.61,
+        "rows": 14,
+        "sample": [
+          {
+            "director.name": "Bertrand Tavernier",
+            "director.place_of_birth": "6th arrondissement of Lyon"
+          },
+          {
+            "director.name": "Patrice Chéreau",
+            "director.place_of_birth": "Lézigné"
+          },
+          {
+            "director.name": "Denys Arcand",
+            "director.place_of_birth": "Deschambault-Grondines"
+          }
+        ]
+      },
+      {
+        "qid": "766dc85c-8239-4cc1-8bb1-cf9096747621",
+        "pred_cypher": "MATCH (p1:Person)-[:writtenBy]->(m:Movie)<-[:writtenBy]-(p2:Person) WHERE p1.name = 'Furio Scarpelli' AND p1 <> p2 RETURN p2.name, count(DISTINCT m.name) AS num_movies_co_written",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 18.91,
+        "rows": 0,
+        "sample": []
+      }
+    ],
+    "direction-corrected": [
+      {
+        "qid": "ae4f5d36-ed39-4fbf-9d0b-c690ad900509",
+        "pred_cypher": "MATCH (p:Person)<-[:directedBy]-(m:Movie)-[:originatesFrom]->(c:Country) WHERE p.name = 'Yōjirō Takita' RETURN c.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 702.09,
+        "rows": 17,
+        "sample": [
+          {
+            "c.name": "Japan"
+          },
+          {
+            "c.name": "Japan"
+          },
+          {
+            "c.name": "Japan"
+          }
+        ]
+      },
+      {
+        "qid": "83960278-ac3e-487c-9b35-de05556bbf50",
+        "pred_cypher": "MATCH (theFighter:Movie {name: \"The Fighter\"})-[:releasedIn]->(country:Country) WITH country MATCH (movie:Movie)-[:originatesFrom]->(country) RETURN movie.name ORDER BY movie.global_box_office_usd DESC LIMIT 1",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 164.26
+      },
+      {
+        "qid": "ebf8f3ae-18a5-466b-8015-b7c7035ff2d0",
+        "pred_cypher": "MATCH (movie:Movie)-[:originatesFrom]->(country:Country {name: \"Belgium\"}) OPTIONAL MATCH (movie)-[:writtenBy]->(writer:Person) RETURN movie.name, count(writer)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 39.14,
+        "rows": 1603,
+        "sample": [
+          {
+            "movie.name": "Should the Wind Drop",
+            "count(writer)": 0
+          },
+          {
+            "movie.name": "L'emmerdeur",
+            "count(writer)": 1
+          },
+          {
+            "movie.name": "Vatersland",
+            "count(writer)": 1
+          }
+        ]
+      },
+      {
+        "qid": "df350dfa-86c3-42b2-b6d1-091fa236a391",
+        "pred_cypher": "MATCH (movie:Movie)-[:hasCastMember]->(person1:Person), (movie)-[:directedBy]->(person2:Person) WHERE person1.name = 'Larry Pine' AND person2.name = 'Tim Robbins' RETURN movie.name, movie.filming_location",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.57
+      },
+      {
+        "qid": "baec6063-e583-406a-929f-55ed823113cd",
+        "pred_cypher": "MATCH (movie1:Movie {name: \"The Long Way Home\"}), (movie2:Movie {name: \"The Father\"}) RETURN ABS(movie1.runtime_minute - movie2.runtime_minute)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 1.39,
+        "rows": 30,
+        "sample": [
+          {
+            "ABS(movie1.runtime_minute - movie2.runtime_minute)": null
+          },
+          {
+            "ABS(movie1.runtime_minute - movie2.runtime_minute)": null
+          },
+          {
+            "ABS(movie1.runtime_minute - movie2.runtime_minute)": null
+          }
+        ]
+      },
+      {
+        "qid": "e1735e49-5bd9-4ef2-9246-0c91497725e3",
+        "pred_cypher": "MATCH (movie:Movie)-[:receivesAward]->(award:Award) WHERE award.name = 'National Society of Film Critics Award for Best Screenplay' RETURN movie.name ORDER BY movie.runtime_minute DESC",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 0.98
+      },
+      {
+        "qid": "fb6e5787-153f-434e-9968-1efb25307773",
+        "pred_cypher": "MATCH (m:Movie)-[:partOfSeries]->(:FilmSeries) RETURN m.name ORDER BY m.runtime_minute DESC LIMIT 1",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 7.89
+      },
+      {
+        "qid": "66f69766-8154-4e67-8ae7-ddbe7b51b4e1",
+        "pred_cypher": "MATCH (m:Movie) WHERE EXISTS((m)-[:writtenBy]->(:Person {name: \"J. J. Abrams\"})) OR EXISTS((m)-[:partOfSeries]->(:FilmSeries {name: \"Star Wars series\"})) RETURN count(DISTINCT m.name)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 1368.89,
+        "rows": 1,
+        "sample": [
+          {
+            "count(DISTINCT m.name)": 9
+          }
+        ]
+      },
+      {
+        "qid": "b0f9a000-878b-4d7b-b364-bca1c47fe642",
+        "pred_cypher": "MATCH (movie:Movie)-[:partOfSeries]->(filmSeries:FilmSeries) WHERE filmSeries.name = 'The Hobbit trilogy' RETURN movie.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.15
+      },
+      {
+        "qid": "40794d82-f9d3-427c-b385-0318a39ed9ae",
+        "pred_cypher": "MATCH (p1:Person {name: 'Victor Spinetti'}), (p2:Person {name: 'Joan Potau'}) RETURN CASE WHEN p1.date_of_death > p2.date_of_death THEN p1.name WHEN p2.date_of_death > p1.date_of_death THEN p2.name ELSE 'Both passed away at the same time or one or both dates are unknown' END",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.15
+      },
+      {
+        "qid": "1642f0a8-c294-41dc-bf67-c0f82c3ee11b",
+        "pred_cypher": "MATCH (movie:Movie)-[:receivesAward]->(award:Award) WHERE award.name = 'National Society of Film Critics Award for Best Actress' WITH movie MATCH (movie)-[:hasGenre]->(genre:Genre) RETURN movie.name, count(DISTINCT genre.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.98
+      },
+      {
+        "qid": "2eed0a89-959c-496f-82f9-cdf75c5e26b6",
+        "pred_cypher": "MATCH (f:FilmSeries) RETURN count(DISTINCT f.name)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 2.55,
+        "rows": 1,
+        "sample": [
+          {
+            "count(DISTINCT f.name)": 592
+          }
+        ]
+      },
+      {
+        "qid": "0843daac-e0a2-41dc-a042-aade78eeface",
+        "pred_cypher": "MATCH (m:Movie)-[:releasedIn]->(c:Country) WHERE m.name = 'The Theory of Everything' RETURN count(c.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 27.83
+      },
+      {
+        "qid": "3a411842-e641-4a38-aad8-2852c4356436",
+        "pred_cypher": "MATCH (movie:Movie) WHERE EXISTS((movie)-[:directedBy]->(:Person {name: \"Peter Jackson\"})) OR EXISTS((movie)-[:partOfSeries]->(:FilmSeries {name: \"The Hobbit trilogy\"})) RETURN movie.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1187.9
+      },
+      {
+        "qid": "f3b7da1d-e7c1-4f9c-ac7e-d46718ed685a",
+        "pred_cypher": "MATCH (movie:Movie)-[:directedBy]->(person:Person), (movie)-[:originatesFrom]->(country:Country) WHERE country.name = 'Austria' RETURN person.name, count(DISTINCT movie)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 6.56,
+        "rows": 774,
+        "sample": [
+          {
+            "person.name": "Paul Verhoeven",
+            "count(DISTINCT movie)": 1
+          },
+          {
+            "person.name": "Paul Martin",
+            "count(DISTINCT movie)": 5
+          },
+          {
+            "person.name": "Walter Bannert",
+            "count(DISTINCT movie)": 2
+          }
+        ]
+      },
+      {
+        "qid": "3742dfc9-a326-47df-a310-a74fb0787eeb",
+        "pred_cypher": "MATCH (movie:Movie)-[:releasedIn]->(country:Country) WHERE country.name = 'Israel' RETURN movie.name ORDER BY movie.runtime_minute DESC",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 1.41,
+        "rows": 85,
+        "sample": [
+          {
+            "movie.name": "The Sun Is Also a Star"
+          },
+          {
+            "movie.name": "Plus Tard"
+          },
+          {
+            "movie.name": "The Secret Life of Pets 2"
+          }
+        ]
+      },
+      {
+        "qid": "31e31b5a-bf54-46f4-87ad-89f7f87dddb0",
+        "pred_cypher": "MATCH (m1:Movie {name: \"Schindler's List\"})-[:directedBy]->(p:Person), (m2:Movie {name: \"Men in Black\"})-[:hasCastMember]->(p:Person) RETURN count(DISTINCT p.name)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 1.21,
+        "rows": 1,
+        "sample": [
+          {
+            "count(DISTINCT p.name)": 1
+          }
+        ]
+      },
+      {
+        "qid": "d2c0e3eb-59de-485e-9fcf-a5020a7ccc4f",
+        "pred_cypher": "MATCH (series:FilmSeries {name: \"The Pink Panther series\"})<-[:partOfSeries]-(movie:Movie)-[:hasGenre]->(genre:Genre) RETURN genre.name, count(movie)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 0.89,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "51b7cc57-6240-4fc0-8721-0657943f7f3b",
+        "pred_cypher": "MATCH (movie:Movie)-[:directedBy]->(person:Person), (movie)-[:hasGenre]->(genre:Genre) WHERE person.name = 'Allie Light' AND genre.name = 'Documentary' RETURN movie.name, movie.global_box_office_usd",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 0.88,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "10ad09e3-206b-4b39-b96c-da89df2b0366",
+        "pred_cypher": "MATCH (movie:Movie)-[:writtenBy]->(person1:Person {name: \"Jim Cash\"}), (movie)-[:writtenBy]->(person2:Person {name: \"Jack Epps, Jr.\"}) RETURN movie.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 538.28
+      },
+      {
+        "qid": "c69fb679-cac0-4ceb-8f1a-c9a92d851f0d",
+        "pred_cypher": "MATCH (p:Person)<-[:writtenBy]-(m:Movie), (p)<-[:directedBy]-(m) RETURN count(DISTINCT p.gender)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 154.37
+      },
+      {
+        "qid": "7ec38709-a641-456d-ad75-9c703918a1b5",
+        "pred_cypher": "MATCH (movie:Movie)-[:directedBy]->(director:Person), (movie)-[:hasCastMember]->(actor:Person) WHERE director.name = 'Jan Svěrák' AND actor.name = 'Božidara Turzonovová' RETURN movie.name, movie.runtime_minute",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 669.37
+      },
+      {
+        "qid": "8b31ab10-9c4f-43e3-8a80-7f7b72afbb50",
+        "pred_cypher": "MATCH (movie:Movie)-[:directedBy]->(person:Person), (movie)-[:hasCastMember]->(person) RETURN movie.name ORDER BY movie.global_box_office_usd DESC LIMIT 1",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 237.19
+      },
+      {
+        "qid": "5cc06786-edd4-4ca2-80c9-9cade85c645b",
+        "pred_cypher": "MATCH (f:FilmSeries) RETURN f.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2.46
+      },
+      {
+        "qid": "e5ea95a0-3fee-4dea-971b-e514457dd017",
+        "pred_cypher": "MATCH (a:Award) RETURN a.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 4.51
+      },
+      {
+        "qid": "b22f3fce-c1c8-4a45-8a90-94358df0415d",
+        "pred_cypher": "MATCH (p1:Person {name: 'Michael France'}), (p2:Person {name: 'Tom Wu'}) RETURN CASE WHEN p1.date_of_birth > p2.date_of_birth THEN p1.name ELSE p2.name END",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.26
+      },
+      {
+        "qid": "ffda78bf-7f61-49f8-8baa-fcf5fa7f22b8",
+        "pred_cypher": "MATCH (m1:Movie {name: 'The Long Way Home'}), (m2:Movie {name: 'The Father'}) RETURN CASE WHEN m1.runtime_minute > m2.runtime_minute THEN m1.name WHEN m2.runtime_minute > m1.runtime_minute THEN m2.name ELSE 'Both movies have the same runtime' END",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 1.32,
+        "rows": 30,
+        "sample": [
+          {
+            "CASE WHEN m1.runtime_minute > m2.runtime_minute THEN m1.name WHEN m2.runtime_minute > m1.runtime_minute THEN m2.name ELSE 'Both movies have the same runtime' END": "Both movies have the same runtime"
+          },
+          {
+            "CASE WHEN m1.runtime_minute > m2.runtime_minute THEN m1.name WHEN m2.runtime_minute > m1.runtime_minute THEN m2.name ELSE 'Both movies have the same runtime' END": "Both movies have the same runtime"
+          },
+          {
+            "CASE WHEN m1.runtime_minute > m2.runtime_minute THEN m1.name WHEN m2.runtime_minute > m1.runtime_minute THEN m2.name ELSE 'Both movies have the same runtime' END": "Both movies have the same runtime"
+          }
+        ]
+      },
+      {
+        "qid": "9e9b301e-5254-429a-8c90-4ac569d366d5",
+        "pred_cypher": "MATCH (movie:Movie)-[:releasedIn]->(country:Country), (movie)-[:producedBy]->(company:ProductionCompany) WHERE country.name = 'Germany' AND company.name = 'El Deseo' RETURN DISTINCT movie.filming_location",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 46.82,
+        "rows": 7,
+        "sample": [
+          {
+            "movie.filming_location": [
+              "Vancouver"
+            ]
+          },
+          {
+            "movie.filming_location": [
+              "Madrid"
+            ]
+          },
+          {
+            "movie.filming_location": null
+          }
+        ]
+      },
+      {
+        "qid": "17aa8c66-c159-4de9-a20d-2b2997461f01",
+        "pred_cypher": "MATCH (movie:Movie)-[:receivesAward]->(award:Award {name: \"César Award for Best Director\"}), (movie)-[:directedBy]->(director:Person) RETURN director.name, director.place_of_birth",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 1.36,
+        "rows": 14,
+        "sample": [
+          {
+            "director.name": "Bertrand Tavernier",
+            "director.place_of_birth": "6th arrondissement of Lyon"
+          },
+          {
+            "director.name": "Patrice Chéreau",
+            "director.place_of_birth": "Lézigné"
+          },
+          {
+            "director.name": "Denys Arcand",
+            "director.place_of_birth": "Deschambault-Grondines"
+          }
+        ]
+      },
+      {
+        "qid": "766dc85c-8239-4cc1-8bb1-cf9096747621",
+        "pred_cypher": "MATCH (p1:Person)<-[:writtenBy]-(m:Movie)-[:writtenBy]->(p2:Person) WHERE p1.name = 'Furio Scarpelli' AND p1 <> p2 RETURN p2.name, count(DISTINCT m.name) AS num_movies_co_written",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 3.13
+      }
+    ],
+    "pipeline": [
+      {
+        "qid": "ae4f5d36-ed39-4fbf-9d0b-c690ad900509",
+        "pred_cypher": "MATCH (p:Person)<-[:directedBy]-(m:Movie)-[:originatesFrom]->(c:Country) WHERE p.name = 'Yōjirō Takita' RETURN DISTINCT c.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.06
+      },
+      {
+        "qid": "83960278-ac3e-487c-9b35-de05556bbf50",
+        "pred_cypher": "MATCH (theFighter:Movie {name: \"The Fighter\"})-[:releasedIn]->(country:Country) WITH country MATCH (movie:Movie)-[:releasedIn]->(country) RETURN movie.name ORDER BY movie.global_box_office_usd DESC LIMIT 1",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 134.16
+      },
+      {
+        "qid": "ebf8f3ae-18a5-466b-8015-b7c7035ff2d0",
+        "pred_cypher": "MATCH (movie:Movie)-[:originatesFrom]->(country:Country {name: 'Belgium'}) OPTIONAL MATCH (movie)-[:writtenBy]->(writer:Person) RETURN movie.name, count(writer)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 32.3,
+        "rows": 1603,
+        "sample": [
+          {
+            "movie.name": "Should the Wind Drop",
+            "count(writer)": 0
+          },
+          {
+            "movie.name": "L'emmerdeur",
+            "count(writer)": 1
+          },
+          {
+            "movie.name": "Vatersland",
+            "count(writer)": 1
+          }
+        ]
+      },
+      {
+        "qid": "df350dfa-86c3-42b2-b6d1-091fa236a391",
+        "pred_cypher": "MATCH (p1:Person {name: 'Larry Pine'})<-[:hasCastMember]-(m:Movie)-[:directedBy]->(p2:Person {name: 'Tim Robbins'}) RETURN m.name, m.filming_location",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.34
+      },
+      {
+        "qid": "baec6063-e583-406a-929f-55ed823113cd",
+        "pred_cypher": "MATCH (m1:Movie {name: 'The Long Way Home'}), (m2:Movie {name: 'The Father'}) RETURN abs(m1.runtime_minute - m2.runtime_minute)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 0.85,
+        "rows": 30,
+        "sample": [
+          {
+            "abs(m1.runtime_minute - m2.runtime_minute)": null
+          },
+          {
+            "abs(m1.runtime_minute - m2.runtime_minute)": null
+          },
+          {
+            "abs(m1.runtime_minute - m2.runtime_minute)": null
+          }
+        ]
+      },
+      {
+        "qid": "e1735e49-5bd9-4ef2-9246-0c91497725e3",
+        "pred_cypher": "MATCH (movie:Movie)-[:receivesAward]->(award:Award) WHERE award.name = 'National Society of Film Critics Award for Best Screenplay' RETURN movie.name ORDER BY movie.runtime_minute DESC",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 0.69
+      },
+      {
+        "qid": "fb6e5787-153f-434e-9968-1efb25307773",
+        "pred_cypher": "MATCH (movie:Movie)-[:partOfSeries]->(:FilmSeries) RETURN movie.name ORDER BY movie.runtime_minute DESC LIMIT 1",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.47
+      },
+      {
+        "qid": "66f69766-8154-4e67-8ae7-ddbe7b51b4e1",
+        "pred_cypher": "MATCH (m:Movie) WHERE EXISTS((m)-[:writtenBy]->(:Person {name: 'J. J. Abrams'})) OR EXISTS((m)-[:partOfSeries]->(:FilmSeries {name: 'Star Wars'})) RETURN count(DISTINCT m.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 926.02
+      },
+      {
+        "qid": "b0f9a000-878b-4d7b-b364-bca1c47fe642",
+        "pred_cypher": "MATCH (m:Movie)-[:partOfSeries]->(fs:FilmSeries) WHERE fs.name = 'The Hobbit trilogy' RETURN m.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 0.9
+      },
+      {
+        "qid": "40794d82-f9d3-427c-b385-0318a39ed9ae",
+        "pred_cypher": "MATCH (p1:Person {name: 'Victor Spinetti'}), (p2:Person {name: 'Joan Potau'}) RETURN CASE WHEN p1.date_of_death > p2.date_of_death THEN p1.name WHEN p2.date_of_death > p1.date_of_death THEN p2.name ELSE 'Both passed away at the same time or one or both dates are unknown' END",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 0.78
+      },
+      {
+        "qid": "1642f0a8-c294-41dc-bf67-c0f82c3ee11b",
+        "pred_cypher": "MATCH (movie:Movie)-[:receivesAward]->(award:Award) WHERE award.name = 'National Society of Film Critics Award for Best Actress' RETURN movie.name, size(DISTINCT [(movie)-[:hasGenre]->(genre:Genre) | genre])",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 4.05
+      },
+      {
+        "qid": "2eed0a89-959c-496f-82f9-cdf75c5e26b6",
+        "pred_cypher": "MATCH (fs:FilmSeries) RETURN count(DISTINCT fs.name)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 1.73,
+        "rows": 1,
+        "sample": [
+          {
+            "count(DISTINCT fs.name)": 592
+          }
+        ]
+      },
+      {
+        "qid": "0843daac-e0a2-41dc-a042-aade78eeface",
+        "pred_cypher": "MATCH (m:Movie)-[:releasedIn]->(c:Country) WHERE m.name = 'The Theory of Everything' RETURN count(DISTINCT c.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 35.37
+      },
+      {
+        "qid": "3a411842-e641-4a38-aad8-2852c4356436",
+        "pred_cypher": "MATCH (movie:Movie) WHERE EXISTS { (movie)-[:directedBy]->(:Person {name: \"Peter Jackson\"}) } OR EXISTS { (movie)-[:partOfSeries]->(:FilmSeries {name: \"The Hobbit trilogy\"}) } RETURN movie.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2790.58
+      },
+      {
+        "qid": "f3b7da1d-e7c1-4f9c-ac7e-d46718ed685a",
+        "pred_cypher": "MATCH (movie:Movie)-[:directedBy]->(person:Person), (movie)-[:originatesFrom]->(country:Country) WHERE country.name = 'Austria' RETURN person.name, count(DISTINCT movie)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 6.51,
+        "rows": 774,
+        "sample": [
+          {
+            "person.name": "Paul Verhoeven",
+            "count(DISTINCT movie)": 1
+          },
+          {
+            "person.name": "Paul Martin",
+            "count(DISTINCT movie)": 5
+          },
+          {
+            "person.name": "Walter Bannert",
+            "count(DISTINCT movie)": 2
+          }
+        ]
+      },
+      {
+        "qid": "3742dfc9-a326-47df-a310-a74fb0787eeb",
+        "pred_cypher": "MATCH (movie:Movie)-[:releasedIn]->(country:Country) WHERE country.name = 'Israel' RETURN movie.name ORDER BY movie.runtime_minute DESC",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 1.02,
+        "rows": 85,
+        "sample": [
+          {
+            "movie.name": "The Sun Is Also a Star"
+          },
+          {
+            "movie.name": "Plus Tard"
+          },
+          {
+            "movie.name": "The Secret Life of Pets 2"
+          }
+        ]
+      },
+      {
+        "qid": "31e31b5a-bf54-46f4-87ad-89f7f87dddb0",
+        "pred_cypher": "MATCH (m1:Movie {name: \"Schindler's List\"})-[:directedBy]->(p:Person), (m2:Movie {name: \"Men in Black\"})-[:hasCastMember]->(p2:Person) RETURN count(DISTINCT p) + count(DISTINCT p2)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 32.93,
+        "rows": 1,
+        "sample": [
+          {
+            "count(DISTINCT p) + count(DISTINCT p2)": 40
+          }
+        ]
+      },
+      {
+        "qid": "d2c0e3eb-59de-485e-9fcf-a5020a7ccc4f",
+        "pred_cypher": "MATCH (series:FilmSeries {name: 'The Pink Panther'})<-[:partOfSeries]-(movie:Movie)-[:hasGenre]->(genre:Genre) RETURN genre.name, count(movie)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 0.81
+      },
+      {
+        "qid": "51b7cc57-6240-4fc0-8721-0657943f7f3b",
+        "pred_cypher": "MATCH (movie:Movie)-[:directedBy]->(person:Person), (movie)-[:hasGenre]->(genre:Genre) WHERE person.name = 'Allie Light' AND genre.name = 'documentary' RETURN movie.name, movie.global_box_office_usd",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 1.43,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "10ad09e3-206b-4b39-b96c-da89df2b0366",
+        "pred_cypher": "MATCH (p1:Person {name: 'Jim Cash'})<-[:writtenBy]-(m:Movie)-[:writtenBy]->(p2:Person {name: 'Jack Epps, Jr.'}) RETURN m.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 417.28
+      },
+      {
+        "qid": "c69fb679-cac0-4ceb-8f1a-c9a92d851f0d",
+        "pred_cypher": "MATCH (p:Person)<-[:writtenBy]-(m:Movie), (p)<-[:directedBy]-(m) RETURN count(DISTINCT p.gender)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 127.36
+      },
+      {
+        "qid": "7ec38709-a641-456d-ad75-9c703918a1b5",
+        "pred_cypher": "MATCH (p1:Person {name: \"Jan Svěrák\"})<-[:directedBy]-(m:Movie)-[:hasCastMember]->(p2:Person {name: \"Božidara Turzonovová\"}) RETURN m.name, m.runtime_minute",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.35
+      },
+      {
+        "qid": "8b31ab10-9c4f-43e3-8a80-7f7b72afbb50",
+        "pred_cypher": "MATCH (movie:Movie)-[:directedBy]->(person:Person), (movie)-[:hasCastMember]->(person) RETURN movie.name ORDER BY movie.global_box_office_usd DESC LIMIT 1",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 179.44
+      },
+      {
+        "qid": "5cc06786-edd4-4ca2-80c9-9cade85c645b",
+        "pred_cypher": "MATCH (f:FilmSeries) RETURN DISTINCT f.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 3.2,
+        "rows": 592,
+        "sample": [
+          {
+            "f.name": "I Spit on Your Grave"
+          },
+          {
+            "f.name": "Debbie Does Dallas"
+          },
+          {
+            "f.name": "Pornstar Athletics"
+          }
+        ]
+      },
+      {
+        "qid": "e5ea95a0-3fee-4dea-971b-e514457dd017",
+        "pred_cypher": "MATCH (a:Award) RETURN DISTINCT a.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 6.33,
+        "rows": 1580,
+        "sample": [
+          {
+            "a.name": "Orpheus Award"
+          },
+          {
+            "a.name": "European Film Award for Innovative Storytelling"
+          },
+          {
+            "a.name": "Golden Globe Award for Best Motion Picture – Drama"
+          }
+        ]
+      },
+      {
+        "qid": "b22f3fce-c1c8-4a45-8a90-94358df0415d",
+        "pred_cypher": "MATCH (p1:Person {name: 'Michael France'}), (p2:Person {name: 'Tom Wu'}) RETURN CASE WHEN p1.date_of_birth > p2.date_of_birth THEN p1.name ELSE p2.name END",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 0.68
+      },
+      {
+        "qid": "ffda78bf-7f61-49f8-8baa-fcf5fa7f22b8",
+        "pred_cypher": "MATCH (m1:Movie {name: 'The Long Way Home'}), (m2:Movie {name: 'The Father'}) RETURN CASE WHEN m1.runtime_minute > m2.runtime_minute THEN m1.name ELSE m2.name END",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 0.76
+      },
+      {
+        "qid": "9e9b301e-5254-429a-8c90-4ac569d366d5",
+        "pred_cypher": "MATCH (m:Movie)-[:releasedIn]->(c:Country), (m)-[:producedBy]->(pc:ProductionCompany) WHERE c.name = 'Germany' AND pc.name = 'El Deseo' RETURN DISTINCT m.filming_location",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 40.93,
+        "rows": 7,
+        "sample": [
+          {
+            "m.filming_location": [
+              "Vancouver"
+            ]
+          },
+          {
+            "m.filming_location": [
+              "Madrid"
+            ]
+          },
+          {
+            "m.filming_location": null
+          }
+        ]
+      },
+      {
+        "qid": "17aa8c66-c159-4de9-a20d-2b2997461f01",
+        "pred_cypher": "MATCH (movie:Movie)-[:receivesAward]->(award:Award {name: 'César Award for Best Director'}) WITH movie MATCH (movie)-[:directedBy]->(director:Person) RETURN director.name, director.place_of_birth",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 1.11,
+        "rows": 14,
+        "sample": [
+          {
+            "director.name": "Bertrand Tavernier",
+            "director.place_of_birth": "6th arrondissement of Lyon"
+          },
+          {
+            "director.name": "Patrice Chéreau",
+            "director.place_of_birth": "Lézigné"
+          },
+          {
+            "director.name": "Denys Arcand",
+            "director.place_of_birth": "Deschambault-Grondines"
+          }
+        ]
+      },
+      {
+        "qid": "766dc85c-8239-4cc1-8bb1-cf9096747621",
+        "pred_cypher": "MATCH (p1:Person)<-[:writtenBy]-(m:Movie)-[:writtenBy]->(p2:Person) WHERE p1.name = 'Furio Scarpelli' AND p1 <> p2 RETURN p2.name, count(DISTINCT m.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 1.79
+      }
+    ]
+  },
+  "gql_core_front_end": "0.2.0a4"
+}

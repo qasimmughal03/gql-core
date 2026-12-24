@@ -90,6 +90,8 @@ def _is_pipeline_query(query: Query) -> bool:
                 for node in pat.nodes:
                     if len(node.labels) > 1:
                         return True
+                    if any(v is not None and not isinstance(v, (str, int, float)) for _, v in node.filters):
+                        return True  # an expression, which the planner would compare unevaluated
                 for rel in pat.rels:
                     if rel.filters:
                         return True
@@ -111,7 +113,9 @@ def _is_pipeline_query(query: Query) -> bool:
                     return True
                 if not isinstance(cl.where, Comparison):
                     return True
-                if isinstance(cl.where.rhs, Ref) or hasattr(cl.where.rhs, "var"):
+                # The planner compares the stored value with rhs as it stands, so rhs must be a
+                # plain literal. An unevaluated date('…') or toLower(…) would match nothing.
+                if cl.where.rhs is not None and not isinstance(cl.where.rhs, (str, int, float)):
                     return True
             if any(getattr(p, "path_var", None) for p in cl.patterns):
                 return True

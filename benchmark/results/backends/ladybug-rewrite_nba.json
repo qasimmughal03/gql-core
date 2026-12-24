@@ -1,0 +1,3198 @@
+{
+  "backend": "ladybug+rewrite",
+  "backend_version": "0.24.1",
+  "graph": "nba",
+  "load_seconds": 3.41,
+  "load_stats": {
+    "properties_not_in_schema": 0,
+    "relations_with_undeclared_endpoints": 0
+  },
+  "counts": {
+    "nodes": 4327,
+    "edges": 18991
+  },
+  "expected_counts": {
+    "nodes": 4327,
+    "edges": 18991
+  },
+  "rss_delta_mb": 107.4,
+  "peak_working_set_mb": 185.2,
+  "on_disk_mb": 6.1,
+  "gold": [
+    {
+      "qid": "2d5f1e6f-ae3c-4e71-8fbe-e05f69294e46",
+      "gold_cypher": "CALL { MATCH (n:Player)-[r0:playsFor]->(m0:Team {name: 'Sacramento Kings'}) RETURN n, m0 as m UNION MATCH (n:Player)-[r1:playsFor]->(m1:Team {name: 'Chicago Bulls'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Player) WHERE EXISTS { MATCH (n:Player)-[r0:playsFor]->(m0:Team {name: 'Sacramento Kings'}) } OR EXISTS { MATCH (n:Player)-[r1:playsFor]->(m1:Team {name: 'Chicago Bulls'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 31.5
+    },
+    {
+      "qid": "3f28fa8b-8b37-46ad-ab48-d4e573500312",
+      "gold_cypher": "CALL { MATCH (n:Player)-[r0:playsPosition]->(m0:Position {name: 'shooting guard'}) RETURN n, m0 as m UNION MATCH (n:Player)-[r1:playsPosition]->(m1:Position {name: 'swingman'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Player) WHERE EXISTS { MATCH (n:Player)-[r0:playsPosition]->(m0:Position {name: 'shooting guard'}) } OR EXISTS { MATCH (n:Player)-[r1:playsPosition]->(m1:Position {name: 'swingman'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.16
+    },
+    {
+      "qid": "0174ba44-5756-4cfd-9ff3-103a4b131721",
+      "gold_cypher": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player)-[r1:receivesAward]->(m1:Award {name: 'ACB Most Valuable Player Award'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.39
+    },
+    {
+      "qid": "8c2683f2-d6ec-491d-8200-d1019ce7afb2",
+      "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player {name: 'Robert Reid'}) WHERE r0.start_year <= 1983 AND (r0.end_year >= 1983 OR r0.end_year IS NULL) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 18.02
+    },
+    {
+      "qid": "829e543d-503e-45a1-aa9a-8a14ae871d47",
+      "gold_cypher": "CALL { MATCH (n:Award)<-[r0:receivesAward]-(m0:Player {name: 'Wilt Chamberlain'}) RETURN n, m0 as m UNION MATCH (n:Award)<-[r1:receivesAward]-(m1:Player {name: 'Bob Lanier'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Award) WHERE EXISTS { MATCH (n:Award)<-[r0:receivesAward]-(m0:Player {name: 'Wilt Chamberlain'}) } OR EXISTS { MATCH (n:Award)<-[r1:receivesAward]-(m1:Player {name: 'Bob Lanier'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.4
+    },
+    {
+      "qid": "e26821b6-6a22-4d03-8f13-5461db203d7c",
+      "gold_cypher": "MATCH (n:Conference) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.12
+    },
+    {
+      "qid": "0834680e-22f8-4e23-84e8-7807640928ab",
+      "gold_cypher": "CALL { MATCH (n:Team)-[r0:partOfDivision]->(m0:Division {name: 'Southwest Division'}) RETURN n, m0 as m UNION MATCH (n:Team)<-[r1:draftedBy]-(m1:Player {name: 'Lucious Harris'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Team) WHERE EXISTS { MATCH (n:Team)-[r0:partOfDivision]->(m0:Division {name: 'Southwest Division'}) } OR EXISTS { MATCH (n:Team)<-[r1:draftedBy]-(m1:Player {name: 'Lucious Harris'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.15
+    },
+    {
+      "qid": "5d04cdc7-8f1b-4d57-b469-d601bdc9806a",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsFor]->(m0:Team)-[r1:partOfDivision]->(m1:Division {name: 'Central Division'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 24.97
+    },
+    {
+      "qid": "bbbf9f6d-0ccd-4e42-8b6b-20d2af3addd2",
+      "gold_cypher": "MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue {name: 'Chicago Coliseum'}),(n:Team)-[r1:hasHomeVenue]->(m1:Venue {name: 'International Amphitheatre'}) WITH DISTINCT n RETURN n.name, n.head_coach",
+      "sent": "MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue {name: 'Chicago Coliseum'}),(n:Team)-[r1:hasHomeVenue]->(m1:Venue {name: 'International Amphitheatre'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name, n.head_coach",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 22.59
+    },
+    {
+      "qid": "1f022688-7b01-4c44-a38f-96efdb8a25a5",
+      "gold_cypher": "CALL { MATCH (n:Position)<-[r0:playsPosition]-(m0:Player {name: 'Buddy Hield'}) RETURN n, m0 as m UNION MATCH (n:Position)<-[r1:playsPosition]-(m1:Player {name: 'John Laskowski'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Position) WHERE EXISTS { MATCH (n:Position)<-[r0:playsPosition]-(m0:Player {name: 'Buddy Hield'}) } OR EXISTS { MATCH (n:Position)<-[r1:playsPosition]-(m1:Player {name: 'John Laskowski'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.55
+    },
+    {
+      "qid": "590f51a4-1dae-412d-974b-d4113c8c20c3",
+      "gold_cypher": "MATCH (n:Player)-[r1:receivesAward]->(m1:Award {name: 'ACB Most Valuable Player Award'}) OPTIONAL MATCH (n:Player)-[r0:playsPosition]->(m0:Position) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.93
+    },
+    {
+      "qid": "7f7a952a-81e4-4c6a-b454-d8b53911f991",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Player)-[r1:playsFor]->(m1:Team {name: 'Detroit Pistons'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.7
+    },
+    {
+      "qid": "4a506094-e930-4c8f-be3e-a72b0d8b280b",
+      "gold_cypher": "MATCH (n:Division)<-[r0:partOfDivision]-(m0:Team)<-[r1:playsFor]-(m1:Player {name: 'Howard Eisley'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.47
+    },
+    {
+      "qid": "5715c139-758a-48e4-af9f-dcebb56721d7",
+      "gold_cypher": "MATCH (n:Team)-[r1:partOfDivision]->(m1:Division {name: 'Northwest Division'}) OPTIONAL MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 15.64
+    },
+    {
+      "qid": "dc90d247-c0f6-4411-904a-33c6da3058ce",
+      "gold_cypher": "MATCH (n:Player)-[r0:draftedBy]->(m0:Team)<-[r1:draftedBy]-(m1:Player {name: 'James Ray'}) WITH DISTINCT n RETURN n.name ORDER BY n.date_of_birth DESC",
+      "sent": "MATCH (n:Player)-[r0:draftedBy]->(m0:Team)<-[r1:draftedBy]-(m1:Player {name: 'James Ray'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name ORDER BY n.date_of_birth DESC",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "mismatch",
+      "execution_accuracy": 0.0,
+      "latency_ms": 13.39,
+      "rows": 72,
+      "sample": [
+        {
+          "n.name": "Jamal Murray"
+        },
+        {
+          "n.name": "Malik Beasley"
+        },
+        {
+          "n.name": "Donovan Mitchell"
+        }
+      ],
+      "tie_diagnosis": "tie_equivalent"
+    },
+    {
+      "qid": "c7ccd057-43f3-482b-b78a-a176f92d9e16",
+      "gold_cypher": "MATCH (n:Player)-[r0:draftedBy]->(m0:Team {name: 'Miami Heat'}) WITH DISTINCT n RETURN n.name ORDER BY n.date_of_birth ASC LIMIT 1",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.62
+    },
+    {
+      "qid": "eec765d7-ebd3-4828-8041-e698f81a9bab",
+      "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player {name: 'Walt Hazzard'}) WITH DISTINCT n WHERE NOT 'Joe Lacob' IN n.owners RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 17.9
+    },
+    {
+      "qid": "1e60e349-2eb1-4da0-950b-2e0a5cf0f4d3",
+      "gold_cypher": "MATCH (n:Team)-[r0:partOfDivision]->(m0:Division)-[r1:partOfConference]->(m1:Conference {name: 'Western Conference'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.02
+    },
+    {
+      "qid": "c1d20c6f-ee69-4307-ae76-d720a4fc27cb",
+      "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player)-[r1:draftedBy]->(m1:Team {name: 'San Antonio Spurs'}) WITH DISTINCT n RETURN min(n.inception_year)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 18.68
+    },
+    {
+      "qid": "e8ec051a-c81d-4675-96bf-2fde120a3078",
+      "gold_cypher": "MATCH (n:Player)-[r0:draftedBy]->(m0:Team {name: 'New York Knicks'}) WITH DISTINCT n RETURN n.name ORDER BY n.date_of_birth ASC",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.26
+    },
+    {
+      "qid": "f0052196-f3fa-4178-8063-2a5196717aa7",
+      "gold_cypher": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player)-[r1:playsFor]->(m1:Team {name: 'Portland Trail Blazers'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.35
+    },
+    {
+      "qid": "d6badaed-4add-4b95-a078-68bf10f3541f",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Player)-[r1:playsPosition]->(m1:Position {name: 'swingman'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.33
+    },
+    {
+      "qid": "048c39e7-9056-42b3-931a-d7016ed96490",
+      "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player)-[r1:draftedBy]->(m1:Team {name: 'Utah Jazz'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 18.61
+    },
+    {
+      "qid": "9e194653-50e4-4ca2-8721-9b8a874679e3",
+      "gold_cypher": "MATCH (n:Award)<-[r1:receivesAward]-(m1:Player {name: 'Russell Westbrook'}) OPTIONAL MATCH (n:Award)<-[r0:receivesAward]-(m0:Player) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.42
+    },
+    {
+      "qid": "58d1ad18-29ef-45bb-ad70-faf82dc5ac18",
+      "gold_cypher": "MATCH (n:Team)-[r0:partOfDivision]->(m0:Division {name: 'Southeast Division'}) WITH DISTINCT n RETURN n.name, n.head_coach",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.47
+    },
+    {
+      "qid": "be667a90-0313-4806-a6ca-e7d1d69e5303",
+      "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player {name: 'Herm Gilliam'}),(n:Team)<-[r1:playsFor]-(m1:Player {name: 'Scoot Henderson'}) WITH DISTINCT n RETURN n.name, n.owners",
+      "sent": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player {name: 'Herm Gilliam'}),(n:Team)<-[r1:playsFor]-(m1:Player {name: 'Scoot Henderson'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name, n.owners",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.93
+    },
+    {
+      "qid": "777d9ce9-a708-4eca-b669-526f54523d2f",
+      "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player)-[r1:receivesAward]->(m1:Award {name: 'Champion des champions français de L\\'Équipe'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 17.29
+    },
+    {
+      "qid": "61ff55fc-962f-42fb-8ddd-66791d0f75c8",
+      "gold_cypher": "CALL { MATCH (n:Team)-[r0:partOfDivision]->(m0:Division {name: 'Atlantic Division'}) RETURN n, m0 as m UNION MATCH (n:Team)<-[r1:playsFor]-(m1:Player {name: 'Jim McMillian'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Team) WHERE EXISTS { MATCH (n:Team)-[r0:partOfDivision]->(m0:Division {name: 'Atlantic Division'}) } OR EXISTS { MATCH (n:Team)<-[r1:playsFor]-(m1:Player {name: 'Jim McMillian'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.52
+    },
+    {
+      "qid": "3c61a785-dd4f-4246-8c10-937e21f19b72",
+      "gold_cypher": "MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue {name: 'Toyota Coliseum'}) WITH DISTINCT n RETURN n.name, n.owners",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.35
+    },
+    {
+      "qid": "8a980812-f705-434c-8917-990558916d43",
+      "gold_cypher": "MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue {name: 'Ball Arena'}) WHERE r0.start_year IS NOT NULL AND r0.end_year IS NULL WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.12
+    },
+    {
+      "qid": "da76e12b-4f31-496b-8575-4a4ed8c1d1f6",
+      "gold_cypher": "MATCH (n:Player)-[r1:draftedBy]->(m1:Team {name: 'Indiana Pacers'}) OPTIONAL MATCH (n:Player)-[r0:playsPosition]->(m0:Position) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 20.79
+    },
+    {
+      "qid": "169efd3d-5147-4a6e-98c3-826eef355b3a",
+      "gold_cypher": "MATCH (n:Player)-[r0:receivesAward]->(m0:Award)<-[r1:receivesAward]-(m1:Player {name: 'Buddy Hield'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "sent": "MATCH (n:Player)-[r0:receivesAward]->(m0:Award)<-[r1:receivesAward]-(m1:Player {name: 'Buddy Hield'}) WHERE id(r0) <> id(r1) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.49
+    },
+    {
+      "qid": "f1a0ab55-fdf4-4d8c-b5ef-ab2395fa4504",
+      "gold_cypher": "MATCH (n:Player {name: 'Jim Burns'}), (m0:Player {name: 'Jean Prioleau'}) RETURN CASE WHEN n.date_of_birth > m0.date_of_birth THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 23.24
+    },
+    {
+      "qid": "047e97cb-44fb-4148-b36e-c539e0340d16",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Player)-[r1:playsPosition]->(m1:Position {name: 'small forward'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.31
+    },
+    {
+      "qid": "93830abd-079d-43de-b596-3e3b98ab7fa7",
+      "gold_cypher": "MATCH (n:Team)<-[r0:draftedBy]-(m0:Player {name: 'Bob Dandridge'}) WITH DISTINCT n RETURN n.name, n.head_coach",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.64
+    },
+    {
+      "qid": "4e5ed21a-4d0a-418d-98a9-cde47903857b",
+      "gold_cypher": "MATCH (n:Player {name: 'JaVale McGee'}), (m0:Player {name: 'Kevin Grevey'}) RETURN CASE WHEN n.mass_kg > m0.mass_kg THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.73
+    },
+    {
+      "qid": "65b5ad24-2869-44ad-a5f9-18fdb2bf2a66",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsFor]->(m0:Team {name: 'Washington Wizards'}) WHERE r0.start_year <= 1964 AND (r0.end_year >= 1964 OR r0.end_year IS NULL) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.68
+    },
+    {
+      "qid": "cb34bff2-f55d-4155-9cbb-723d9ba17ff2",
+      "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player {name: 'LeBron James'}) WHERE r0.start_year IS NOT NULL AND r0.end_year IS NULL WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.35
+    },
+    {
+      "qid": "26a87c72-1215-40a2-bf9e-393434267cf4",
+      "gold_cypher": "MATCH (n:Team)<-[r0:draftedBy]-(m0:Player)-[r1:playsFor]->(m1:Team {name: 'Brooklyn Nets'}) WITH DISTINCT n RETURN n.name ORDER BY n.inception_year ASC",
+      "status": "mismatch",
+      "execution_accuracy": 0.0,
+      "latency_ms": 10.67,
+      "rows": 30,
+      "sample": [
+        {
+          "n.name": "Detroit Pistons"
+        },
+        {
+          "n.name": "Sacramento Kings"
+        },
+        {
+          "n.name": "Los Angeles Lakers"
+        }
+      ],
+      "tie_diagnosis": "tie_equivalent"
+    },
+    {
+      "qid": "4c1e37f4-4105-4bb8-81e7-a9fcbad651c1",
+      "gold_cypher": "CALL { MATCH (n:Player)-[r0:playsFor]->(m0:Team {name: 'Houston Rockets'}) RETURN n, m0 as m UNION MATCH (n:Player)-[r1:receivesAward]->(m1:Award {name: 'NBA Coach of the Year Award'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Player) WHERE EXISTS { MATCH (n:Player)-[r0:playsFor]->(m0:Team {name: 'Houston Rockets'}) } OR EXISTS { MATCH (n:Player)-[r1:receivesAward]->(m1:Award {name: 'NBA Coach of the Year Award'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 18.9
+    },
+    {
+      "qid": "54f574bd-53ff-42cd-be6b-a2ffade30007",
+      "gold_cypher": "MATCH (n:Team)-[r0:partOfDivision]->(m0:Division {name: 'Southeast Division'}) WITH DISTINCT n UNWIND n.owners AS prop RETURN DISTINCT prop",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.27
+    },
+    {
+      "qid": "f6e463fd-b5da-40ff-ac8e-f92d6313894b",
+      "gold_cypher": "MATCH (n:Player {name: 'Billy Lange'}), (m0:Player {name: 'Thomas Francis Xavier Smith'}) RETURN n.gender = m0.gender AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.7
+    },
+    {
+      "qid": "f070dc0e-8c06-437d-a889-5ef6008d5806",
+      "gold_cypher": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player {name: 'Bulbs Ehlers'}),(n:Position)<-[r1:playsPosition]-(m1:Player {name: 'Derek Anderson'}) WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player {name: 'Bulbs Ehlers'}),(n:Position)<-[r1:playsPosition]-(m1:Player {name: 'Derek Anderson'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.85
+    },
+    {
+      "qid": "452aab89-80b8-4b69-8d1a-4cbfd98dc024",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsFor]->(m0:Team {name: 'Atlanta Hawks'}) WHERE r0.start_year IS NOT NULL AND r0.end_year IS NULL WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.08
+    },
+    {
+      "qid": "59cf99b7-51f8-4c7c-a7e7-9a58e5ce69a2",
+      "gold_cypher": "MATCH (n:Player)-[r1:playsPosition]->(m1:Position {name: 'shooting guard'}) OPTIONAL MATCH (n:Player)-[r0:playsFor]->(m0:Team) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 22.85
+    },
+    {
+      "qid": "39425312-ac63-44c2-a8ae-bca437f11406",
+      "gold_cypher": "MATCH (n:Team)<-[r0:draftedBy]-(m0:Player {name: 'Sidney Wicks'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.81
+    },
+    {
+      "qid": "b08c1bf4-6125-4e60-b895-46488a92ab2c",
+      "gold_cypher": "MATCH (n:Player)-[r1:playsFor]->(m1:Team {name: 'Houston Rockets'}) OPTIONAL MATCH (n:Player)-[r0:receivesAward]->(m0:Award) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.34
+    },
+    {
+      "qid": "ace37a08-2323-4bf0-9e5d-e0cc837dee05",
+      "gold_cypher": "CALL { MATCH (n:Player)-[r0:receivesAward]->(m0:Award {name: 'Kareem Abdul-Jabbar Award'}) RETURN n, m0 as m UNION MATCH (n:Player)-[r1:receivesAward]->(m1:Award {name: 'Oscar Robertson Trophy'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Player) WHERE EXISTS { MATCH (n:Player)-[r0:receivesAward]->(m0:Award {name: 'Kareem Abdul-Jabbar Award'}) } OR EXISTS { MATCH (n:Player)-[r1:receivesAward]->(m1:Award {name: 'Oscar Robertson Trophy'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.03
+    },
+    {
+      "qid": "1a0d94f4-f266-4645-8147-fdfae100b0de",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Player)-[r1:draftedBy]->(m1:Team {name: 'Los Angeles Lakers'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.1
+    },
+    {
+      "qid": "27c8c0f4-feb3-4de2-b801-47b5af2020f3",
+      "gold_cypher": "MATCH (n:Division)-[r0:partOfConference]->(m0:Conference {name: 'Western Conference'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.09
+    },
+    {
+      "qid": "e19cf399-3883-4d92-aded-88d82fb3ccfb",
+      "gold_cypher": "CALL { MATCH (n:Player)-[r0:playsPosition]->(m0:Position {name: 'shooting guard'}) RETURN n, m0 as m UNION MATCH (n:Player)-[r1:receivesAward]->(m1:Award {name: 'Merited Master of Sports of the USSR'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Player) WHERE EXISTS { MATCH (n:Player)-[r0:playsPosition]->(m0:Position {name: 'shooting guard'}) } OR EXISTS { MATCH (n:Player)-[r1:receivesAward]->(m1:Award {name: 'Merited Master of Sports of the USSR'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.16
+    },
+    {
+      "qid": "79ed0971-42c7-4a89-be4c-02b695b12f54",
+      "gold_cypher": "MATCH (n:Venue)<-[r0:hasHomeVenue]-(m0:Team {name: 'Cleveland Cavaliers'}) WHERE r0.start_year IS NOT NULL AND r0.end_year IS NULL WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.68
+    },
+    {
+      "qid": "f0286ead-19cd-4a2b-80ac-45bf53611953",
+      "gold_cypher": "MATCH (n:Player)-[r0:draftedBy]->(m0:Team {name: 'Philadelphia 76ers'}),(n:Player)-[r1:playsFor]->(m1:Team {name: 'Chicago Bulls'}) WITH DISTINCT n RETURN n.name ORDER BY n.mass_kg ASC",
+      "status": "mismatch",
+      "execution_accuracy": 0.0,
+      "latency_ms": 9.63,
+      "rows": 17,
+      "sample": [
+        {
+          "n.name": "Sedale Threatt"
+        },
+        {
+          "n.name": "Matt Guokas"
+        },
+        {
+          "n.name": "Doug Collins"
+        }
+      ],
+      "tie_diagnosis": "tie_equivalent"
+    },
+    {
+      "qid": "db8afe3d-a67c-4f78-9602-0cc823dc39d5",
+      "gold_cypher": "MATCH (n:Player)-[r1:playsFor]->(m1:Team {name: 'Golden State Warriors'}) OPTIONAL MATCH (n:Player)-[r0:playsPosition]->(m0:Position) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 22.46
+    },
+    {
+      "qid": "e0edce9f-b01e-4a89-ab2f-71a2ebf8360f",
+      "gold_cypher": "MATCH (n:Division)-[r1:partOfConference]->(m1:Conference {name: 'Western Conference'}) OPTIONAL MATCH (n:Division)<-[r0:partOfDivision]-(m0:Team) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.31
+    },
+    {
+      "qid": "64b5710f-ef46-4e79-80ac-99660231cd2d",
+      "gold_cypher": "MATCH (n:Player)-[r1:draftedBy]->(m1:Team {name: 'Portland Trail Blazers'}) OPTIONAL MATCH (n:Player)-[r0:playsFor]->(m0:Team) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 18.21
+    },
+    {
+      "qid": "3c847c81-e000-4031-b1bc-d039f1594816",
+      "gold_cypher": "MATCH (n:Player)-[r1:draftedBy]->(m1:Team {name: 'New Orleans Pelicans'}) OPTIONAL MATCH (n:Player)-[r0:playsPosition]->(m0:Position) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.58
+    },
+    {
+      "qid": "35d4cf0b-db94-4958-99a8-7e948aa4805d",
+      "gold_cypher": "MATCH (n:Player {name: 'Scott Padgett'}) WITH DISTINCT n RETURN n.country_of_citizenship",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.21
+    },
+    {
+      "qid": "98412f9e-dbff-45fd-8025-71659fe7cdb0",
+      "gold_cypher": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player)-[r1:receivesAward]->(m1:Award {name: 'Kareem Abdul-Jabbar Award'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.03
+    },
+    {
+      "qid": "fa814366-30bf-4c2c-9edb-2fc947a82ef9",
+      "gold_cypher": "MATCH (n:Player)-[r1:playsFor]->(m1:Team {name: 'Toronto Raptors'}) OPTIONAL MATCH (n:Player)-[r0:playsPosition]->(m0:Position) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 15.83
+    },
+    {
+      "qid": "896b0995-efa7-4f6d-ac57-4993dac258a1",
+      "gold_cypher": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player)-[r1:playsFor]->(m1:Team {name: 'Toronto Raptors'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.25
+    },
+    {
+      "qid": "958ba905-ee0c-4a0f-8a5a-250fab423c92",
+      "gold_cypher": "MATCH (n:Conference)<-[r0:partOfConference]-(m0:Division {name: 'Atlantic Division'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.76
+    },
+    {
+      "qid": "3076cf23-5469-4453-b8a8-a3d09f6e255a",
+      "gold_cypher": "MATCH (n:Division)<-[r0:partOfDivision]-(m0:Team {name: 'Philadelphia 76ers'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.99
+    },
+    {
+      "qid": "a9d24b7a-4f99-40b2-ac81-b63b3fc01bab",
+      "gold_cypher": "MATCH (n:Player)-[r0:receivesAward]->(m0:Award)<-[r1:receivesAward]-(m1:Player {name: 'Isiah Thomas'}) WITH DISTINCT n RETURN count(DISTINCT n.gender)",
+      "sent": "MATCH (n:Player)-[r0:receivesAward]->(m0:Award)<-[r1:receivesAward]-(m1:Player {name: 'Isiah Thomas'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN count(DISTINCT n.gender)",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 23.72
+    },
+    {
+      "qid": "d70022fe-68d7-4f80-a2a6-8a821d06ee54",
+      "gold_cypher": "MATCH (n:Player)-[r0:receivesAward]->(m0:Award {name: 'Silbernes Lorbeerblatt'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.34
+    },
+    {
+      "qid": "0480c6db-ae32-442b-97c8-9cd76c99b9fd",
+      "gold_cypher": "MATCH (n:Player {name: 'George Lehmann'}) WITH DISTINCT n RETURN n.date_of_birth",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.38
+    },
+    {
+      "qid": "88ab24c3-8798-49a0-90e6-7143a5cb7370",
+      "gold_cypher": "CALL { MATCH (n:Player)-[r0:draftedBy]->(m0:Team {name: 'Boston Celtics'}) RETURN n, m0 as m UNION MATCH (n:Player)-[r1:playsPosition]->(m1:Position {name: 'center'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Player) WHERE EXISTS { MATCH (n:Player)-[r0:draftedBy]->(m0:Team {name: 'Boston Celtics'}) } OR EXISTS { MATCH (n:Player)-[r1:playsPosition]->(m1:Position {name: 'center'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 23.02
+    },
+    {
+      "qid": "2daca1ae-e59e-4241-8cf3-ba1cf07680aa",
+      "gold_cypher": "MATCH (n:Team {name: 'Phoenix Suns'}), (m0:Team {name: 'Charlotte Hornets'}) RETURN n.inception_year = m0.inception_year AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.16
+    },
+    {
+      "qid": "6b6c8c33-0bd8-4ad9-bd64-03239ef2548d",
+      "gold_cypher": "MATCH (n:Team)<-[r0:draftedBy]-(m0:Player {name: 'Sidney Wicks'}) WITH DISTINCT n RETURN n.name, n.owners",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.86
+    },
+    {
+      "qid": "d4edad10-9ccb-49b2-a26d-e49e42452d1d",
+      "gold_cypher": "MATCH (n:Player)-[r0:receivesAward]->(m0:Award {name: 'Bill Russell NBA Finals Most Valuable Player Award'}),(n:Player)-[r1:draftedBy]->(m1:Team {name: 'Indiana Pacers'}) WITH DISTINCT n RETURN n.name, n.country_of_citizenship",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.21
+    },
+    {
+      "qid": "b9fd3905-8968-45ee-a3c0-e0609e6a82d8",
+      "gold_cypher": "CALL { MATCH (n:Team)<-[r0:draftedBy]-(m0:Player {name: 'Tom Hawkins'}) RETURN n, m0 as m UNION MATCH (n:Team)<-[r1:playsFor]-(m1:Player {name: 'George McCloud'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Team) WHERE EXISTS { MATCH (n:Team)<-[r0:draftedBy]-(m0:Player {name: 'Tom Hawkins'}) } OR EXISTS { MATCH (n:Team)<-[r1:playsFor]-(m1:Player {name: 'George McCloud'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 20.25
+    },
+    {
+      "qid": "64a7213d-069c-4ab2-98dd-a023d713a331",
+      "gold_cypher": "MATCH (n:Player {name: 'Jordan Farmar'}), (m0:Player {name: 'Michael Cooper'}) RETURN n.height_cm - m0.height_cm AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.79
+    },
+    {
+      "qid": "899a8595-8d60-47d6-ab37-ae3bd7a60909",
+      "gold_cypher": "MATCH (n:Player {name: 'Bud Olsen'}), (m0:Player {name: 'Jerry Rullo'}) RETURN n.mass_kg - m0.mass_kg AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.87
+    },
+    {
+      "qid": "6497340e-a859-4483-9ab6-ac83a0400b2a",
+      "gold_cypher": "MATCH (n:Team) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.11
+    },
+    {
+      "qid": "bca2820b-7edb-4322-ba52-8bc894d4839e",
+      "gold_cypher": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player)-[r1:playsPosition]->(m1:Position {name: 'power forward'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "sent": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player)-[r1:playsPosition]->(m1:Position {name: 'power forward'}) WHERE id(r0) <> id(r1) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.03
+    },
+    {
+      "qid": "543ea313-3750-42a7-b6cd-415cfc19469b",
+      "gold_cypher": "MATCH (n:Player)-[r1:playsFor]->(m1:Team {name: 'Los Angeles Clippers'}) OPTIONAL MATCH (n:Player)-[r0:receivesAward]->(m0:Award) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 30.75
+    },
+    {
+      "qid": "6cd21454-d5db-408f-9eb8-700c620efd7c",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Player)-[r1:playsFor]->(m1:Team {name: 'Indiana Pacers'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.65
+    },
+    {
+      "qid": "0486ad8d-495e-4116-b4b5-f0b38bf0914b",
+      "gold_cypher": "MATCH (n:Team)<-[r1:playsFor]-(m1:Player {name: 'Jumaine Jones'}) OPTIONAL MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.77
+    },
+    {
+      "qid": "6b3e04ef-80e2-43e7-b7ea-fdcc0aaf11c9",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsFor]->(m0:Team)<-[r1:draftedBy]-(m1:Player {name: 'Chris Whitney'}) WITH DISTINCT n RETURN max(n.date_of_birth)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 22.65
+    },
+    {
+      "qid": "da347316-e01c-4a00-a4da-8692aac8f881",
+      "gold_cypher": "MATCH (n:Award) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.79
+    },
+    {
+      "qid": "a9ced4d1-6f09-42f3-beeb-1638eccea8d2",
+      "gold_cypher": "CALL { MATCH (n:Team)-[r0:partOfDivision]->(m0:Division {name: 'Pacific Division'}) RETURN n, m0 as m UNION MATCH (n:Team)-[r1:hasHomeVenue]->(m1:Venue {name: 'Los Angeles Memorial Sports Arena'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Team) WHERE EXISTS { MATCH (n:Team)-[r0:partOfDivision]->(m0:Division {name: 'Pacific Division'}) } OR EXISTS { MATCH (n:Team)-[r1:hasHomeVenue]->(m1:Venue {name: 'Los Angeles Memorial Sports Arena'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.31
+    },
+    {
+      "qid": "9a4685c2-cb2d-4ede-a508-ce077526051b",
+      "gold_cypher": "MATCH (n:Division)-[r0:partOfConference]->(m0:Conference {name: 'Eastern Conference'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.15
+    },
+    {
+      "qid": "2342d395-d41a-49ad-ac01-0a095d805658",
+      "gold_cypher": "MATCH (n:Team {name: 'Golden State Warriors'}) WITH DISTINCT n RETURN n.inception_year",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.7
+    },
+    {
+      "qid": "3dffa227-502f-42e3-bffb-09947424be00",
+      "gold_cypher": "MATCH (n:Conference)<-[r0:partOfConference]-(m0:Division {name: 'Northwest Division'}),(n:Conference)<-[r1:partOfConference]-(m1:Division {name: 'Southwest Division'}) WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Conference)<-[r0:partOfConference]-(m0:Division {name: 'Northwest Division'}),(n:Conference)<-[r1:partOfConference]-(m1:Division {name: 'Southwest Division'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.64
+    },
+    {
+      "qid": "b8e6e457-0c08-4b03-b922-f70dd4c696ee",
+      "gold_cypher": "MATCH (n:Team)-[r1:partOfDivision]->(m1:Division {name: 'Pacific Division'}) OPTIONAL MATCH (n:Team)<-[r0:draftedBy]-(m0:Player) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.45
+    },
+    {
+      "qid": "81fbe95c-c86d-4ea4-a414-53dcc7c0aa81",
+      "gold_cypher": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player)-[r1:receivesAward]->(m1:Award {name: 'German Sportspersonality of the Year'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.86
+    },
+    {
+      "qid": "b497abff-4bba-4f4d-a53b-dd3a35fc93ab",
+      "gold_cypher": "MATCH (n:Team)<-[r0:draftedBy]-(m0:Player)-[r1:receivesAward]->(m1:Award {name: 'All-NBA Team'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.6
+    },
+    {
+      "qid": "8b7627b8-30d3-4989-a8d4-cdda65f572f2",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsPosition]->(m0:Position {name: 'center'}),(n:Player)-[r1:draftedBy]->(m1:Team {name: 'Atlanta Hawks'}) WITH DISTINCT n RETURN n.name ORDER BY n.date_of_birth ASC",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.45
+    },
+    {
+      "qid": "fc233aa5-328c-4f5a-a18e-19ee17dd24d6",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsFor]->(m0:Team)-[r1:partOfDivision]->(m1:Division {name: 'Northwest Division'}) WITH DISTINCT n RETURN DISTINCT n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.55
+    },
+    {
+      "qid": "9707e428-0375-4557-82fb-b527c34681d2",
+      "gold_cypher": "MATCH (n:Position) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.0
+    },
+    {
+      "qid": "c960408d-76ca-492c-88d0-ea4088ea4e7b",
+      "gold_cypher": "MATCH (n:Division)-[r0:partOfConference]->(m0:Conference)<-[r1:partOfConference]-(m1:Division {name: 'Central Division'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "sent": "MATCH (n:Division)-[r0:partOfConference]->(m0:Conference)<-[r1:partOfConference]-(m1:Division {name: 'Central Division'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.84
+    },
+    {
+      "qid": "0e2bba75-f73f-4cee-956a-687dd1142f2d",
+      "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player)-[r1:playsPosition]->(m1:Position {name: 'power forward'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.14
+    },
+    {
+      "qid": "da96ea74-2f63-4d96-babe-ea303c02dae8",
+      "gold_cypher": "MATCH (n:Player)-[r1:receivesAward]->(m1:Award {name: 'Gold Medal of the Royal Order of Sports Merit'}) OPTIONAL MATCH (n:Player)-[r0:playsFor]->(m0:Team) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.34
+    },
+    {
+      "qid": "b99c2c82-5424-4fb2-95c9-b7dcbb87b8ab",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Player)-[r1:draftedBy]->(m1:Team {name: 'San Antonio Spurs'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.56
+    },
+    {
+      "qid": "7e3ede6f-663f-484f-a228-42593db7bd0b",
+      "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player),(n:Team)<-[r1:draftedBy]-(m0:Player) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.64
+    },
+    {
+      "qid": "0ca8e2d8-6c25-4108-a5aa-d5c2a83d711d",
+      "gold_cypher": "MATCH (n:Player)-[r1:receivesAward]->(m1:Award {name: 'Sports Illustrated Sportsperson of the Year'}) OPTIONAL MATCH (n:Player)-[r0:receivesAward]->(m0:Award) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.76
+    },
+    {
+      "qid": "a0e95770-7dad-49a3-ba30-8be6b9e09c4c",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsFor]->(m0:Team {name: 'Denver Nuggets'}) WITH DISTINCT n WHERE NOT 'Tyler Junior College' IN n.schools_attended RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.22
+    },
+    {
+      "qid": "4cbfd81b-f7d7-42df-b67a-9b3fc942c36f",
+      "gold_cypher": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player)-[r1:playsPosition]->(m1:Position {name: 'power forward'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "sent": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player)-[r1:playsPosition]->(m1:Position {name: 'power forward'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.41
+    },
+    {
+      "qid": "6ca84420-ea44-44aa-b31f-d373bf45f0ae",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsFor]->(m0:Team)<-[r1:playsFor]-(m1:Player {name: 'Aron Baynes'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "sent": "MATCH (n:Player)-[r0:playsFor]->(m0:Team)<-[r1:playsFor]-(m1:Player {name: 'Aron Baynes'}) WHERE id(r0) <> id(r1) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 37.74
+    },
+    {
+      "qid": "3580a4db-292d-4dbe-906e-e00dfbaf0fb6",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsFor]->(m0:Team {name: 'Utah Jazz'}) WITH DISTINCT n RETURN n.name ORDER BY n.mass_kg ASC LIMIT 1",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.1
+    },
+    {
+      "qid": "5257c6c3-779f-4b96-90d8-aaf6083d9e27",
+      "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player)-[r1:playsPosition]->(m1:Position {name: 'point forward'}) WITH DISTINCT n RETURN n.name, n.inception_year",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 17.63
+    },
+    {
+      "qid": "4ff544f2-5ff0-47fa-8ff3-818c73cd83e8",
+      "gold_cypher": "CALL { MATCH (n:Conference)<-[r0:partOfConference]-(m0:Division {name: 'Northwest Division'}) RETURN n, m0 as m UNION MATCH (n:Conference)<-[r1:partOfConference]-(m1:Division {name: 'Pacific Division'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Conference) WHERE EXISTS { MATCH (n:Conference)<-[r0:partOfConference]-(m0:Division {name: 'Northwest Division'}) } OR EXISTS { MATCH (n:Conference)<-[r1:partOfConference]-(m1:Division {name: 'Pacific Division'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 20.51
+    },
+    {
+      "qid": "4bdecfd4-4b6c-4c70-a077-026ecb1989c3",
+      "gold_cypher": "MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue {name: 'Denver Coliseum'}) WITH DISTINCT n RETURN n.name, n.owners",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.86
+    },
+    {
+      "qid": "110334f1-21c2-4784-b215-120b6383ac4e",
+      "gold_cypher": "MATCH (n:Team {name: 'Portland Trail Blazers'}), (m0:Team {name: 'Los Angeles Lakers'}) RETURN n.inception_year - m0.inception_year AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.07
+    },
+    {
+      "qid": "6a803862-a32e-458d-b368-833fc7973c91",
+      "gold_cypher": "MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue {name: 'Delta Center'}) WHERE r0.start_year IS NOT NULL AND r0.end_year IS NULL WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.12
+    },
+    {
+      "qid": "737d13a2-ac2b-49ff-b517-2f83d1745cc3",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Player)-[r1:receivesAward]->(m1:Award {name: 'L\\'Équipe Champion of Champions'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "sent": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Player)-[r1:receivesAward]->(m1:Award {name: 'L\\'Équipe Champion of Champions'}) WHERE id(r0) <> id(r1) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 26.08
+    },
+    {
+      "qid": "e15b64e4-7dd9-4b3c-ae55-b3ab0ad5f861",
+      "gold_cypher": "MATCH (n:Team)-[r1:partOfDivision]->(m1:Division {name: 'Atlantic Division'}) OPTIONAL MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 25.27
+    },
+    {
+      "qid": "2583a5a3-b4e9-4334-a4e0-c75aa804a875",
+      "gold_cypher": "MATCH (n:Team)<-[r0:draftedBy]-(m0:Player)-[r1:playsFor]->(m1:Team {name: 'Sacramento Kings'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 15.75
+    },
+    {
+      "qid": "cda3e6ed-7ca2-43ac-80c8-e851b7116153",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsFor]->(m0:Team {name: 'Denver Nuggets'}) WITH DISTINCT n UNWIND n.nicknames AS prop RETURN DISTINCT prop",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 15.24
+    },
+    {
+      "qid": "2e548453-7ec9-452d-aaf6-66847b9d242f",
+      "gold_cypher": "CALL { MATCH (n:Player)-[r0:playsPosition]->(m0:Position {name: 'shooting guard'}) RETURN n, m0 as m UNION MATCH (n:Player)-[r1:playsFor]->(m1:Team {name: 'Dallas Mavericks'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Player) WHERE EXISTS { MATCH (n:Player)-[r0:playsPosition]->(m0:Position {name: 'shooting guard'}) } OR EXISTS { MATCH (n:Player)-[r1:playsFor]->(m1:Team {name: 'Dallas Mavericks'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 24.58
+    },
+    {
+      "qid": "34f89205-bc56-4d35-942d-478b0ab73d1b",
+      "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player {name: 'Walt Hazzard'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.73
+    },
+    {
+      "qid": "d182fb58-7cfe-4ade-8bc8-5c6ee29a711f",
+      "gold_cypher": "MATCH (n:Team)<-[r0:draftedBy]-(m0:Player),(n:Team)<-[r1:playsFor]-(m0:Player) WITH DISTINCT n RETURN n.name, n.head_coach",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 17.09
+    },
+    {
+      "qid": "b0285463-0a21-4600-afc4-2d72c94e0efe",
+      "gold_cypher": "MATCH (n:Team)<-[r0:draftedBy]-(m0:Player {name: 'Dennis Hopson'}),(n:Team)<-[r1:draftedBy]-(m1:Player {name: 'Marcus Williams'}) WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Team)<-[r0:draftedBy]-(m0:Player {name: 'Dennis Hopson'}),(n:Team)<-[r1:draftedBy]-(m1:Player {name: 'Marcus Williams'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.85
+    },
+    {
+      "qid": "6f6470c7-185b-4331-a6e7-adc86dfbc523",
+      "gold_cypher": "MATCH (n:Team)-[r0:partOfDivision]->(m0:Division {name: 'Pacific Division'}),(n:Team)<-[r1:playsFor]-(m1:Player {name: 'Cheick Diallo'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 15.76
+    },
+    {
+      "qid": "77fe76ea-bccd-461e-82f8-40effb448738",
+      "gold_cypher": "MATCH (n:Team)-[r0:partOfDivision]->(m0:Division {name: 'Pacific Division'}),(n:Team)<-[r1:draftedBy]-(m1:Player {name: 'Derek Fisher'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.36
+    },
+    {
+      "qid": "cb5e298f-9275-42a8-a0a1-c3abeee8dc96",
+      "gold_cypher": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player)-[r1:draftedBy]->(m1:Team {name: 'Brooklyn Nets'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.43
+    },
+    {
+      "qid": "50c09ddc-f73d-4f75-b73b-7c9afa53ff5e",
+      "gold_cypher": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player)-[r1:playsPosition]->(m1:Position {name: 'center'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "sent": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player)-[r1:playsPosition]->(m1:Position {name: 'center'}) WHERE id(r0) <> id(r1) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.99
+    },
+    {
+      "qid": "e3518c25-3bb1-41d3-b3f2-e1677096ee67",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Player)-[r1:playsPosition]->(m1:Position {name: 'center'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.53
+    },
+    {
+      "qid": "38066bd3-418d-4368-9d54-46461091f57a",
+      "gold_cypher": "CALL { MATCH (n:Player)-[r0:playsFor]->(m0:Team {name: 'Utah Jazz'}) RETURN n, m0 as m UNION MATCH (n:Player)-[r1:playsPosition]->(m1:Position {name: 'small forward'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Player) WHERE EXISTS { MATCH (n:Player)-[r0:playsFor]->(m0:Team {name: 'Utah Jazz'}) } OR EXISTS { MATCH (n:Player)-[r1:playsPosition]->(m1:Position {name: 'small forward'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 17.47
+    },
+    {
+      "qid": "032f1ce7-3acb-4de9-b37d-290c512a5c2f",
+      "gold_cypher": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player {name: 'Robert Rose'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.12
+    },
+    {
+      "qid": "ffee6402-a29f-498d-85d8-8c8669f2afa5",
+      "gold_cypher": "MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue {name: 'Indiana Farmers Coliseum'}),(n:Team)-[r1:partOfDivision]->(m1:Division {name: 'Central Division'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.18
+    },
+    {
+      "qid": "d837eba0-6d59-40a7-8f33-6e6facccea23",
+      "gold_cypher": "MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue {name: 'Madison Square Garden'}) WHERE r0.start_year <= 1946 AND (r0.end_year >= 1946 OR r0.end_year IS NULL) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.57
+    },
+    {
+      "qid": "ddf26fab-79e3-43e7-80ba-7e9c62217385",
+      "gold_cypher": "MATCH (n:Player)-[r0:draftedBy]->(m0:Team)-[r1:partOfDivision]->(m1:Division {name: 'Atlantic Division'}) WITH DISTINCT n RETURN DISTINCT n.handedness",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.98
+    },
+    {
+      "qid": "092279f0-c321-4d43-86c3-61eb970139a9",
+      "gold_cypher": "MATCH (n:Player)-[r1:receivesAward]->(m1:Award {name: 'Gold Medal of the Royal Order of Sports Merit'}) OPTIONAL MATCH (n:Player)-[r0:receivesAward]->(m0:Award) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.32
+    },
+    {
+      "qid": "5ce28bbd-d6c8-49e6-9d79-ddc07e77fa6c",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Player {name: 'José Calderón'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.7
+    },
+    {
+      "qid": "84db92d8-6589-4714-9d29-72a4bfe23469",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsFor]->(m0:Team)-[r1:hasHomeVenue]->(m1:Venue {name: 'Gainbridge Fieldhouse'}) WITH DISTINCT n RETURN n.name ORDER BY n.date_of_death ASC LIMIT 1",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.55
+    },
+    {
+      "qid": "6b0ce2fe-f6ab-4f9a-89e6-53df6622c36a",
+      "gold_cypher": "MATCH (n:Team) WITH DISTINCT n RETURN n.name ORDER BY n.inception_year ASC LIMIT 1",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.33
+    },
+    {
+      "qid": "f9f4c195-929a-4922-a5a0-e804df936190",
+      "gold_cypher": "MATCH (n:Player {name: 'Greg Jackson'}), (m0:Player {name: 'Nate Hawthorne'}) RETURN CASE WHEN n.date_of_death > m0.date_of_death THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.3
+    },
+    {
+      "qid": "25f770ce-ef0f-4c72-91cd-353fbaf1007d",
+      "gold_cypher": "MATCH (n:Team)<-[r0:draftedBy]-(m0:Player)-[r1:playsPosition]->(m1:Position {name: 'small forward'}) WITH DISTINCT n UNWIND n.owners AS prop RETURN DISTINCT prop",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.8
+    },
+    {
+      "qid": "9973aa44-a59a-4f3c-a664-eebe7794893e",
+      "gold_cypher": "MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue {name: 'Los Angeles Memorial Sports Arena'}),(n:Team)<-[r1:draftedBy]-(m1:Player {name: 'Dave Meyers'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.82
+    },
+    {
+      "qid": "cc4636c5-3c72-4dd7-8faa-20718aa96cbb",
+      "gold_cypher": "MATCH (n:Player)-[r1:playsFor]->(m1:Team {name: 'Chicago Bulls'}) OPTIONAL MATCH (n:Player)-[r0:playsFor]->(m0:Team) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 26.65
+    },
+    {
+      "qid": "d94d0061-7000-4478-b913-15d833f73958",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsPosition]->(m0:Position)<-[r1:playsPosition]-(m1:Player {name: 'Jack Stephens'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "sent": "MATCH (n:Player)-[r0:playsPosition]->(m0:Position)<-[r1:playsPosition]-(m1:Player {name: 'Jack Stephens'}) WHERE id(r0) <> id(r1) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 23.32
+    },
+    {
+      "qid": "f58f6ea7-8297-45df-aae2-d3591e411e37",
+      "gold_cypher": "MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue {name: 'Spectrum'}),(n:Team)<-[r1:playsFor]-(m1:Player {name: 'Toni Kukoč'}) WITH DISTINCT n RETURN n.name, n.head_coach",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.19
+    },
+    {
+      "qid": "b297f41f-f097-46fb-9971-1390033e183e",
+      "gold_cypher": "MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue {name: 'Denver Coliseum'}) WITH DISTINCT n RETURN n.name, n.head_coach",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.6
+    },
+    {
+      "qid": "2e2c70f0-7a57-4aa8-89d6-459d45cfb643",
+      "gold_cypher": "MATCH (n:Venue) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.5
+    },
+    {
+      "qid": "05885222-231e-47c3-a064-a713dab2a132",
+      "gold_cypher": "MATCH (n:Venue) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 1.37
+    },
+    {
+      "qid": "3b35e5ef-144d-4554-bbc4-ffee3a4bad1b",
+      "gold_cypher": "MATCH (n:Player {name: 'Bud Olsen'}), (m0:Player {name: 'Jerry Rullo'}) RETURN CASE WHEN n.mass_kg > m0.mass_kg THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.17
+    },
+    {
+      "qid": "50d44b7a-64e6-49f6-8ba2-602c29e3ef9e",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsFor]->(m0:Team {name: 'Utah Jazz'}) WITH DISTINCT n WHERE n.date_of_birth = date('1978-02-28') RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.84
+    },
+    {
+      "qid": "fe1bf035-136a-430d-b98c-3c5d5dfdb37d",
+      "gold_cypher": "MATCH (n:Player)-[r1:playsPosition]->(m1:Position {name: 'small forward'}) OPTIONAL MATCH (n:Player)-[r0:playsPosition]->(m0:Position) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 24.86
+    },
+    {
+      "qid": "76db58f6-8e70-42d7-9ab3-29660ba8b9ae",
+      "gold_cypher": "MATCH (n:Player)-[r1:draftedBy]->(m1:Team {name: 'Cleveland Cavaliers'}) OPTIONAL MATCH (n:Player)-[r0:playsFor]->(m0:Team) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.4
+    },
+    {
+      "qid": "44e56e56-e9d2-4efb-87fa-1b9673e881e8",
+      "gold_cypher": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player)-[r1:playsFor]->(m1:Team {name: 'Atlanta Hawks'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.1
+    },
+    {
+      "qid": "18201426-24e8-4c45-9b6f-8b12b7c4f5a3",
+      "gold_cypher": "MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue {name: 'Toyota Coliseum'}) WITH DISTINCT n RETURN n.name, n.head_coach",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.56
+    },
+    {
+      "qid": "3043b730-ff1a-4ecc-9970-aed55ba7512e",
+      "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player {name: 'Elfrid Payton'}) WHERE r0.start_year IS NOT NULL AND r0.end_year IS NULL WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.65
+    },
+    {
+      "qid": "60f51daa-d6f7-4f29-a101-87cd09850353",
+      "gold_cypher": "CALL { MATCH (n:Player)-[r0:receivesAward]->(m0:Award {name: 'NBA Most Valuable Player Award'}) RETURN n, m0 as m UNION MATCH (n:Player)-[r1:draftedBy]->(m1:Team {name: 'Utah Jazz'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Player) WHERE EXISTS { MATCH (n:Player)-[r0:receivesAward]->(m0:Award {name: 'NBA Most Valuable Player Award'}) } OR EXISTS { MATCH (n:Player)-[r1:draftedBy]->(m1:Team {name: 'Utah Jazz'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.16
+    },
+    {
+      "qid": "d8947542-8e7d-4a1f-9513-b8576feccd26",
+      "gold_cypher": "MATCH (n:Division)<-[r0:partOfDivision]-(m0:Team)<-[r1:draftedBy]-(m1:Player {name: 'Keith Booth'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.95
+    },
+    {
+      "qid": "eac8346f-ae9c-467a-a714-75484a454074",
+      "gold_cypher": "CALL { MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue {name: 'Baltimore Arena'}) RETURN n, m0 as m UNION MATCH (n:Team)<-[r1:draftedBy]-(m1:Player {name: 'Jerry McKee'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Team) WHERE EXISTS { MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue {name: 'Baltimore Arena'}) } OR EXISTS { MATCH (n:Team)<-[r1:draftedBy]-(m1:Player {name: 'Jerry McKee'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.11
+    },
+    {
+      "qid": "a45276ae-ac0b-43f9-a182-912eff75f6b1",
+      "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player)-[r1:playsPosition]->(m1:Position {name: 'center'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.03
+    },
+    {
+      "qid": "69867d8c-6c35-4c3e-a1ae-d62bcde56b7a",
+      "gold_cypher": "MATCH (n:Venue)<-[r0:hasHomeVenue]-(m0:Team {name: 'Atlanta Hawks'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.33
+    },
+    {
+      "qid": "e7d7ac09-21e7-4da8-b389-2d42d404bbf9",
+      "gold_cypher": "MATCH (n:Team {name: 'Brooklyn Nets'}) WITH DISTINCT n RETURN n.head_coach",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.7
+    },
+    {
+      "qid": "359697f9-878a-444a-b952-c43edfef5641",
+      "gold_cypher": "MATCH (n:Conference)<-[r0:partOfConference]-(m0:Division)<-[r1:partOfDivision]-(m1:Team {name: 'Memphis Grizzlies'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.12
+    },
+    {
+      "qid": "7ee9045b-2a28-48dd-82dd-9256673e3135",
+      "gold_cypher": "MATCH (n:Player)-[r0:receivesAward]->(m0:Award {name: 'All-NBA Team'}),(n:Player)-[r1:playsPosition]->(m1:Position {name: 'center'}) WITH DISTINCT n RETURN min(n.date_of_death)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.36
+    },
+    {
+      "qid": "c21c5900-7028-4de2-a792-1459cf645449",
+      "gold_cypher": "MATCH (n:Team)<-[r0:draftedBy]-(m0:Player {name: 'Kent Benson'}),(n:Team)<-[r1:playsFor]-(m1:Player {name: 'Jabari Parker'}) WITH DISTINCT n RETURN n.name, n.owners",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.29
+    },
+    {
+      "qid": "34c88f84-1297-48aa-8f12-2a14ee597e19",
+      "gold_cypher": "MATCH (n:Team {name: 'Brooklyn Nets'}) WITH DISTINCT n RETURN n.inception_year",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.48
+    },
+    {
+      "qid": "29bb366e-8b46-48bf-a5b6-c9125bc7b64a",
+      "gold_cypher": "CALL { MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue {name: 'Madison Square Garden'}) RETURN n, m0 as m UNION MATCH (n:Team)-[r1:partOfDivision]->(m1:Division {name: 'Atlantic Division'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Team) WHERE EXISTS { MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue {name: 'Madison Square Garden'}) } OR EXISTS { MATCH (n:Team)-[r1:partOfDivision]->(m1:Division {name: 'Atlantic Division'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.86
+    },
+    {
+      "qid": "adc5d3af-fd77-4a53-af32-452d9c51f015",
+      "gold_cypher": "MATCH (n:Player)-[r1:playsPosition]->(m1:Position {name: 'point guard'}) OPTIONAL MATCH (n:Player)-[r0:playsFor]->(m0:Team) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 34.88
+    },
+    {
+      "qid": "4e2dd668-77c3-4ad2-a5ad-7520194e8809",
+      "gold_cypher": "MATCH (n:Venue)<-[r0:hasHomeVenue]-(m0:Team {name: 'Memphis Grizzlies'}) WHERE r0.start_year IS NOT NULL AND r0.end_year IS NULL WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.9
+    },
+    {
+      "qid": "6a0e3125-a01a-4106-8bf8-5dedf4dad1a8",
+      "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player)-[r1:draftedBy]->(m1:Team {name: 'Toronto Raptors'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.84
+    },
+    {
+      "qid": "a9e50885-4a72-4f47-b146-c38f8f41e266",
+      "gold_cypher": "MATCH (n:Team {name: 'Portland Trail Blazers'}), (m0:Team {name: 'Los Angeles Lakers'}) RETURN CASE WHEN n.inception_year > m0.inception_year THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.32
+    },
+    {
+      "qid": "5be4f84c-fd63-4782-90bc-4c23634ffdef",
+      "gold_cypher": "MATCH (n:Team)<-[r0:draftedBy]-(m0:Player)-[r1:receivesAward]->(m1:Award {name: 'Merited Master of Sports of the USSR'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.12
+    },
+    {
+      "qid": "1f38fc20-60f8-4f77-8555-50ba18a84f05",
+      "gold_cypher": "CALL { MATCH (n:Division)<-[r0:partOfDivision]-(m0:Team {name: 'Atlanta Hawks'}) RETURN n, m0 as m UNION MATCH (n:Division)<-[r1:partOfDivision]-(m1:Team {name: 'Washington Wizards'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Division) WHERE EXISTS { MATCH (n:Division)<-[r0:partOfDivision]-(m0:Team {name: 'Atlanta Hawks'}) } OR EXISTS { MATCH (n:Division)<-[r1:partOfDivision]-(m1:Team {name: 'Washington Wizards'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.38
+    },
+    {
+      "qid": "a550e214-eb55-452c-8416-75f3e9044d79",
+      "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player {name: 'Barry Orms'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.47
+    },
+    {
+      "qid": "87016d06-6db8-47c8-be60-994f58d67561",
+      "gold_cypher": "MATCH (n:Division)-[r0:partOfConference]->(m0:Conference {name: 'Western Conference'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.2
+    },
+    {
+      "qid": "930cb5de-91ac-4934-8b0d-dfd69fb7c5b9",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Player)-[r1:draftedBy]->(m1:Team {name: 'Utah Jazz'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.88
+    },
+    {
+      "qid": "9bfc2e59-1348-4667-90fc-779016840ec5",
+      "gold_cypher": "MATCH (n:Team)<-[r0:draftedBy]-(m0:Player)-[r1:receivesAward]->(m1:Award {name: 'MVP Supercup of Spain'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.42
+    },
+    {
+      "qid": "56e62758-4355-47e3-ab35-27f316d2a681",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsPosition]->(m0:Position {name: 'forward-center'}) WITH DISTINCT n RETURN n.name, n.height_cm",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.81
+    },
+    {
+      "qid": "3d3b116c-6da1-4cce-9080-e08f1c4ba87a",
+      "gold_cypher": "MATCH (n:Player)-[r0:draftedBy]->(m0:Team)<-[r1:playsFor]-(m1:Player {name: 'Khalid El-Amin'}) WITH DISTINCT n WHERE n.date_of_death.year < 2019 RETURN n.name",
+      "sent": "MATCH (n:Player)-[r0:draftedBy]->(m0:Team)<-[r1:playsFor]-(m1:Player {name: 'Khalid El-Amin'}) WITH DISTINCT n WHERE date_part('year', n.date_of_death) < 2019 RETURN n.name",
+      "rewrites": [
+        "date_property_to_date_part"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 18.59
+    },
+    {
+      "qid": "1b62d569-60ef-422a-8d44-58d9fbd9b7be",
+      "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player {name: 'Fred Jones'}),(n:Team)<-[r1:draftedBy]-(m1:Player {name: 'Rik Smits'}) WITH DISTINCT n RETURN n.name, n.inception_year",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.2
+    },
+    {
+      "qid": "99d50929-5675-4f6c-919c-f80f5241a955",
+      "gold_cypher": "MATCH (n:Player {name: 'Skeeter Swift'}), (m0:Player {name: 'Lee Knorek'}) RETURN CASE WHEN n.date_of_death > m0.date_of_death THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.76
+    },
+    {
+      "qid": "6544cdcb-6324-4881-8e6b-0c1c07736b99",
+      "gold_cypher": "MATCH (n:Player)-[r0:draftedBy]->(m0:Team {name: 'Memphis Grizzlies'}),(n:Player)-[r1:playsPosition]->(m1:Position {name: 'center'}) WITH DISTINCT n UNWIND n.nicknames AS prop RETURN DISTINCT prop",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.8
+    },
+    {
+      "qid": "470cd22d-40b3-4459-9649-1ca3d6c47c13",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsPosition]->(m0:Position {name: 'power forward'}) WITH DISTINCT n RETURN min(n.date_of_death.year)",
+      "sent": "MATCH (n:Player)-[r0:playsPosition]->(m0:Position {name: 'power forward'}) WITH DISTINCT n RETURN min(date_part('year', n.date_of_death))",
+      "rewrites": [
+        "date_property_to_date_part"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.47
+    },
+    {
+      "qid": "57681808-232d-49c0-8d3f-452d7171c945",
+      "gold_cypher": "MATCH (n:Division)<-[r0:partOfDivision]-(m0:Team)-[r1:hasHomeVenue]->(m1:Venue {name: 'Bill Graham Civic Auditorium'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.69
+    },
+    {
+      "qid": "3dc0ecd4-6103-4db3-840e-906be0a25f44",
+      "gold_cypher": "MATCH (n:Player)-[r0:receivesAward]->(m0:Award) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.93
+    },
+    {
+      "qid": "cfcf8b07-15eb-4617-9096-23bbfb3b8d62",
+      "gold_cypher": "MATCH (n:Player)-[r1:draftedBy]->(m1:Team {name: 'Indiana Pacers'}) OPTIONAL MATCH (n:Player)-[r0:receivesAward]->(m0:Award) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.0
+    },
+    {
+      "qid": "16725cad-e28c-4b23-8d61-c5c86740b740",
+      "gold_cypher": "MATCH (n:Player {name: 'JaVale McGee'}), (m0:Player {name: 'Kevin Grevey'}) RETURN n.mass_kg - m0.mass_kg AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.95
+    },
+    {
+      "qid": "673e5888-d9d9-4f05-b843-e8722712bd48",
+      "gold_cypher": "MATCH (n:Player)-[r1:playsFor]->(m1:Team {name: 'Brooklyn Nets'}) OPTIONAL MATCH (n:Player)-[r0:playsFor]->(m0:Team) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 30.97
+    },
+    {
+      "qid": "03f17d98-a4a9-4287-9f4c-217a37ba6b9e",
+      "gold_cypher": "MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue {name: 'XL Center'}) WHERE r0.start_year <= 1975 AND (r0.end_year >= 1975 OR r0.end_year IS NULL) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.19
+    },
+    {
+      "qid": "b3ed9c15-8d20-401b-ab16-795eff573a2e",
+      "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player {name: 'Bill Russell'}) WHERE r0.start_year <= 1956 AND (r0.end_year >= 1956 OR r0.end_year IS NULL) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.35
+    },
+    {
+      "qid": "9949be94-04e8-4e5f-97a3-6b0337882684",
+      "gold_cypher": "MATCH (n:Team {name: 'Golden State Warriors'}) WITH DISTINCT n RETURN n.head_coach",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.2
+    },
+    {
+      "qid": "df1a1489-cdae-457e-9d7c-accb98d9507c",
+      "gold_cypher": "MATCH (n:Player {name: 'Herb Williams'}), (m0:Player {name: 'Ed Mikan'}) RETURN n.gender = m0.gender AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.99
+    },
+    {
+      "qid": "254422cc-b184-4b01-a197-d41229f8f41d",
+      "gold_cypher": "MATCH (n:Player) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 22.15
+    },
+    {
+      "qid": "6cfe27cd-d135-4369-879c-c22ca9a29755",
+      "gold_cypher": "MATCH (n:Conference)<-[r0:partOfConference]-(m0:Division {name: 'Southwest Division'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.93
+    },
+    {
+      "qid": "d79d2251-db04-4a52-8de9-6752d8262ce2",
+      "gold_cypher": "CALL { MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue {name: 'Georgia Dome'}) RETURN n, m0 as m UNION MATCH (n:Team)-[r1:hasHomeVenue]->(m1:Venue {name: 'Kiel Auditorium'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Team) WHERE EXISTS { MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue {name: 'Georgia Dome'}) } OR EXISTS { MATCH (n:Team)-[r1:hasHomeVenue]->(m1:Venue {name: 'Kiel Auditorium'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.83
+    },
+    {
+      "qid": "6da9e493-aa84-4bf9-a7ca-3f2d6bb32379",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Player {name: 'Clyde Drexler'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.55
+    },
+    {
+      "qid": "c1985c8d-170e-414f-a2d9-58cd52ff5aca",
+      "gold_cypher": "MATCH (n:Venue)<-[r0:hasHomeVenue]-(m0:Team {name: 'Brooklyn Nets'}) WHERE r0.start_year <= 1972 AND (r0.end_year >= 1972 OR r0.end_year IS NULL) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.2
+    },
+    {
+      "qid": "7960644e-99f8-48c8-9b43-729dd97a0a3f",
+      "gold_cypher": "MATCH (n:Player) WITH DISTINCT n RETURN DISTINCT n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.97
+    },
+    {
+      "qid": "99689270-dae4-4a80-9991-b8a2b7248c5d",
+      "gold_cypher": "MATCH (n:Division)-[r1:partOfConference]->(m1:Conference {name: 'Eastern Conference'}) OPTIONAL MATCH (n:Division)<-[r0:partOfDivision]-(m0:Team) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.55
+    },
+    {
+      "qid": "15cc498b-3256-4dae-8279-1b6a7a219240",
+      "gold_cypher": "MATCH (n:Player)-[r0:draftedBy]->(m0:Team) WITH DISTINCT n RETURN n.name ORDER BY n.mass_kg DESC",
+      "status": "mismatch",
+      "execution_accuracy": 0.0,
+      "latency_ms": 35.31,
+      "rows": 2888,
+      "sample": [
+        {
+          "n.name": "Doug Altenberger"
+        },
+        {
+          "n.name": "David Nash"
+        },
+        {
+          "n.name": "Michael Eversley"
+        }
+      ],
+      "tie_diagnosis": "tie_equivalent"
+    },
+    {
+      "qid": "9a3be261-90d1-405a-adcc-d5b833ee5032",
+      "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player {name: 'Barry Orms'}) WITH DISTINCT n RETURN n.name, n.owners",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.16
+    },
+    {
+      "qid": "08bbf296-e39e-42d9-a650-53a8c33144ee",
+      "gold_cypher": "MATCH (n:Team)<-[r0:draftedBy]-(m0:Player {name: 'Bob Dandridge'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.85
+    },
+    {
+      "qid": "d775cbb0-4f5f-4217-b2f3-b8b0ae778a04",
+      "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player)-[r1:playsFor]->(m1:Team {name: 'Chicago Bulls'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "sent": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player)-[r1:playsFor]->(m1:Team {name: 'Chicago Bulls'}) WHERE id(r0) <> id(r1) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.84
+    },
+    {
+      "qid": "3b950840-1d21-4843-a82a-5a4102405a0c",
+      "gold_cypher": "MATCH (n:Player)-[r0:receivesAward]->(m0:Award {name: 'Silbernes Lorbeerblatt'}) WITH DISTINCT n RETURN n.name, n.schools_attended",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.33
+    },
+    {
+      "qid": "362e614b-168a-478c-98db-a0fafce1b1e0",
+      "gold_cypher": "MATCH (n:Team)<-[r1:playsFor]-(m1:Player {name: 'Vander Blue'}) OPTIONAL MATCH (n:Team)<-[r0:playsFor]-(m0:Player) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.56
+    },
+    {
+      "qid": "7def5609-998a-4326-b7a4-f1dba4a57e30",
+      "gold_cypher": "MATCH (n:Venue)<-[r0:hasHomeVenue]-(m0:Team)-[r1:hasHomeVenue]->(m1:Venue {name: 'FedExForum'}) WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Venue)<-[r0:hasHomeVenue]-(m0:Team)-[r1:hasHomeVenue]->(m1:Venue {name: 'FedExForum'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.15
+    },
+    {
+      "qid": "f9e315dc-8671-44a0-8c52-414533604dcb",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsFor]->(m0:Team {name: 'Miami Heat'}) WHERE r0.start_year <= 1996 AND (r0.end_year >= 1996 OR r0.end_year IS NULL) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.89
+    },
+    {
+      "qid": "7bd31ea5-9bdd-4733-af1a-29a164a5387a",
+      "gold_cypher": "MATCH (n:Division)<-[r0:partOfDivision]-(m0:Team {name: 'Toronto Raptors'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.27
+    },
+    {
+      "qid": "f29c01d9-fb9f-4384-b5fa-77a0538d9943",
+      "gold_cypher": "MATCH (n:Division)-[r0:partOfConference]->(m0:Conference {name: 'Western Conference'}),(n:Division)<-[r1:partOfDivision]-(m1:Team {name: 'Sacramento Kings'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.86
+    },
+    {
+      "qid": "a6530611-68f5-41b4-947e-df9599ef0401",
+      "gold_cypher": "MATCH (n:Team)<-[r1:playsFor]-(m1:Player {name: 'Doc Rivers'}) OPTIONAL MATCH (n:Team)<-[r0:playsFor]-(m0:Player) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.01
+    },
+    {
+      "qid": "0057ca47-ddfa-410f-9634-a4400849ee20",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsFor]->(m0:Team {name: 'Orlando Magic'}) WHERE r0.start_year IS NOT NULL AND r0.end_year IS NULL WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.26
+    },
+    {
+      "qid": "27225d97-4d5c-4b73-b28e-05520a7aa9f1",
+      "gold_cypher": "MATCH (n:Team)-[r0:partOfDivision]->(m0:Division {name: 'Southwest Division'}) WITH DISTINCT n WHERE n.head_coach = 'Stephen Silas' RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.1
+    },
+    {
+      "qid": "a922af23-a03c-4e4c-a267-f6e5535eea7f",
+      "gold_cypher": "MATCH (n:Team)-[r1:partOfDivision]->(m1:Division {name: 'Atlantic Division'}) OPTIONAL MATCH (n:Team)<-[r0:draftedBy]-(m0:Player) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.33
+    },
+    {
+      "qid": "e01ace2f-7bde-4e43-9d56-1d65f52ef670",
+      "gold_cypher": "MATCH (n:Team)<-[r0:draftedBy]-(m0:Player)-[r1:playsFor]->(m1:Team {name: 'Memphis Grizzlies'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.06
+    },
+    {
+      "qid": "d3827784-7139-4952-af2c-ce949e880ceb",
+      "gold_cypher": "MATCH (n:Team)-[r0:partOfDivision]->(m0:Division {name: 'Southwest Division'}) WITH DISTINCT n WHERE n.inception_year = 1980 RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.02
+    },
+    {
+      "qid": "e66f1f03-39da-426f-8b8e-158d804347a0",
+      "gold_cypher": "MATCH (n:Player)-[r0:draftedBy]->(m0:Team {name: 'Miami Heat'}) WITH DISTINCT n UNWIND n.schools_attended AS prop RETURN DISTINCT prop",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.66
+    },
+    {
+      "qid": "9e00c9ea-7cd4-4e44-8934-3656a6498bb4",
+      "gold_cypher": "MATCH (n:Player)-[r0:receivesAward]->(m0:Award {name: 'Australian Sports Medal'}),(n:Player)-[r1:playsFor]->(m1:Team {name: 'Houston Rockets'}) WITH DISTINCT n RETURN n.name, n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.43
+    },
+    {
+      "qid": "92ad9905-dbac-47b8-9d19-bab0ee2316fe",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsPosition]->(m0:Position)<-[r1:playsPosition]-(m1:Player {name: 'Joel Kramer'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "sent": "MATCH (n:Player)-[r0:playsPosition]->(m0:Position)<-[r1:playsPosition]-(m1:Player {name: 'Joel Kramer'}) WHERE id(r0) <> id(r1) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 27.23
+    },
+    {
+      "qid": "df3389b0-1ba2-4dea-9216-b1c5eabd79e8",
+      "gold_cypher": "MATCH (n:Team)-[r0:partOfDivision]->(m0:Division)<-[r1:partOfDivision]-(m1:Team {name: 'New Orleans Pelicans'}) WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Team)-[r0:partOfDivision]->(m0:Division)<-[r1:partOfDivision]-(m1:Team {name: 'New Orleans Pelicans'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.35
+    },
+    {
+      "qid": "c00cad2c-7c11-40de-8f19-fc661b304f8e",
+      "gold_cypher": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player {name: 'Robert Rose'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.55
+    },
+    {
+      "qid": "d946ab81-43b7-4b81-9db6-345deffac0fe",
+      "gold_cypher": "CALL { MATCH (n:Team)<-[r0:playsFor]-(m0:Player {name: 'Bob Christian'}) RETURN n, m0 as m UNION MATCH (n:Team)<-[r1:playsFor]-(m1:Player {name: 'Dwight Jones'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Team) WHERE EXISTS { MATCH (n:Team)<-[r0:playsFor]-(m0:Player {name: 'Bob Christian'}) } OR EXISTS { MATCH (n:Team)<-[r1:playsFor]-(m1:Player {name: 'Dwight Jones'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.44
+    },
+    {
+      "qid": "d1187032-d527-4f03-9db9-2b8ee7056acf",
+      "gold_cypher": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player)-[r1:draftedBy]->(m1:Team {name: 'Utah Jazz'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.31
+    },
+    {
+      "qid": "0f76e925-cb2e-46c6-8a73-cdb9478a6df1",
+      "gold_cypher": "MATCH (n:Player {name: 'Mark McNamara'}), (m0:Player {name: 'Chris Paul'}) RETURN n.handedness = m0.handedness AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.8
+    },
+    {
+      "qid": "9d779813-fa5d-4d4a-9760-d5465e5cd6b2",
+      "gold_cypher": "CALL { MATCH (n:Team)<-[r0:draftedBy]-(m0:Player {name: 'Cotton Nash'}) RETURN n, m0 as m UNION MATCH (n:Team)<-[r1:draftedBy]-(m1:Player {name: 'John Block'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Team) WHERE EXISTS { MATCH (n:Team)<-[r0:draftedBy]-(m0:Player {name: 'Cotton Nash'}) } OR EXISTS { MATCH (n:Team)<-[r1:draftedBy]-(m1:Player {name: 'John Block'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 15.7
+    },
+    {
+      "qid": "65eb9ed3-3ad2-4438-99fe-76f8fbbdc1d4",
+      "gold_cypher": "CALL { MATCH (n:Player)-[r0:playsPosition]->(m0:Position {name: 'shooting guard'}) RETURN n, m0 as m UNION MATCH (n:Player)-[r1:draftedBy]->(m1:Team {name: 'Houston Rockets'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Player) WHERE EXISTS { MATCH (n:Player)-[r0:playsPosition]->(m0:Position {name: 'shooting guard'}) } OR EXISTS { MATCH (n:Player)-[r1:draftedBy]->(m1:Team {name: 'Houston Rockets'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.02
+    },
+    {
+      "qid": "5c4218c5-4f9e-435b-8f09-af57060e9ad7",
+      "gold_cypher": "MATCH (n:Team)-[r1:partOfDivision]->(m1:Division {name: 'Atlantic Division'}) OPTIONAL MATCH (n:Team)<-[r0:playsFor]-(m0:Player) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.86
+    },
+    {
+      "qid": "fa32b281-08f9-4efa-808a-44fe04d081a5",
+      "gold_cypher": "MATCH (n:Player {name: 'Scott Padgett'}) WITH DISTINCT n RETURN n.mass_kg",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.1
+    },
+    {
+      "qid": "eed738c7-f7f7-4058-b8b9-27c70431015d",
+      "gold_cypher": "MATCH (n:Division)<-[r0:partOfDivision]-(m0:Team {name: 'Golden State Warriors'}),(n:Division)<-[r1:partOfDivision]-(m1:Team {name: 'Los Angeles Clippers'}) WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Division)<-[r0:partOfDivision]-(m0:Team {name: 'Golden State Warriors'}),(n:Division)<-[r1:partOfDivision]-(m1:Team {name: 'Los Angeles Clippers'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.38
+    },
+    {
+      "qid": "048783df-791f-494d-a6a7-9d20529f9559",
+      "gold_cypher": "MATCH (n:Team)-[r0:partOfDivision]->(m0:Division {name: 'Pacific Division'}),(n:Team)-[r1:hasHomeVenue]->(m1:Venue {name: 'Golden 1 Center'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.37
+    },
+    {
+      "qid": "10bd954c-faad-48fc-bba8-93c7ab8e7fed",
+      "gold_cypher": "MATCH (n:Venue)<-[r0:hasHomeVenue]-(m0:Team {name: 'Atlanta Hawks'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.25
+    },
+    {
+      "qid": "62fa1d94-cc62-461e-aaef-2d0e7e56e32c",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Player)-[r1:receivesAward]->(m1:Award {name: 'Princess of Asturias Award for Sports'}) WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Player)-[r1:receivesAward]->(m1:Award {name: 'Princess of Asturias Award for Sports'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.23
+    },
+    {
+      "qid": "1299c4cf-de88-4603-95b0-1dc278bb66ee",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsFor]->(m0:Team)<-[r1:playsFor]-(m1:Player {name: 'Marcus Camby'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "sent": "MATCH (n:Player)-[r0:playsFor]->(m0:Team)<-[r1:playsFor]-(m1:Player {name: 'Marcus Camby'}) WHERE id(r0) <> id(r1) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 40.42
+    },
+    {
+      "qid": "2eae7020-d970-42fb-9f2a-8308e63eec8f",
+      "gold_cypher": "MATCH (n:Player)-[r1:playsPosition]->(m1:Position {name: 'point guard'}) OPTIONAL MATCH (n:Player)-[r0:receivesAward]->(m0:Award) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 39.15
+    },
+    {
+      "qid": "4615e1e9-a9be-49ac-8aee-0085570c7a7a",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsPosition]->(m0:Position)<-[r1:playsPosition]-(m1:Player {name: 'Buck Williams'}) WITH DISTINCT n WHERE n.mass_kg <= 130 RETURN n.name",
+      "sent": "MATCH (n:Player)-[r0:playsPosition]->(m0:Position)<-[r1:playsPosition]-(m1:Player {name: 'Buck Williams'}) WHERE id(r0) <> id(r1) WITH DISTINCT n WHERE n.mass_kg <= 130 RETURN n.name",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 45.62
+    },
+    {
+      "qid": "7535ba70-b009-43a3-8eab-3f6fac5d8edd",
+      "gold_cypher": "MATCH (n:Division) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.29
+    },
+    {
+      "qid": "b36d681d-2911-4d69-8e69-d03cb5570de8",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsFor]->(m0:Team)-[r1:partOfDivision]->(m1:Division {name: 'Pacific Division'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 36.29
+    },
+    {
+      "qid": "c4e0c873-fc3b-4a28-88fa-ba111e2e9256",
+      "gold_cypher": "MATCH (n:Venue)<-[r0:hasHomeVenue]-(m0:Team {name: 'Los Angeles Clippers'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.11
+    },
+    {
+      "qid": "104ae671-8b3d-47eb-affd-070ec693f1e5",
+      "gold_cypher": "MATCH (n:Venue)<-[r0:hasHomeVenue]-(m0:Team {name: 'Atlanta Hawks'}) WHERE r0.start_year <= 1946 AND (r0.end_year >= 1946 OR r0.end_year IS NULL) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.13
+    },
+    {
+      "qid": "9bf0c917-b7a2-4c1e-9b3e-9661030b372f",
+      "gold_cypher": "MATCH (n:Venue)<-[r0:hasHomeVenue]-(m0:Team {name: 'Los Angeles Clippers'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.25
+    },
+    {
+      "qid": "37442066-46ba-4366-8fc1-554ebd96a739",
+      "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player)-[r1:playsFor]->(m1:Team {name: 'Atlanta Hawks'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "sent": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player)-[r1:playsFor]->(m1:Team {name: 'Atlanta Hawks'}) WHERE id(r0) <> id(r1) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 15.83
+    },
+    {
+      "qid": "c6c6699e-c63a-4c0d-87d8-6efc71b8c2fa",
+      "gold_cypher": "MATCH (n:Team {name: 'Phoenix Suns'}), (m0:Team {name: 'Charlotte Hornets'}) RETURN CASE WHEN n.inception_year > m0.inception_year THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.3
+    },
+    {
+      "qid": "75362c1e-12f9-4b88-8550-56f9e878c525",
+      "gold_cypher": "MATCH (n:Team)<-[r0:draftedBy]-(m0:Player)-[r1:playsPosition]->(m1:Position {name: 'swingman'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.13
+    },
+    {
+      "qid": "b8db7ffe-dc7b-4fc0-836c-3535b1f4ca16",
+      "gold_cypher": "MATCH (n:Venue)<-[r0:hasHomeVenue]-(m0:Team)<-[r1:playsFor]-(m1:Player {name: 'Pete Brennan'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.41
+    },
+    {
+      "qid": "3f18ff61-188a-448c-a377-f6cdb283f964",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Player)-[r1:playsFor]->(m1:Team {name: 'Boston Celtics'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.81
+    },
+    {
+      "qid": "77741715-db78-4186-a03b-146bfce2ba79",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsFor]->(m0:Team {name: 'Toronto Raptors'}),(n:Player)-[r1:playsPosition]->(m1:Position {name: 'point guard'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.08
+    },
+    {
+      "qid": "d0fae0dc-8ab8-4c35-a1c2-79c6bebe4a0d",
+      "gold_cypher": "MATCH (n:Player)-[r0:receivesAward]->(m0:Award {name: 'NBA All-Star Game Kobe Bryant Most Valuable Player Award'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.56
+    },
+    {
+      "qid": "2066785e-837a-4e4d-871b-a483636f6deb",
+      "gold_cypher": "CALL { MATCH (n:Division)-[r0:partOfConference]->(m0:Conference {name: 'Western Conference'}) RETURN n, m0 as m UNION MATCH (n:Division)<-[r1:partOfDivision]-(m1:Team {name: 'Golden State Warriors'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Division) WHERE EXISTS { MATCH (n:Division)-[r0:partOfConference]->(m0:Conference {name: 'Western Conference'}) } OR EXISTS { MATCH (n:Division)<-[r1:partOfDivision]-(m1:Team {name: 'Golden State Warriors'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.95
+    },
+    {
+      "qid": "f0824791-26e5-46e3-8d92-609937ab1af9",
+      "gold_cypher": "MATCH (n:Player {name: 'Kevin Durant'}), (m0:Player {name: 'Kareem Abdul-Jabbar'}) RETURN n.handedness = m0.handedness AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.17
+    },
+    {
+      "qid": "a535cd95-402c-429b-8939-68d143eaa700",
+      "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Player {name: 'Nate \"Tiny\" Archibald'}),(n:Award)<-[r1:receivesAward]-(m1:Player {name: 'Lenny Wilkens'}) WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Player {name: 'Nate \"Tiny\" Archibald'}),(n:Award)<-[r1:receivesAward]-(m1:Player {name: 'Lenny Wilkens'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 17.72
+    },
+    {
+      "qid": "8ace4649-473b-4df5-a0d1-500e4bc0d51c",
+      "gold_cypher": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player {name: 'Royce O\\'Neale'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.81
+    },
+    {
+      "qid": "ccfadb00-96aa-42bb-bbb3-d3b0ee64a2f9",
+      "gold_cypher": "MATCH (n:Position) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.28
+    },
+    {
+      "qid": "4f663af5-dab4-4246-bd48-df2f50302e4f",
+      "gold_cypher": "MATCH (n:Division) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.1
+    },
+    {
+      "qid": "5169000c-5ebe-4757-a5b5-3920ad6241e2",
+      "gold_cypher": "MATCH (n:Venue)<-[r0:hasHomeVenue]-(m0:Team)<-[r1:draftedBy]-(m1:Player {name: 'Bo Erias'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 22.1
+    },
+    {
+      "qid": "a6d6ac03-64e2-4625-be95-9e77b57d461e",
+      "gold_cypher": "CALL { MATCH (n:Player)-[r0:playsFor]->(m0:Team {name: 'Boston Celtics'}) RETURN n, m0 as m UNION MATCH (n:Player)-[r1:draftedBy]->(m1:Team {name: 'Miami Heat'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Player) WHERE EXISTS { MATCH (n:Player)-[r0:playsFor]->(m0:Team {name: 'Boston Celtics'}) } OR EXISTS { MATCH (n:Player)-[r1:draftedBy]->(m1:Team {name: 'Miami Heat'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 26.61
+    },
+    {
+      "qid": "c3de4204-22b3-4a1e-bd43-99fb555b8900",
+      "gold_cypher": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player)-[r1:draftedBy]->(m1:Team {name: 'Phoenix Suns'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.46
+    },
+    {
+      "qid": "66818788-9342-460b-9a4b-7d26cc3f73bc",
+      "gold_cypher": "MATCH (n:Division)-[r0:partOfConference]->(m0:Conference {name: 'Eastern Conference'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.8
+    },
+    {
+      "qid": "7117ce19-29c8-45ae-8b6d-f02c7f5149f9",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsFor]->(m0:Team)<-[r1:playsFor]-(m1:Player {name: 'Billy Donovan'}) WITH DISTINCT n RETURN n.name ORDER BY n.date_of_birth DESC LIMIT 1",
+      "sent": "MATCH (n:Player)-[r0:playsFor]->(m0:Team)<-[r1:playsFor]-(m1:Player {name: 'Billy Donovan'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name ORDER BY n.date_of_birth DESC LIMIT 1",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 27.12
+    },
+    {
+      "qid": "9e9c32cf-8e1c-460d-8d9c-8a6b2b53696f",
+      "gold_cypher": "CALL { MATCH (n:Player)-[r0:receivesAward]->(m0:Award {name: 'NBA All-Star Game Kobe Bryant Most Valuable Player Award'}) RETURN n, m0 as m UNION MATCH (n:Player)-[r1:playsFor]->(m1:Team {name: 'Golden State Warriors'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Player) WHERE EXISTS { MATCH (n:Player)-[r0:receivesAward]->(m0:Award {name: 'NBA All-Star Game Kobe Bryant Most Valuable Player Award'}) } OR EXISTS { MATCH (n:Player)-[r1:playsFor]->(m1:Team {name: 'Golden State Warriors'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 28.2
+    },
+    {
+      "qid": "06435451-b21c-4944-a27f-94078c07e06b",
+      "gold_cypher": "MATCH (n:Player)-[r0:draftedBy]->(m0:Team {name: 'New York Knicks'}) WITH DISTINCT n RETURN n.name, n.schools_attended",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.46
+    },
+    {
+      "qid": "ddea610c-00bc-444c-85b0-a5b15b93ac4c",
+      "gold_cypher": "MATCH (n:Venue)<-[r0:hasHomeVenue]-(m0:Team)-[r1:partOfDivision]->(m1:Division {name: 'Atlantic Division'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.89
+    },
+    {
+      "qid": "49b5b6a9-b72d-4152-a7d0-edd85bdf301d",
+      "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player)-[r1:playsFor]->(m1:Team {name: 'Washington Wizards'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "sent": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player)-[r1:playsFor]->(m1:Team {name: 'Washington Wizards'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 20.14
+    },
+    {
+      "qid": "75295cc6-0576-4131-9226-11efc882228d",
+      "gold_cypher": "MATCH (n:Player {name: 'Jordan Farmar'}), (m0:Player {name: 'Michael Cooper'}) RETURN CASE WHEN n.height_cm > m0.height_cm THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.02
+    },
+    {
+      "qid": "d332a07b-c0a7-4b9c-985d-e1aedfffc886",
+      "gold_cypher": "MATCH (n:Player)-[r0:draftedBy]->(m0:Team)-[r1:hasHomeVenue]->(m1:Venue {name: 'Hy-Vee Arena'}) WITH DISTINCT n WHERE n.date_of_birth < date('1950-01-22') RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 20.43
+    },
+    {
+      "qid": "a657a788-c2d4-4eb0-aeac-066c20685ad8",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsPosition]->(m0:Position {name: 'power forward'}),(n:Player)-[r1:receivesAward]->(m1:Award {name: 'Princess of Asturias Award for Sports'}) WITH DISTINCT n WHERE 'Lausanne Collegiate School' IN n.schools_attended RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 18.42
+    },
+    {
+      "qid": "1d1022b9-209b-4f78-84c9-8784e8dc22de",
+      "gold_cypher": "MATCH (n:Team)-[r1:partOfDivision]->(m1:Division {name: 'Southwest Division'}) OPTIONAL MATCH (n:Team)<-[r0:playsFor]-(m0:Player) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 30.9
+    },
+    {
+      "qid": "f7ab951c-44d8-4085-8d0c-f8ce94fdbef8",
+      "gold_cypher": "CALL { MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue {name: 'International Amphitheatre'}) RETURN n, m0 as m UNION MATCH (n:Team)<-[r1:playsFor]-(m1:Player {name: 'Barney Cable'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Team) WHERE EXISTS { MATCH (n:Team)-[r0:hasHomeVenue]->(m0:Venue {name: 'International Amphitheatre'}) } OR EXISTS { MATCH (n:Team)<-[r1:playsFor]-(m1:Player {name: 'Barney Cable'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 27.97
+    },
+    {
+      "qid": "1149e1e6-a5af-4763-8fbc-ca4b18764859",
+      "gold_cypher": "MATCH (n:Player)-[r1:draftedBy]->(m1:Team {name: 'Oklahoma City Thunder'}) OPTIONAL MATCH (n:Player)-[r0:receivesAward]->(m0:Award) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 33.71
+    },
+    {
+      "qid": "d92ea44f-f80c-4ed2-b662-3653600af70c",
+      "gold_cypher": "MATCH (n:Conference) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.03
+    },
+    {
+      "qid": "7427da01-2c98-4f7e-9d27-774839ca147c",
+      "gold_cypher": "CALL { MATCH (n:Team)<-[r0:playsFor]-(m0:Player {name: 'Mark Strickland'}) RETURN n, m0 as m UNION MATCH (n:Team)<-[r1:draftedBy]-(m1:Player {name: 'Raul Neto'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Team) WHERE EXISTS { MATCH (n:Team)<-[r0:playsFor]-(m0:Player {name: 'Mark Strickland'}) } OR EXISTS { MATCH (n:Team)<-[r1:draftedBy]-(m1:Player {name: 'Raul Neto'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 17.85
+    },
+    {
+      "qid": "f0519f0b-778e-42b3-bbba-6787e29d0e9b",
+      "gold_cypher": "CALL { MATCH (n:Player)-[r0:draftedBy]->(m0:Team {name: 'Phoenix Suns'}) RETURN n, m0 as m UNION MATCH (n:Player)-[r1:playsFor]->(m1:Team {name: 'Golden State Warriors'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Player) WHERE EXISTS { MATCH (n:Player)-[r0:draftedBy]->(m0:Team {name: 'Phoenix Suns'}) } OR EXISTS { MATCH (n:Player)-[r1:playsFor]->(m1:Team {name: 'Golden State Warriors'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 22.69
+    },
+    {
+      "qid": "5687cb19-549e-4111-94e9-d23594a7f7e1",
+      "gold_cypher": "MATCH (n:Player)-[r0:receivesAward]->(m0:Award {name: 'Bill Russell NBA Finals Most Valuable Player Award'}),(n:Player)-[r1:receivesAward]->(m1:Award {name: 'German Sportspersonality of the Year'}) WITH DISTINCT n RETURN n.name, n.gender",
+      "sent": "MATCH (n:Player)-[r0:receivesAward]->(m0:Award {name: 'Bill Russell NBA Finals Most Valuable Player Award'}),(n:Player)-[r1:receivesAward]->(m1:Award {name: 'German Sportspersonality of the Year'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name, n.gender",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.78
+    },
+    {
+      "qid": "a7bfa0a6-69dc-4639-bccf-6ff8dafc2b6b",
+      "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player)-[r1:receivesAward]->(m1:Award {name: 'Big Ten Conference Men\\'s Basketball Coach of the Year'}) WITH DISTINCT n UNWIND n.owners AS prop RETURN DISTINCT prop",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.69
+    },
+    {
+      "qid": "c2cc845c-b8ed-40ae-867d-7b3260a00962",
+      "gold_cypher": "MATCH (n:Award) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.51
+    },
+    {
+      "qid": "70338d8d-1a76-44bd-911d-413d96a0972e",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsFor]->(m0:Team {name: 'Dallas Mavericks'}),(n:Player)-[r1:playsFor]->(m1:Team {name: 'Indiana Pacers'}) WITH DISTINCT n RETURN n.name ORDER BY n.mass_kg DESC",
+      "sent": "MATCH (n:Player)-[r0:playsFor]->(m0:Team {name: 'Dallas Mavericks'}),(n:Player)-[r1:playsFor]->(m1:Team {name: 'Indiana Pacers'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name ORDER BY n.mass_kg DESC",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "mismatch",
+      "execution_accuracy": 0.0,
+      "latency_ms": 18.07,
+      "rows": 39,
+      "sample": [
+        {
+          "n.name": "Adrian Caldwell"
+        },
+        {
+          "n.name": "Erick Dampier"
+        },
+        {
+          "n.name": "Greg Dreiling"
+        }
+      ],
+      "tie_diagnosis": "tie_equivalent"
+    },
+    {
+      "qid": "26414c4a-54c7-4266-8f15-f7854fd714cb",
+      "gold_cypher": "CALL { MATCH (n:Player)-[r0:receivesAward]->(m0:Award {name: 'NBA All-Star Game Kobe Bryant Most Valuable Player Award'}) RETURN n, m0 as m UNION MATCH (n:Player)-[r1:playsPosition]->(m1:Position {name: 'power forward'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Player) WHERE EXISTS { MATCH (n:Player)-[r0:receivesAward]->(m0:Award {name: 'NBA All-Star Game Kobe Bryant Most Valuable Player Award'}) } OR EXISTS { MATCH (n:Player)-[r1:playsPosition]->(m1:Position {name: 'power forward'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 30.19
+    },
+    {
+      "qid": "72441cdf-1658-4aec-9a74-58d51653b9bc",
+      "gold_cypher": "MATCH (n:Player)-[r0:draftedBy]->(m0:Team {name: 'Indiana Pacers'}),(n:Player)-[r1:receivesAward]->(m1:Award {name: 'Bill Russell NBA Finals Most Valuable Player Award'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.62
+    },
+    {
+      "qid": "6392f8db-296a-48dd-892e-72d3e4e371dc",
+      "gold_cypher": "CALL { MATCH (n:Player)-[r0:draftedBy]->(m0:Team {name: 'Los Angeles Lakers'}) RETURN n, m0 as m UNION MATCH (n:Player)-[r1:receivesAward]->(m1:Award {name: 'All-NBA Team'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Player) WHERE EXISTS { MATCH (n:Player)-[r0:draftedBy]->(m0:Team {name: 'Los Angeles Lakers'}) } OR EXISTS { MATCH (n:Player)-[r1:receivesAward]->(m1:Award {name: 'All-NBA Team'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 22.07
+    },
+    {
+      "qid": "b5c759bb-c89b-4d32-b063-4909efc645dd",
+      "gold_cypher": "MATCH (n:Player {name: 'Isaac Bonga'}), (m0:Player {name: 'Linas Kleiza'}) RETURN n.height_cm - m0.height_cm AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.96
+    },
+    {
+      "qid": "2a814f17-2928-47ff-a560-d6894ca3e414",
+      "gold_cypher": "MATCH (n:Player)-[r0:receivesAward]->(m0:Award)<-[r1:receivesAward]-(m1:Player {name: 'Wilt Chamberlain'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "sent": "MATCH (n:Player)-[r0:receivesAward]->(m0:Award)<-[r1:receivesAward]-(m1:Player {name: 'Wilt Chamberlain'}) WHERE id(r0) <> id(r1) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 32.57
+    },
+    {
+      "qid": "ac5fae91-630e-4df7-aaf1-070cede1c006",
+      "gold_cypher": "MATCH (n:Player)-[r0:playsPosition]->(m0:Position {name: 'point guard'}),(n:Player)-[r1:playsPosition]->(m1:Position {name: 'center'}) WITH DISTINCT n RETURN n.name, n.schools_attended",
+      "sent": "MATCH (n:Player)-[r0:playsPosition]->(m0:Position {name: 'point guard'}),(n:Player)-[r1:playsPosition]->(m1:Position {name: 'center'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name, n.schools_attended",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.86
+    },
+    {
+      "qid": "7950c517-8360-4905-879b-3b987f68a48a",
+      "gold_cypher": "MATCH (n:Player)-[r1:playsPosition]->(m1:Position {name: 'swingman'}) OPTIONAL MATCH (n:Player)-[r0:playsPosition]->(m0:Position) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 18.64
+    },
+    {
+      "qid": "e7a681b6-d97e-46bf-a413-f354f7784ff9",
+      "gold_cypher": "MATCH (n:Player {name: 'Al Butler'}), (m0:Player {name: 'Jerry Kelly'}) RETURN CASE WHEN n.date_of_birth > m0.date_of_birth THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.97
+    },
+    {
+      "qid": "63f60dba-c276-412c-9f8a-45d9aa6d3b28",
+      "gold_cypher": "MATCH (n:Player)-[r1:playsPosition]->(m1:Position {name: 'swingman'}) OPTIONAL MATCH (n:Player)-[r0:receivesAward]->(m0:Award) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 20.48
+    }
+  ],
+  "nl": {
+    "model-only": [
+      {
+        "qid": "032f1ce7-3acb-4de9-b37d-290c512a5c2f",
+        "pred_cypher": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE p.name = 'Robert Rose' RETURN pos.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 11.48
+      },
+      {
+        "qid": "0174ba44-5756-4cfd-9ff3-103a4b131721",
+        "pred_cypher": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: 'ACB Most Valuable Player Award'}), (p)-[:playsPosition]->(pos:Position) RETURN pos.name, count(DISTINCT p)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 17.04
+      },
+      {
+        "qid": "f070dc0e-8c06-437d-a889-5ef6008d5806",
+        "pred_cypher": "MATCH (p1:Player)-[:playsPosition]->(pos:Position)<-[:playsPosition]-(p2:Player) WHERE p1.name = 'Bulbs Ehlers' AND p2.name = 'Derek Anderson' RETURN pos.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 19.85
+      },
+      {
+        "qid": "c1985c8d-170e-414f-a2d9-58cd52ff5aca",
+        "pred_cypher": "MATCH (t:Team)-[r:hasHomeVenue]->(v:Venue) WHERE t.name = 'Brooklyn Nets' AND r.start_year <= 1972 AND r.end_year >= 1972 RETURN v.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 8.9
+      },
+      {
+        "qid": "4a506094-e930-4c8f-be3e-a72b0d8b280b",
+        "pred_cypher": "MATCH (p:Player)-[:playsFor]->(t:Team)-[:partOfDivision]->(d:Division) WHERE p.name = \"Howard Eisley\" RETURN count(DISTINCT d.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 25.71
+      },
+      {
+        "qid": "dc90d247-c0f6-4411-904a-33c6da3058ce",
+        "pred_cypher": "MATCH (p1:Player)-[:draftedBy]->(t:Team)<-[:draftedBy]-(p2:Player) WHERE p1.name = \"James Ray\" RETURN p2.name ORDER BY p2.date_of_birth DESC",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 13.59,
+        "rows": 73,
+        "sample": [
+          {
+            "p2.name": "Jamal Murray"
+          },
+          {
+            "p2.name": "Malik Beasley"
+          },
+          {
+            "p2.name": "Donovan Mitchell"
+          }
+        ]
+      },
+      {
+        "qid": "cb5e298f-9275-42a8-a0a1-c3abeee8dc96",
+        "pred_cypher": "MATCH (p:Player)-[:draftedBy]->(t:Team {name: \"Brooklyn Nets\"}), (p)-[:playsPosition]->(pos:Position) RETURN pos.name, count(DISTINCT p)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 13.41
+      },
+      {
+        "qid": "d946ab81-43b7-4b81-9db6-345deffac0fe",
+        "pred_cypher": "MATCH (p:Player)-[:playsFor]->(t:Team) WHERE p.name IN [\"Bob Christian\", \"Dwight Jones\"] RETURN t.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 71.0,
+        "rows": 8,
+        "sample": [
+          {
+            "t.name": "San Antonio Spurs"
+          },
+          {
+            "t.name": "Atlanta Hawks"
+          },
+          {
+            "t.name": "Phoenix Suns"
+          }
+        ]
+      },
+      {
+        "qid": "d332a07b-c0a7-4b9c-985d-e1aedfffc886",
+        "pred_cypher": "MATCH (p:Player)-[:draftedBy]->(t:Team)-[:hasHomeVenue]->(v:Venue) WHERE p.date_of_birth < date('1950-01-22') AND v.name = 'Hy-Vee Arena' RETURN p.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 14.13
+      },
+      {
+        "qid": "e19cf399-3883-4d92-aded-88d82fb3ccfb",
+        "pred_cypher": "MATCH (p:Player) WHERE EXISTS { (p)-[:playsPosition]->(:Position {name: \"Shooting guard\"}) } OR EXISTS { (p)-[:receivesAward]->(:Award {name: \"Merited Master of Sports of the USSR\"}) } RETURN count(DISTINCT p.name)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "error",
+        "execution_accuracy": 0.0,
+        "latency_ms": 1.03,
+        "error": "RuntimeError: Parser exception: Invalid input <MATCH (p:Player) WHERE EXISTS { (>: expected rule oC_SingleQuery (line: 1, offset: 32)\n\"MATCH (p:Player) WHERE EXISTS { (p)-[:playsPosition]->(:Position {name: \"Shooting guard\"}) } OR EXISTS { (p)-[:receivesAward]->(:Award {name: \"Merited Master of Sports of the USSR\"}) } RETURN count(DISTINCT p.name)\"\n                                 ^"
+      },
+      {
+        "qid": "048c39e7-9056-42b3-931a-d7016ed96490",
+        "pred_cypher": "MATCH (p:Player)-[:draftedBy]->(t_draft:Team {name: \"Utah Jazz\"}), (p)-[:playsFor]->(t_plays:Team) RETURN t_plays.name, count(DISTINCT p)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 12.8
+      },
+      {
+        "qid": "6da9e493-aa84-4bf9-a7ca-3f2d6bb32379",
+        "pred_cypher": "MATCH (p:Player)-[:receivesAward]->(a:Award) WHERE p.name = 'Clyde Drexler' RETURN a.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 5.74,
+        "rows": 5,
+        "sample": [
+          {
+            "a.name": "All-NBA Team"
+          },
+          {
+            "a.name": "All-NBA Team"
+          },
+          {
+            "a.name": "All-NBA Team"
+          }
+        ]
+      },
+      {
+        "qid": "3c847c81-e000-4031-b1bc-d039f1594816",
+        "pred_cypher": "MATCH (p:Player)-[:draftedBy]->(t:Team {name: \"New Orleans Pelicans\"}) OPTIONAL MATCH (p)-[:playsPosition]->(pos:Position) RETURN p.name, count(pos)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 15.93
+      },
+      {
+        "qid": "6f6470c7-185b-4331-a6e7-adc86dfbc523",
+        "pred_cypher": "MATCH (p:Player)-[:playsFor]->(t:Team)-[:partOfDivision]->(d:Division) WHERE p.name = 'Cheick Diallo' AND d.name = 'Pacific Division' RETURN t.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 10.42
+      },
+      {
+        "qid": "7950c517-8360-4905-879b-3b987f68a48a",
+        "pred_cypher": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE pos.name = \"Swingman\" WITH p, COUNT(DISTINCT pos) AS numPositions RETURN p.name, numPositions",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 5.86,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "c2cc845c-b8ed-40ae-867d-7b3260a00962",
+        "pred_cypher": "MATCH (a:Award) RETURN count(DISTINCT a.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 4.02
+      },
+      {
+        "qid": "470cd22d-40b3-4459-9649-1ca3d6c47c13",
+        "pred_cypher": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE pos.name = 'Power forward' AND p.date_of_death IS NOT NULL RETURN MIN(p.date_of_death.year)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 9.39,
+        "rows": 1,
+        "sample": [
+          {
+            "MIN(DATE_PART(year,p.date_of_death))": null
+          }
+        ]
+      },
+      {
+        "qid": "452aab89-80b8-4b69-8d1a-4cbfd98dc024",
+        "pred_cypher": "MATCH (p:Player)-[r:playsFor]->(t:Team) WHERE t.name = 'Atlanta Hawks' AND r.end_year IS NULL RETURN p.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 9.59,
+        "rows": 420,
+        "sample": [
+          {
+            "p.name": "John Jenkins"
+          },
+          {
+            "p.name": "Justin Holiday"
+          },
+          {
+            "p.name": "Cliff Hagan"
+          }
+        ]
+      },
+      {
+        "qid": "0834680e-22f8-4e23-84e8-7807640928ab",
+        "pred_cypher": "MATCH (t:Team) WHERE (t)-[:partOfDivision]->(:Division {name: \"Southwest Division\"}) OR (t)<-[:draftedBy]-(:Player {name: \"Lucious Harris\"}) RETURN count(DISTINCT t.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 44.07
+      },
+      {
+        "qid": "fc233aa5-328c-4f5a-a18e-19ee17dd24d6",
+        "pred_cypher": "MATCH (p:Player)-[:playsFor]->(t:Team)-[:partOfDivision]->(d:Division) WHERE d.name = 'Northwest Division' RETURN DISTINCT p.gender",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 11.2
+      },
+      {
+        "qid": "0ca8e2d8-6c25-4108-a5aa-d5c2a83d711d",
+        "pred_cypher": "MATCH (p:Player)-[r:receivesAward]->(a:Award) WHERE a.name = 'Sports Illustrated Sportsperson of the Year' RETURN p.name, count(r)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 6.86,
+        "rows": 9,
+        "sample": [
+          {
+            "p.name": "Tim Duncan",
+            "COUNT(r._ID)": 1
+          },
+          {
+            "p.name": "Bill Russell",
+            "COUNT(r._ID)": 1
+          },
+          {
+            "p.name": "Michael Jordan",
+            "COUNT(r._ID)": 1
+          }
+        ]
+      },
+      {
+        "qid": "50c09ddc-f73d-4f75-b73b-7c9afa53ff5e",
+        "pred_cypher": "MATCH (p1:Player)-[:playsPosition]->(pos1:Position) WHERE pos1.name = \"Center\" WITH p1 MATCH (p1)-[:playsPosition]->(pos2:Position) RETURN pos2.name, count(DISTINCT p1)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 14.94,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "81fbe95c-c86d-4ea4-a414-53dcc7c0aa81",
+        "pred_cypher": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: \"German Sportspersonality of the Year\"})-[:receivesAward]-(p2:Player)-[:playsPosition]->(pos:Position) RETURN DISTINCT pos.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 27.93
+      },
+      {
+        "qid": "98412f9e-dbff-45fd-8025-71659fe7cdb0",
+        "pred_cypher": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: \"Kareem Abdul-Jabbar Award\"}), (p)-[:playsPosition]->(pos:Position) RETURN pos.name, count(DISTINCT p) ORDER BY pos.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 18.27
+      },
+      {
+        "qid": "3c61a785-dd4f-4246-8c10-937e21f19b72",
+        "pred_cypher": "MATCH (t:Team)-[:hasHomeVenue]->(v:Venue) WHERE v.name = 'Toyota Coliseum' RETURN t.name, t.owners",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 5.43
+      },
+      {
+        "qid": "cb34bff2-f55d-4155-9cbb-723d9ba17ff2",
+        "pred_cypher": "MATCH (p:Player)-[r:playsFor]->(t:Team) WHERE p.name = \"LeBron James\" AND r.end_year IS NULL RETURN t.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 10.49
+      },
+      {
+        "qid": "4e5ed21a-4d0a-418d-98a9-cde47903857b",
+        "pred_cypher": "MATCH (p1:Player {name: 'JaVale McGee'}), (p2:Player {name: 'Kevin Grevey'}) RETURN CASE WHEN p1.mass_kg > p2.mass_kg THEN p1.name ELSE p2.name END",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 8.13
+      },
+      {
+        "qid": "1f022688-7b01-4c44-a38f-96efdb8a25a5",
+        "pred_cypher": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE p.name IN [\"Buddy Hield\", \"John Laskowski\"] RETURN count(DISTINCT pos.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 7.21
+      },
+      {
+        "qid": "f7ab951c-44d8-4085-8d0c-f8ce94fdbef8",
+        "pred_cypher": "MATCH (t:Team) WHERE EXISTS((t)-[:hasHomeVenue]->(:Venue{name:\"International Amphitheatre\"})) OR EXISTS((:Player{name:\"Barney Cable\"})-[:playsFor]->(t)) RETURN count(DISTINCT t.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "error",
+        "execution_accuracy": 0.0,
+        "latency_ms": 0.71,
+        "error": "RuntimeError: Parser exception: Invalid input <MATCH (t:Team) WHERE EXISTS(>: expected rule oC_SingleQuery (line: 1, offset: 27)\n\"MATCH (t:Team) WHERE EXISTS((t)-[:hasHomeVenue]->(:Venue{name:\"International Amphitheatre\"})) OR EXISTS((:Player{name:\"Barney Cable\"})-[:playsFor]->(t)) RETURN count(DISTINCT t.name)\"\n                            ^"
+      },
+      {
+        "qid": "0486ad8d-495e-4116-b4b5-f0b38bf0914b",
+        "pred_cypher": "MATCH (p:Player)-[:playsFor]->(t:Team) WHERE p.name = 'Jumaine Jones' OPTIONAL MATCH (t)-[:hasHomeVenue]->(v:Venue) RETURN t.name, count(v)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 14.68,
+        "rows": 6,
+        "sample": [
+          {
+            "t.name": "Charlotte Hornets",
+            "COUNT(v._ID)": 2
+          },
+          {
+            "t.name": "Phoenix Suns",
+            "COUNT(v._ID)": 2
+          },
+          {
+            "t.name": "Cleveland Cavaliers",
+            "COUNT(v._ID)": 2
+          }
+        ]
+      }
+    ],
+    "direction-corrected": [
+      {
+        "qid": "032f1ce7-3acb-4de9-b37d-290c512a5c2f",
+        "pred_cypher": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE p.name = 'Robert Rose' RETURN pos.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 7.47
+      },
+      {
+        "qid": "0174ba44-5756-4cfd-9ff3-103a4b131721",
+        "pred_cypher": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: 'ACB Most Valuable Player Award'}), (p)-[:playsPosition]->(pos:Position) RETURN pos.name, count(DISTINCT p)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 12.56
+      },
+      {
+        "qid": "f070dc0e-8c06-437d-a889-5ef6008d5806",
+        "pred_cypher": "MATCH (p1:Player)-[:playsPosition]->(pos:Position)<-[:playsPosition]-(p2:Player) WHERE p1.name = 'Bulbs Ehlers' AND p2.name = 'Derek Anderson' RETURN pos.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 9.62
+      },
+      {
+        "qid": "c1985c8d-170e-414f-a2d9-58cd52ff5aca",
+        "pred_cypher": "MATCH (t:Team)-[r:hasHomeVenue]->(v:Venue) WHERE t.name = 'Brooklyn Nets' AND r.start_year <= 1972 AND r.end_year >= 1972 RETURN v.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 5.54
+      },
+      {
+        "qid": "4a506094-e930-4c8f-be3e-a72b0d8b280b",
+        "pred_cypher": "MATCH (p:Player)-[:playsFor]->(t:Team)-[:partOfDivision]->(d:Division) WHERE p.name = \"Howard Eisley\" RETURN count(DISTINCT d.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 18.95
+      },
+      {
+        "qid": "dc90d247-c0f6-4411-904a-33c6da3058ce",
+        "pred_cypher": "MATCH (p1:Player)-[:draftedBy]->(t:Team)<-[:draftedBy]-(p2:Player) WHERE p1.name = \"James Ray\" RETURN p2.name ORDER BY p2.date_of_birth DESC",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 16.57,
+        "rows": 73,
+        "sample": [
+          {
+            "p2.name": "Jamal Murray"
+          },
+          {
+            "p2.name": "Malik Beasley"
+          },
+          {
+            "p2.name": "Donovan Mitchell"
+          }
+        ]
+      },
+      {
+        "qid": "cb5e298f-9275-42a8-a0a1-c3abeee8dc96",
+        "pred_cypher": "MATCH (p:Player)-[:draftedBy]->(t:Team {name: \"Brooklyn Nets\"}), (p)-[:playsPosition]->(pos:Position) RETURN pos.name, count(DISTINCT p)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 7.98
+      },
+      {
+        "qid": "d946ab81-43b7-4b81-9db6-345deffac0fe",
+        "pred_cypher": "MATCH (p:Player)-[:playsFor]->(t:Team) WHERE p.name IN [\"Bob Christian\", \"Dwight Jones\"] RETURN t.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 5.4,
+        "rows": 8,
+        "sample": [
+          {
+            "t.name": "San Antonio Spurs"
+          },
+          {
+            "t.name": "Atlanta Hawks"
+          },
+          {
+            "t.name": "Phoenix Suns"
+          }
+        ]
+      },
+      {
+        "qid": "d332a07b-c0a7-4b9c-985d-e1aedfffc886",
+        "pred_cypher": "MATCH (p:Player)-[:draftedBy]->(t:Team)-[:hasHomeVenue]->(v:Venue) WHERE p.date_of_birth < date('1950-01-22') AND v.name = 'Hy-Vee Arena' RETURN p.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 8.08
+      },
+      {
+        "qid": "e19cf399-3883-4d92-aded-88d82fb3ccfb",
+        "pred_cypher": "MATCH (p:Player) WHERE EXISTS { (p)-[:playsPosition]->(:Position {name: \"Shooting guard\"}) } OR EXISTS { (p)-[:receivesAward]->(:Award {name: \"Merited Master of Sports of the USSR\"}) } RETURN count(DISTINCT p.name)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "error",
+        "execution_accuracy": 0.0,
+        "latency_ms": 0.7,
+        "error": "RuntimeError: Parser exception: Invalid input <MATCH (p:Player) WHERE EXISTS { (>: expected rule oC_SingleQuery (line: 1, offset: 32)\n\"MATCH (p:Player) WHERE EXISTS { (p)-[:playsPosition]->(:Position {name: \"Shooting guard\"}) } OR EXISTS { (p)-[:receivesAward]->(:Award {name: \"Merited Master of Sports of the USSR\"}) } RETURN count(DISTINCT p.name)\"\n                                 ^"
+      },
+      {
+        "qid": "048c39e7-9056-42b3-931a-d7016ed96490",
+        "pred_cypher": "MATCH (p:Player)-[:draftedBy]->(t_draft:Team {name: \"Utah Jazz\"}), (p)-[:playsFor]->(t_plays:Team) RETURN t_plays.name, count(DISTINCT p)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 10.58
+      },
+      {
+        "qid": "6da9e493-aa84-4bf9-a7ca-3f2d6bb32379",
+        "pred_cypher": "MATCH (p:Player)-[:receivesAward]->(a:Award) WHERE p.name = 'Clyde Drexler' RETURN a.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 3.71,
+        "rows": 5,
+        "sample": [
+          {
+            "a.name": "All-NBA Team"
+          },
+          {
+            "a.name": "All-NBA Team"
+          },
+          {
+            "a.name": "All-NBA Team"
+          }
+        ]
+      },
+      {
+        "qid": "3c847c81-e000-4031-b1bc-d039f1594816",
+        "pred_cypher": "MATCH (p:Player)-[:draftedBy]->(t:Team {name: \"New Orleans Pelicans\"}) OPTIONAL MATCH (p)-[:playsPosition]->(pos:Position) RETURN p.name, count(pos)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 15.68
+      },
+      {
+        "qid": "6f6470c7-185b-4331-a6e7-adc86dfbc523",
+        "pred_cypher": "MATCH (p:Player)-[:playsFor]->(t:Team)-[:partOfDivision]->(d:Division) WHERE p.name = 'Cheick Diallo' AND d.name = 'Pacific Division' RETURN t.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.41
+      },
+      {
+        "qid": "7950c517-8360-4905-879b-3b987f68a48a",
+        "pred_cypher": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE pos.name = \"Swingman\" WITH p, COUNT(DISTINCT pos) AS numPositions RETURN p.name, numPositions",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 6.44,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "c2cc845c-b8ed-40ae-867d-7b3260a00962",
+        "pred_cypher": "MATCH (a:Award) RETURN count(DISTINCT a.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2.48
+      },
+      {
+        "qid": "470cd22d-40b3-4459-9649-1ca3d6c47c13",
+        "pred_cypher": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE pos.name = 'Power forward' AND p.date_of_death IS NOT NULL RETURN MIN(p.date_of_death.year)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 5.1,
+        "rows": 1,
+        "sample": [
+          {
+            "MIN(DATE_PART(year,p.date_of_death))": null
+          }
+        ]
+      },
+      {
+        "qid": "452aab89-80b8-4b69-8d1a-4cbfd98dc024",
+        "pred_cypher": "MATCH (p:Player)-[r:playsFor]->(t:Team) WHERE t.name = 'Atlanta Hawks' AND r.end_year IS NULL RETURN p.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 6.14,
+        "rows": 420,
+        "sample": [
+          {
+            "p.name": "John Jenkins"
+          },
+          {
+            "p.name": "Justin Holiday"
+          },
+          {
+            "p.name": "Cliff Hagan"
+          }
+        ]
+      },
+      {
+        "qid": "0834680e-22f8-4e23-84e8-7807640928ab",
+        "pred_cypher": "MATCH (t:Team) WHERE (t)-[:partOfDivision]->(:Division {name: \"Southwest Division\"}) OR (t)<-[:draftedBy]-(:Player {name: \"Lucious Harris\"}) RETURN count(DISTINCT t.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 9.19
+      },
+      {
+        "qid": "fc233aa5-328c-4f5a-a18e-19ee17dd24d6",
+        "pred_cypher": "MATCH (p:Player)-[:playsFor]->(t:Team)-[:partOfDivision]->(d:Division) WHERE d.name = 'Northwest Division' RETURN DISTINCT p.gender",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 8.32
+      },
+      {
+        "qid": "0ca8e2d8-6c25-4108-a5aa-d5c2a83d711d",
+        "pred_cypher": "MATCH (p:Player)-[r:receivesAward]->(a:Award) WHERE a.name = 'Sports Illustrated Sportsperson of the Year' RETURN p.name, count(r)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 5.18,
+        "rows": 9,
+        "sample": [
+          {
+            "p.name": "Tim Duncan",
+            "COUNT(r._ID)": 1
+          },
+          {
+            "p.name": "Bill Russell",
+            "COUNT(r._ID)": 1
+          },
+          {
+            "p.name": "Michael Jordan",
+            "COUNT(r._ID)": 1
+          }
+        ]
+      },
+      {
+        "qid": "50c09ddc-f73d-4f75-b73b-7c9afa53ff5e",
+        "pred_cypher": "MATCH (p1:Player)-[:playsPosition]->(pos1:Position) WHERE pos1.name = \"Center\" WITH p1 MATCH (p1)-[:playsPosition]->(pos2:Position) RETURN pos2.name, count(DISTINCT p1)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 10.75,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "81fbe95c-c86d-4ea4-a414-53dcc7c0aa81",
+        "pred_cypher": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: \"German Sportspersonality of the Year\"})-[:receivesAward]-(p2:Player)-[:playsPosition]->(pos:Position) RETURN DISTINCT pos.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 18.5
+      },
+      {
+        "qid": "98412f9e-dbff-45fd-8025-71659fe7cdb0",
+        "pred_cypher": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: \"Kareem Abdul-Jabbar Award\"}), (p)-[:playsPosition]->(pos:Position) RETURN pos.name, count(DISTINCT p) ORDER BY pos.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.47
+      },
+      {
+        "qid": "3c61a785-dd4f-4246-8c10-937e21f19b72",
+        "pred_cypher": "MATCH (t:Team)-[:hasHomeVenue]->(v:Venue) WHERE v.name = 'Toyota Coliseum' RETURN t.name, t.owners",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2.44
+      },
+      {
+        "qid": "cb34bff2-f55d-4155-9cbb-723d9ba17ff2",
+        "pred_cypher": "MATCH (p:Player)-[r:playsFor]->(t:Team) WHERE p.name = \"LeBron James\" AND r.end_year IS NULL RETURN t.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 4.65
+      },
+      {
+        "qid": "4e5ed21a-4d0a-418d-98a9-cde47903857b",
+        "pred_cypher": "MATCH (p1:Player {name: 'JaVale McGee'}), (p2:Player {name: 'Kevin Grevey'}) RETURN CASE WHEN p1.mass_kg > p2.mass_kg THEN p1.name ELSE p2.name END",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 3.86
+      },
+      {
+        "qid": "1f022688-7b01-4c44-a38f-96efdb8a25a5",
+        "pred_cypher": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE p.name IN [\"Buddy Hield\", \"John Laskowski\"] RETURN count(DISTINCT pos.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.36
+      },
+      {
+        "qid": "f7ab951c-44d8-4085-8d0c-f8ce94fdbef8",
+        "pred_cypher": "MATCH (t:Team) WHERE EXISTS((t)-[:hasHomeVenue]->(:Venue{name:\"International Amphitheatre\"})) OR EXISTS((:Player{name:\"Barney Cable\"})-[:playsFor]->(t)) RETURN count(DISTINCT t.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "error",
+        "execution_accuracy": 0.0,
+        "latency_ms": 0.61,
+        "error": "RuntimeError: Parser exception: Invalid input <MATCH (t:Team) WHERE EXISTS(>: expected rule oC_SingleQuery (line: 1, offset: 27)\n\"MATCH (t:Team) WHERE EXISTS((t)-[:hasHomeVenue]->(:Venue{name:\"International Amphitheatre\"})) OR EXISTS((:Player{name:\"Barney Cable\"})-[:playsFor]->(t)) RETURN count(DISTINCT t.name)\"\n                            ^"
+      },
+      {
+        "qid": "0486ad8d-495e-4116-b4b5-f0b38bf0914b",
+        "pred_cypher": "MATCH (p:Player)-[:playsFor]->(t:Team) WHERE p.name = 'Jumaine Jones' OPTIONAL MATCH (t)-[:hasHomeVenue]->(v:Venue) RETURN t.name, count(v)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 9.58,
+        "rows": 6,
+        "sample": [
+          {
+            "t.name": "Charlotte Hornets",
+            "COUNT(v._ID)": 2
+          },
+          {
+            "t.name": "Phoenix Suns",
+            "COUNT(v._ID)": 2
+          },
+          {
+            "t.name": "Cleveland Cavaliers",
+            "COUNT(v._ID)": 2
+          }
+        ]
+      }
+    ],
+    "pipeline": [
+      {
+        "qid": "032f1ce7-3acb-4de9-b37d-290c512a5c2f",
+        "pred_cypher": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE p.name = 'Robert Rose' RETURN pos.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 4.57
+      },
+      {
+        "qid": "0174ba44-5756-4cfd-9ff3-103a4b131721",
+        "pred_cypher": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: 'ACB Most Valuable Player Award'}), (p)-[:playsPosition]->(pos:Position) RETURN pos.name, count(DISTINCT p)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.89
+      },
+      {
+        "qid": "f070dc0e-8c06-437d-a889-5ef6008d5806",
+        "pred_cypher": "MATCH (p1:Player)-[:playsPosition]->(pos:Position)<-[:playsPosition]-(p2:Player) WHERE p1.name = 'Bulbs Ehlers' AND p2.name = 'Derek Anderson' RETURN pos.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 9.39
+      },
+      {
+        "qid": "c1985c8d-170e-414f-a2d9-58cd52ff5aca",
+        "pred_cypher": "MATCH (v:Venue)<-[r:hasHomeVenue]-(t:Team) WHERE t.name = 'Brooklyn Nets' AND r.start_year <= 1972 AND (r.end_year >= 1972 OR r.end_year IS NULL) RETURN v.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.14
+      },
+      {
+        "qid": "4a506094-e930-4c8f-be3e-a72b0d8b280b",
+        "pred_cypher": "MATCH (p:Player {name: 'Howard Eisley'})-[:playsFor]->(t:Team)-[:partOfDivision]->(d:Division) RETURN count(DISTINCT d.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 12.35
+      },
+      {
+        "qid": "dc90d247-c0f6-4411-904a-33c6da3058ce",
+        "pred_cypher": "MATCH (p1:Player)-[:draftedBy]->(t:Team)<-[:draftedBy]-(p2:Player) WHERE p1.name = 'James Ray' RETURN p2.name ORDER BY p2.date_of_birth DESC",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 10.49,
+        "rows": 73,
+        "sample": [
+          {
+            "p2.name": "Jamal Murray"
+          },
+          {
+            "p2.name": "Malik Beasley"
+          },
+          {
+            "p2.name": "Donovan Mitchell"
+          }
+        ]
+      },
+      {
+        "qid": "cb5e298f-9275-42a8-a0a1-c3abeee8dc96",
+        "pred_cypher": "MATCH (p:Player)-[:draftedBy]->(t:Team {name: 'Brooklyn Nets'}), (p)-[:playsPosition]->(pos:Position) RETURN pos.name, count(DISTINCT p)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 7.77
+      },
+      {
+        "qid": "d946ab81-43b7-4b81-9db6-345deffac0fe",
+        "pred_cypher": "MATCH (p:Player)-[:playsFor]->(t:Team) WHERE p.name IN ['Bob Christian', 'Dwight Jones'] RETURN DISTINCT t.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.61
+      },
+      {
+        "qid": "d332a07b-c0a7-4b9c-985d-e1aedfffc886",
+        "pred_cypher": "MATCH (p:Player)-[:draftedBy]->(t:Team)-[:hasHomeVenue]->(v:Venue) WHERE p.date_of_birth < date('1950-01-22') AND v.name = 'Hy-Vee Arena' RETURN p.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.81
+      },
+      {
+        "qid": "e19cf399-3883-4d92-aded-88d82fb3ccfb",
+        "pred_cypher": "MATCH (p:Player) WHERE EXISTS { (p)-[:playsPosition]->(:Position {name: 'shooting guard'}) } OR EXISTS { (p)-[:receivesAward]->(:Award {name: 'Merited Master of Sports of the USSR'}) } RETURN count(DISTINCT p.name)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "error",
+        "execution_accuracy": 0.0,
+        "latency_ms": 0.45,
+        "error": "RuntimeError: Parser exception: Invalid input <MATCH (p:Player) WHERE EXISTS { (>: expected rule oC_SingleQuery (line: 1, offset: 32)\n\"MATCH (p:Player) WHERE EXISTS { (p)-[:playsPosition]->(:Position {name: 'shooting guard'}) } OR EXISTS { (p)-[:receivesAward]->(:Award {name: 'Merited Master of Sports of the USSR'}) } RETURN count(DISTINCT p.name)\"\n                                 ^"
+      },
+      {
+        "qid": "048c39e7-9056-42b3-931a-d7016ed96490",
+        "pred_cypher": "MATCH (p:Player)-[:draftedBy]->(t_draft:Team {name: 'Utah Jazz'}), (p)-[:playsFor]->(t_plays:Team) RETURN t_plays.name, count(DISTINCT p)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 9.47
+      },
+      {
+        "qid": "6da9e493-aa84-4bf9-a7ca-3f2d6bb32379",
+        "pred_cypher": "MATCH (p:Player)-[:receivesAward]->(a:Award) WHERE p.name = 'Clyde Drexler' RETURN DISTINCT a.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.27
+      },
+      {
+        "qid": "3c847c81-e000-4031-b1bc-d039f1594816",
+        "pred_cypher": "MATCH (p:Player)-[:draftedBy]->(t:Team {name: 'New Orleans Pelicans'}), (p)-[:playsPosition]->(pos:Position) RETURN p.name, count(DISTINCT pos)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.99
+      },
+      {
+        "qid": "6f6470c7-185b-4331-a6e7-adc86dfbc523",
+        "pred_cypher": "MATCH (p:Player)-[:playsFor]->(t:Team)-[:partOfDivision]->(d:Division) WHERE p.name = 'Cheick Diallo' AND d.name = 'Pacific Division' RETURN t.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 5.78
+      },
+      {
+        "qid": "7950c517-8360-4905-879b-3b987f68a48a",
+        "pred_cypher": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE pos.name = 'swingman' WITH p MATCH (p)-[:playsPosition]->(allPos:Position) RETURN p.name, COUNT(DISTINCT allPos)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.12
+      },
+      {
+        "qid": "c2cc845c-b8ed-40ae-867d-7b3260a00962",
+        "pred_cypher": "MATCH (a:Award) RETURN count(DISTINCT a.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 3.27
+      },
+      {
+        "qid": "470cd22d-40b3-4459-9649-1ca3d6c47c13",
+        "pred_cypher": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE pos.name = 'power forward' AND p.date_of_death IS NOT NULL RETURN MIN(p.date_of_death.year)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 4.52
+      },
+      {
+        "qid": "452aab89-80b8-4b69-8d1a-4cbfd98dc024",
+        "pred_cypher": "MATCH (p:Player)-[:playsFor]->(t:Team) WHERE t.name = 'Atlanta Hawks' AND p.date_of_death IS NULL RETURN DISTINCT p.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 9.48,
+        "rows": 331,
+        "sample": [
+          {
+            "p.name": "Dennis Schröder"
+          },
+          {
+            "p.name": "Lou Williams"
+          },
+          {
+            "p.name": "Ronald Murray"
+          }
+        ]
+      },
+      {
+        "qid": "0834680e-22f8-4e23-84e8-7807640928ab",
+        "pred_cypher": "MATCH (t:Team) WHERE (t)-[:partOfDivision]->(:Division {name: 'Southwest Division'}) OR (t)<-[:draftedBy]-(:Player {name: 'Lucious Harris'}) RETURN count(DISTINCT t.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 12.0
+      },
+      {
+        "qid": "fc233aa5-328c-4f5a-a18e-19ee17dd24d6",
+        "pred_cypher": "MATCH (p:Player)-[:playsFor]->(t:Team)-[:partOfDivision]->(d:Division) WHERE d.name = 'Northwest Division' RETURN DISTINCT p.gender",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 9.78
+      },
+      {
+        "qid": "0ca8e2d8-6c25-4108-a5aa-d5c2a83d711d",
+        "pred_cypher": "MATCH (p:Player)-[r:receivesAward]->(a:Award) WHERE a.name = 'Sports Illustrated Sportsperson of the Year' RETURN p.name, count(r)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 7.45,
+        "rows": 9,
+        "sample": [
+          {
+            "p.name": "Tim Duncan",
+            "COUNT(r._ID)": 1
+          },
+          {
+            "p.name": "Bill Russell",
+            "COUNT(r._ID)": 1
+          },
+          {
+            "p.name": "Michael Jordan",
+            "COUNT(r._ID)": 1
+          }
+        ]
+      },
+      {
+        "qid": "50c09ddc-f73d-4f75-b73b-7c9afa53ff5e",
+        "pred_cypher": "MATCH (p:Player)-[:playsPosition]->(pos1:Position), (p)-[:playsPosition]->(pos2:Position) WHERE pos2.name = 'center' AND pos1.name <> 'center' RETURN pos1.name, count(DISTINCT p) ORDER BY count(DISTINCT p) DESC",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 12.27
+      },
+      {
+        "qid": "81fbe95c-c86d-4ea4-a414-53dcc7c0aa81",
+        "pred_cypher": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: 'German Sportspersonality of the Year'}), (p)-[:playsPosition]->(pos:Position) RETURN DISTINCT pos.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 8.37
+      },
+      {
+        "qid": "98412f9e-dbff-45fd-8025-71659fe7cdb0",
+        "pred_cypher": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: 'Kareem Abdul-Jabbar Award'}), (p)-[:playsPosition]->(pos:Position) RETURN pos.name, count(DISTINCT p)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 8.5
+      },
+      {
+        "qid": "3c61a785-dd4f-4246-8c10-937e21f19b72",
+        "pred_cypher": "MATCH (t:Team)-[:hasHomeVenue]->(v:Venue) WHERE v.name = 'Toyota Coliseum' RETURN t.name, t.owners",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 2.22
+      },
+      {
+        "qid": "cb34bff2-f55d-4155-9cbb-723d9ba17ff2",
+        "pred_cypher": "MATCH (p:Player)-[r:playsFor]->(t:Team) WHERE p.name = 'LeBron James' AND r.end_year IS NULL RETURN t.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 3.69
+      },
+      {
+        "qid": "4e5ed21a-4d0a-418d-98a9-cde47903857b",
+        "pred_cypher": "MATCH (p1:Player {name: 'JaVale McGee'}), (p2:Player {name: 'Kevin Grevey'}) RETURN CASE WHEN p1.mass_kg > p2.mass_kg THEN p1.name WHEN p2.mass_kg > p1.mass_kg THEN p2.name ELSE 'They weigh the same' END",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 7.81
+      },
+      {
+        "qid": "1f022688-7b01-4c44-a38f-96efdb8a25a5",
+        "pred_cypher": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE p.name IN ['Buddy Hield', 'John Laskowski'] RETURN count(DISTINCT pos.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.52
+      },
+      {
+        "qid": "f7ab951c-44d8-4085-8d0c-f8ce94fdbef8",
+        "pred_cypher": "MATCH (t:Team) OPTIONAL MATCH (t)-[:hasHomeVenue]->(v:Venue) WHERE v.name = 'International Amphitheatre' OPTIONAL MATCH (p:Player)-[:playsFor]->(t) WHERE p.name = 'Barney Cable' WITH t, v, p WHERE v IS NOT NULL OR p IS NOT NULL RETURN count(DISTINCT t.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 33.96
+      },
+      {
+        "qid": "0486ad8d-495e-4116-b4b5-f0b38bf0914b",
+        "pred_cypher": "MATCH (p:Player)-[:playsFor]->(t:Team) WHERE p.name = 'Jumaine Jones' OPTIONAL MATCH (t)-[:hasHomeVenue]->(v:Venue) RETURN t.name, count(v)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 12.52,
+        "rows": 6,
+        "sample": [
+          {
+            "t.name": "Charlotte Hornets",
+            "COUNT(v._ID)": 2
+          },
+          {
+            "t.name": "Phoenix Suns",
+            "COUNT(v._ID)": 2
+          },
+          {
+            "t.name": "Cleveland Cavaliers",
+            "COUNT(v._ID)": 2
+          }
+        ]
+      }
+    ]
+  },
+  "gql_core_front_end": "0.2.0a4"
+}

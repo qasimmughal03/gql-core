@@ -1,0 +1,4032 @@
+{
+  "backend": "ladybug+rewrite",
+  "backend_version": "0.24.1",
+  "graph": "fictional_character",
+  "load_seconds": 4.76,
+  "load_stats": {
+    "properties_not_in_schema": 0,
+    "relations_with_undeclared_endpoints": 0
+  },
+  "counts": {
+    "nodes": 28915,
+    "edges": 40548
+  },
+  "expected_counts": {
+    "nodes": 28915,
+    "edges": 40548
+  },
+  "rss_delta_mb": 77.0,
+  "peak_working_set_mb": 210.9,
+  "on_disk_mb": 16.7,
+  "gold": [
+    {
+      "qid": "f5b4e598-1e94-452f-bff5-8f56ab44d707",
+      "gold_cypher": "MATCH (n:Character {name: 'Wipeout'}), (m0:Character {name: 'Chris Bradley'}) RETURN n.gender = m0.gender AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 46.77
+    },
+    {
+      "qid": "6036ecb5-178e-4da8-ba08-5dbca395f396",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:hasFather]->(m0:Character {name: 'Cao Cao'}) RETURN n, m0 as m UNION MATCH (n:Character)<-[r1:killedBy]-(m1:Character {name: 'Wu Lan'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:hasFather]->(m0:Character {name: 'Cao Cao'}) } OR EXISTS { MATCH (n:Character)<-[r1:killedBy]-(m1:Character {name: 'Wu Lan'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 60.66
+    },
+    {
+      "qid": "e0cb7c63-f9f1-4d3f-b58a-ab2e17832e93",
+      "gold_cypher": "MATCH (n:Character)<-[r0:killedBy]-(m0:Character),(n:Character)<-[r1:hasSpouse]-(m0:Character) WITH DISTINCT n RETURN count(DISTINCT n.creator)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 26.56
+    },
+    {
+      "qid": "861b8658-aa79-4c5c-b0bf-a61d2a9f7562",
+      "gold_cypher": "MATCH (n:Character)<-[r0:killedBy]-(m0:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Petyr Baelish'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 24.13
+    },
+    {
+      "qid": "124ef91a-7592-44f2-bc1a-766d459b5077",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasSpouse]->(m0:Character)<-[r1:hasMother]-(m1:Character {name: 'Jean Grey'}) WITH DISTINCT n RETURN n.name, n.creator",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 24.24
+    },
+    {
+      "qid": "2ca64126-4d4a-4b65-9aaa-4f96af2124fb",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasStudent]-(m0:Character)-[r1:killedBy]->(m1:Character {name: 'Yuno Gasai'}) WITH DISTINCT n WHERE NOT 'serial killer' IN n.occupation RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 27.42
+    },
+    {
+      "qid": "5efc62f0-a3ed-458d-8e09-287d30dd4a4f",
+      "gold_cypher": "MATCH (n:Organization) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.32
+    },
+    {
+      "qid": "bfd47880-61b2-493b-9503-311d8fa87055",
+      "gold_cypher": "MATCH (n:Location)<-[r1:basedIn]-(m1:Organization {name: 'Night\\'s Watch'}) OPTIONAL MATCH (n:Location)<-[r0:diedIn]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.45
+    },
+    {
+      "qid": "a9d8e736-6348-400c-bb15-6a5de9975f4f",
+      "gold_cypher": "MATCH (n:Location) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.98
+    },
+    {
+      "qid": "0f65691e-4273-47f7-abf3-f677bf6238a4",
+      "gold_cypher": "MATCH (n:Character)-[r0:diedIn]->(m0:Location {name: 'King\\'s Landing'}),(n:Character)-[r1:hasMother]->(m1:Character {name: 'Jeyne Lannister'}) WITH DISTINCT n RETURN n.name, n.country_of_citizenship",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.19
+    },
+    {
+      "qid": "a1a02cb8-ac33-42c9-883f-fcbe9548a681",
+      "gold_cypher": "MATCH (n:Character {name: 'Lieutenant Flap'}), (m0:Character {name: 'Liu Bi'}) RETURN n.gender = m0.gender AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 32.09
+    },
+    {
+      "qid": "cac64b27-c60f-40fa-a445-6ee4c0439748",
+      "gold_cypher": "MATCH (n:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Future Diary universe'}) OPTIONAL MATCH (n:Character)<-[r0:killedBy]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 28.19
+    },
+    {
+      "qid": "0562930e-38d8-4b2e-bfe3-9832bf663ee6",
+      "gold_cypher": "MATCH (n:Organization)<-[r0:memberOf]-(m0:Character)-[r1:memberOf]->(m1:Organization {name: 'Team X'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "sent": "MATCH (n:Organization)<-[r0:memberOf]-(m0:Character)-[r1:memberOf]->(m1:Organization {name: 'Team X'}) WHERE id(r0) <> id(r1) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 39.54
+    },
+    {
+      "qid": "a60b1255-f266-472b-a050-8deb12a0d5d2",
+      "gold_cypher": "CALL { MATCH (n:Organization)-[r0:basedIn]->(m0:Location {name: 'Wall'}) RETURN n, m0 as m UNION MATCH (n:Organization)<-[r1:memberOf]-(m1:Character {name: 'Janos Slynt'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Organization) WHERE EXISTS { MATCH (n:Organization)-[r0:basedIn]->(m0:Location {name: 'Wall'}) } OR EXISTS { MATCH (n:Organization)<-[r1:memberOf]-(m1:Character {name: 'Janos Slynt'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 28.11
+    },
+    {
+      "qid": "7f0eaee7-0959-4c7b-9b31-26836dae89cd",
+      "gold_cypher": "MATCH (n:FictionalUniverse)<-[r0:fromUniverse]-(m0:Organization {name: 'New Mutants'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.81
+    },
+    {
+      "qid": "1dfdc19a-bcca-4ab8-a310-d7f7b3d42f23",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasSpouse]->(m0:Character)-[r1:killedBy]->(m1:Character {name: 'Daenerys Targaryen'}) WITH DISTINCT n UNWIND n.occupation AS prop RETURN DISTINCT prop",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 31.59
+    },
+    {
+      "qid": "660e9cfc-06e2-47ee-b743-8137ab8385e9",
+      "gold_cypher": "CALL { MATCH (n:Character)<-[r0:killedBy]-(m0:Character {name: 'Liu Fu'}) RETURN n, m0 as m UNION MATCH (n:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Lady Liu'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)<-[r0:killedBy]-(m0:Character {name: 'Liu Fu'}) } OR EXISTS { MATCH (n:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Lady Liu'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 31.07
+    },
+    {
+      "qid": "277ebff9-2c5d-4489-a183-56a44bf1fc90",
+      "gold_cypher": "MATCH (n:Character)-[r0:killedBy]->(m0:Character) WITH DISTINCT n RETURN n.name, n.creator",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 17.59
+    },
+    {
+      "qid": "1d008f83-1117-4447-b4d3-2917f695cca3",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasSpouse]->(m0:Character {name: 'Thundra'}),(n:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Marvel Universe'}) WITH DISTINCT n RETURN n.name, n.occupation",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 18.71
+    },
+    {
+      "qid": "df30a18b-ee6e-4673-b747-4de57c0f9125",
+      "gold_cypher": "MATCH (n:Character)-[r0:bornIn]->(m0:Location {name: 'Kandor'}),(n:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Earth-167'}) WITH DISTINCT n RETURN n.name, n.birth_name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.12
+    },
+    {
+      "qid": "2fce5253-c8aa-444c-8452-ac53e1d33e9e",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasFather]->(m0:Character {name: 'Hoster Tully'}),(n:Character)-[r1:killedBy]->(m1:Character {name: 'Walder Frey'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 22.47
+    },
+    {
+      "qid": "48261954-ce63-437d-859f-c6af2a42811e",
+      "gold_cypher": "MATCH (n:Character)-[r0:diedIn]->(m0:Location),(n:Character)-[r1:bornIn]->(m0:Location) WITH DISTINCT n RETURN DISTINCT n.creator",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 15.36
+    },
+    {
+      "qid": "6635b600-4e10-450d-9cd6-28033ca8f63d",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:killedBy]->(m0:Character {name: 'Euron Greyjoy'}) RETURN n, m0 as m UNION MATCH (n:Character)<-[r1:killedBy]-(m1:Character {name: 'Trystane Martell'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:killedBy]->(m0:Character {name: 'Euron Greyjoy'}) } OR EXISTS { MATCH (n:Character)<-[r1:killedBy]-(m1:Character {name: 'Trystane Martell'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 47.16
+    },
+    {
+      "qid": "37e8c485-8043-489e-ad29-0377499b97b3",
+      "gold_cypher": "MATCH (n:Location)<-[r0:diedIn]-(m0:Character) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.86
+    },
+    {
+      "qid": "bb6b47f3-69e6-497f-aef7-cf41b6de8dc3",
+      "gold_cypher": "MATCH (n:Character)-[r0:diedIn]->(m0:Location) WITH DISTINCT n WHERE 'Yan' IN n.country_of_citizenship RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.78
+    },
+    {
+      "qid": "643c3b69-54b9-49b7-882f-b0a134e925db",
+      "gold_cypher": "MATCH (n:Character)-[r1:hasMother]->(m1:Character {name: 'Jacqueline Bouvier'}) OPTIONAL MATCH (n:Character)<-[r0:hasMother]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 23.79
+    },
+    {
+      "qid": "f47e3d29-c441-424d-99e0-99dddb0ebb11",
+      "gold_cypher": "MATCH (n:Character)-[r1:hasMother]->(m1:Character {name: 'Minisa Tully'}) OPTIONAL MATCH (n:Character)<-[r0:hasMother]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 24.47
+    },
+    {
+      "qid": "b5537744-1224-4fb1-992f-0bdf7212893f",
+      "gold_cypher": "MATCH (n:Character)-[r1:memberOf]->(m1:Organization {name: 'Exemplars'}) OPTIONAL MATCH (n:Character)<-[r0:hasFather]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.2
+    },
+    {
+      "qid": "637a373c-8dc1-4b2f-8c1f-e5fd1898efeb",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasSpouse]-(m0:Character {name: 'Mystique'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.84
+    },
+    {
+      "qid": "d68fcc8f-826c-413a-9454-51a138b2583f",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasMother]-(m0:Character)-[r1:diedIn]->(m1:Location {name: 'Dreadfort'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.18
+    },
+    {
+      "qid": "9d432f02-7e91-432c-91b1-57fdd161656a",
+      "gold_cypher": "MATCH (n:FictionalUniverse) WITH DISTINCT n WHERE n.creator = 'Edgar Rice Burroughs' RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.42
+    },
+    {
+      "qid": "a3a7cb4c-c3f3-4f90-aaf6-9394b9d5a955",
+      "gold_cypher": "MATCH (n:Character {name: 'Tarzan'}), (m0:Character {name: 'Karma'}) RETURN n.creator = m0.creator AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 31.47
+    },
+    {
+      "qid": "a4827f5a-3685-49c5-8389-5a5caac23f6b",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasSpouse]-(m0:Character)<-[r1:killedBy]-(m1:Character {name: 'Cao Yong'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 20.87
+    },
+    {
+      "qid": "3d9debd8-3744-4cf0-8fee-ddf74bd75191",
+      "gold_cypher": "MATCH (n:Organization)<-[r0:memberOf]-(m0:Character {name: 'Fantomex'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 15.14
+    },
+    {
+      "qid": "60dfbe4d-60a9-4bad-ab0b-1fe1f69cb984",
+      "gold_cypher": "MATCH (n:Location)<-[r0:diedIn]-(m0:Character)-[r1:bornIn]->(m1:Location {name: 'Beyond the Wall'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.58
+    },
+    {
+      "qid": "a388048c-70a1-4fd5-b6e2-fa5f03cb1212",
+      "gold_cypher": "MATCH (n:FictionalUniverse)<-[r0:fromUniverse]-(m0:Organization {name: 'New Mutants'}) WITH DISTINCT n RETURN n.name, n.creator",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.65
+    },
+    {
+      "qid": "2af7b01e-166c-4569-a608-72f765d9e1e8",
+      "gold_cypher": "MATCH (n:FictionalUniverse)<-[r0:fromUniverse]-(m0:Character {name: 'Adam X'}),(n:FictionalUniverse)<-[r1:fromUniverse]-(m1:Character {name: 'Solo'}) WITH DISTINCT n RETURN n.name, n.inception_year",
+      "sent": "MATCH (n:FictionalUniverse)<-[r0:fromUniverse]-(m0:Character {name: 'Adam X'}),(n:FictionalUniverse)<-[r1:fromUniverse]-(m1:Character {name: 'Solo'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name, n.inception_year",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 35.81
+    },
+    {
+      "qid": "2b28c382-7c5c-4a1f-add2-b6bec408ae3e",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasFather]->(m0:Character {name: 'Azazel'}),(n:Character)<-[r1:hasFather]-(m1:Character {name: 'Nocturne'}) WITH DISTINCT n RETURN n.name, n.occupation",
+      "sent": "MATCH (n:Character)-[r0:hasFather]->(m0:Character {name: 'Azazel'}),(n:Character)<-[r1:hasFather]-(m1:Character {name: 'Nocturne'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name, n.occupation",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 20.6
+    },
+    {
+      "qid": "f62cc501-5354-40eb-9172-7926eeb7ebde",
+      "gold_cypher": "MATCH (n:Character)-[r1:killedBy]->(m1:Character {name: 'Cersei Lannister'}) OPTIONAL MATCH (n:Character)-[r0:memberOf]->(m0:Organization) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 26.94
+    },
+    {
+      "qid": "a872f926-0b50-4d32-a1f5-a655f5871712",
+      "gold_cypher": "MATCH (n:Character)-[r0:diedIn]->(m0:Location {name: 'Yuqing Guan'}) WITH DISTINCT n RETURN n.name, n.birth_name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.38
+    },
+    {
+      "qid": "938f7fd8-9047-4677-89f9-da471e733a97",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:hasSpouse]->(m0:Character {name: 'Cersei Lannister'}) RETURN n, m0 as m UNION MATCH (n:Character)-[r1:hasMother]->(m1:Character {name: 'Cassana Baratheon'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:hasSpouse]->(m0:Character {name: 'Cersei Lannister'}) } OR EXISTS { MATCH (n:Character)-[r1:hasMother]->(m1:Character {name: 'Cassana Baratheon'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 66.51
+    },
+    {
+      "qid": "02f3276d-227b-4537-9df3-ccd260117722",
+      "gold_cypher": "MATCH (n:Character)-[r0:killedBy]->(m0:Character)<-[r1:hasStudent]-(m1:Character {name: 'Subhuti'}) WITH DISTINCT n RETURN DISTINCT n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 40.51
+    },
+    {
+      "qid": "ac96c3e3-fabb-4aae-ae2e-f69263bf226d",
+      "gold_cypher": "MATCH (n:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Journey to the West universe'}) OPTIONAL MATCH (n:Character)-[r0:hasStudent]->(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 33.33
+    },
+    {
+      "qid": "b47f4ce6-bb96-4663-b449-8ff3d8114b83",
+      "gold_cypher": "MATCH (n:Character)-[r0:bornIn]->(m0:Location {name: 'Riverrun'}),(n:Character)<-[r1:killedBy]-(m1:Character {name: 'Jon Arryn'}) WITH DISTINCT n RETURN n.name, n.birth_name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 18.03
+    },
+    {
+      "qid": "dd029021-ea21-405b-a328-db866dd3ac9f",
+      "gold_cypher": "MATCH (n:Character)-[r0:diedIn]->(m0:Location {name: 'Jixian'}),(n:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'The Romance of the Three Kingdoms universe'}) WITH DISTINCT n RETURN n.name, n.birth_name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.72
+    },
+    {
+      "qid": "abf91710-d1c6-4b3e-9c9d-6d049ed4a591",
+      "gold_cypher": "MATCH (n:Character)-[r0:bornIn]->(m0:Location),(n:Character)-[r1:diedIn]->(m0:Location) WITH DISTINCT n RETURN DISTINCT n.creator",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.5
+    },
+    {
+      "qid": "60cdeeaf-bdbd-4c6e-b162-f0e816662be0",
+      "gold_cypher": "MATCH (n:Character)<-[r0:killedBy]-(m0:Character {name: 'Loras Tyrell'}),(n:Character)<-[r1:hasMother]-(m1:Character {name: 'Myrcella Baratheon'}) WITH DISTINCT n RETURN n.name, n.creator",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 42.21
+    },
+    {
+      "qid": "f8780a37-5a11-45ce-bdfc-6ae0f6ca5b7e",
+      "gold_cypher": "MATCH (n:Character {name: 'Morbius, the Living Vampire'}), (m0:Character {name: 'Giganto'}) RETURN n.creator = m0.creator AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 41.14
+    },
+    {
+      "qid": "12b5b729-8e97-48ea-b1f2-d2c406850b55",
+      "gold_cypher": "MATCH (n:Character)-[r1:diedIn]->(m1:Location {name: 'Chang\\'an'}) OPTIONAL MATCH (n:Character)-[r0:hasStudent]->(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 29.5
+    },
+    {
+      "qid": "863a551c-7ed3-441e-8749-e0a3723110f1",
+      "gold_cypher": "MATCH (n:Location)<-[r0:diedIn]-(m0:Character {name: 'Lysa Arryn'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.44
+    },
+    {
+      "qid": "f195dc56-28b5-4c3d-859f-7b9b2bcedb84",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:hasFather]->(m0:Character {name: 'Corlys Velaryon'}) RETURN n, m0 as m UNION MATCH (n:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Daemon Targaryen'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:hasFather]->(m0:Character {name: 'Corlys Velaryon'}) } OR EXISTS { MATCH (n:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Daemon Targaryen'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 36.42
+    },
+    {
+      "qid": "dfbddc16-43f3-4a81-a5eb-a09136affe89",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasStudent]-(m0:Character),(n:Character)<-[r1:killedBy]-(m0:Character) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 18.92
+    },
+    {
+      "qid": "96e6ede4-9bff-452e-9891-389fedbf48b5",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:hasSpouse]->(m0:Character {name: 'Milla Donovan'}) RETURN n, m0 as m UNION MATCH (n:Character)<-[r1:hasStudent]-(m1:Character {name: 'Stick'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:hasSpouse]->(m0:Character {name: 'Milla Donovan'}) } OR EXISTS { MATCH (n:Character)<-[r1:hasStudent]-(m1:Character {name: 'Stick'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 40.42
+    },
+    {
+      "qid": "a0b2e8f1-63f6-44e1-858c-3983405a1edc",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:diedIn]->(m0:Location {name: 'Winterfell'}) RETURN n, m0 as m UNION MATCH (n:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Lynesse Hightower'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:diedIn]->(m0:Location {name: 'Winterfell'}) } OR EXISTS { MATCH (n:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Lynesse Hightower'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 35.13
+    },
+    {
+      "qid": "3838a30e-eaba-4b6a-8db7-ec1a64f46948",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasFather]-(m0:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Cthulhu Mythos'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.69
+    },
+    {
+      "qid": "6e60fdff-dc7f-4c2c-b3d6-905d4792f2d8",
+      "gold_cypher": "MATCH (n:FictionalUniverse)<-[r0:fromUniverse]-(m0:Character {name: 'Lance Hunter'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.09
+    },
+    {
+      "qid": "8566e9a9-427c-40be-a4fe-31e0b99335c4",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:bornIn]->(m0:Location {name: 'King\\'s Landing'}) RETURN n, m0 as m UNION MATCH (n:Character)-[r1:hasMother]->(m1:Character {name: 'Shaera Targaryen'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:bornIn]->(m0:Location {name: 'King\\'s Landing'}) } OR EXISTS { MATCH (n:Character)-[r1:hasMother]->(m1:Character {name: 'Shaera Targaryen'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 36.22
+    },
+    {
+      "qid": "62bf830e-6807-44af-b20b-d981c27accfb",
+      "gold_cypher": "MATCH (n:Location)<-[r0:diedIn]-(m0:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'The Simpsons universe'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.53
+    },
+    {
+      "qid": "da1b5a95-8951-4caa-94c5-c29b48420c15",
+      "gold_cypher": "MATCH (n:Character)<-[r0:killedBy]-(m0:Character),(n:Character)<-[r1:hasSpouse]-(m0:Character) WITH DISTINCT n RETURN count(DISTINCT n.gender)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 15.79
+    },
+    {
+      "qid": "7d0dedcc-7d0f-4f4a-ba77-f009f64db515",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasStudent]-(m0:Character {name: 'Subhuti'}),(n:Character)<-[r1:hasStudent]-(m1:Character {name: 'Xuanzang'}) WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Character)<-[r0:hasStudent]-(m0:Character {name: 'Subhuti'}),(n:Character)<-[r1:hasStudent]-(m1:Character {name: 'Xuanzang'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.73
+    },
+    {
+      "qid": "1db5105c-6db8-4d0e-a628-17b008680f07",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:hasSpouse]->(m0:Character {name: 'Lyanna Stark'}) RETURN n, m0 as m UNION MATCH (n:Character)-[r1:hasFather]->(m1:Character {name: 'Aerys II Targaryen'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:hasSpouse]->(m0:Character {name: 'Lyanna Stark'}) } OR EXISTS { MATCH (n:Character)-[r1:hasFather]->(m1:Character {name: 'Aerys II Targaryen'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 50.17
+    },
+    {
+      "qid": "870b56dd-f365-4912-aa30-a1a0c76703b0",
+      "gold_cypher": "MATCH (n:Organization)<-[r0:memberOf]-(m0:Character)-[r1:hasFather]->(m1:Character {name: 'Ultimate Wolverine'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 23.01
+    },
+    {
+      "qid": "819c5608-7c40-464c-842b-fcc1628afa3b",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:killedBy]->(m0:Character {name: 'Petyr Baelish'}) RETURN n, m0 as m UNION MATCH (n:Character)-[r1:hasMother]->(m1:Character {name: 'Cersei Lannister'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:killedBy]->(m0:Character {name: 'Petyr Baelish'}) } OR EXISTS { MATCH (n:Character)-[r1:hasMother]->(m1:Character {name: 'Cersei Lannister'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 54.49
+    },
+    {
+      "qid": "f1874a9f-a94e-477c-a929-ef5976cbb335",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasSpouse]-(m0:Character) WITH DISTINCT n RETURN n.name, n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 37.08
+    },
+    {
+      "qid": "d84e25f0-5c1d-481e-8051-c31451886340",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasSpouse]->(m0:Character) WITH DISTINCT n RETURN DISTINCT n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.38
+    },
+    {
+      "qid": "d5f645b5-e479-4f25-864f-2a0a0a2b054c",
+      "gold_cypher": "MATCH (n:Character)-[r0:memberOf]->(m0:Organization {name: 'Midnight Sons'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.96
+    },
+    {
+      "qid": "e702f5e2-c0c5-4dd3-88cb-74595ec52ca3",
+      "gold_cypher": "MATCH (n:Character)-[r0:fromUniverse]->(m0:FictionalUniverse {name: 'Marvel Universe'}),(n:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Red Guardian'}) WITH DISTINCT n RETURN n.name, n.creator",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.98
+    },
+    {
+      "qid": "66dff1c0-de77-40fc-b17c-1a9c644202a1",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:hasMother]->(m0:Character {name: 'Maggie Murdock'}) RETURN n, m0 as m UNION MATCH (n:Character)-[r1:memberOf]->(m1:Organization {name: 'Avengers'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:hasMother]->(m0:Character {name: 'Maggie Murdock'}) } OR EXISTS { MATCH (n:Character)-[r1:memberOf]->(m1:Organization {name: 'Avengers'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 42.01
+    },
+    {
+      "qid": "32273d7b-227d-4674-862e-fc4a92a989fa",
+      "gold_cypher": "MATCH (n:Character)-[r0:memberOf]->(m0:Organization)-[r1:basedIn]->(m1:Location {name: 'Kirky Hassary'}) WITH DISTINCT n WHERE 'spy' IN n.occupation RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.6
+    },
+    {
+      "qid": "a6ca41d9-4398-4a1a-afa0-fd4a8938a68d",
+      "gold_cypher": "MATCH (n:Character {name: 'Druig'}) WITH DISTINCT n RETURN n.creator",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.29
+    },
+    {
+      "qid": "528e14c6-2812-4a5b-9408-cd6e9d945690",
+      "gold_cypher": "MATCH (n:Character)-[r0:fromUniverse]->(m0:FictionalUniverse {name: 'Cosmere'}) WITH DISTINCT n WHERE NOT 'therapist' IN n.occupation RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.43
+    },
+    {
+      "qid": "18c3970d-bd8a-4ad1-81ef-f776f57939ca",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasFather]-(m0:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Bråkmakargatan universe'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.35
+    },
+    {
+      "qid": "0f75d737-0b3f-4720-b3e1-21f40ce06511",
+      "gold_cypher": "CALL { MATCH (n:FictionalUniverse)<-[r0:fromUniverse]-(m0:Organization {name: 'Daily Globe'}) RETURN n, m0 as m UNION MATCH (n:FictionalUniverse)<-[r1:fromUniverse]-(m1:Character {name: 'Fei Lian'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:FictionalUniverse) WHERE EXISTS { MATCH (n:FictionalUniverse)<-[r0:fromUniverse]-(m0:Organization {name: 'Daily Globe'}) } OR EXISTS { MATCH (n:FictionalUniverse)<-[r1:fromUniverse]-(m1:Character {name: 'Fei Lian'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 36.16
+    },
+    {
+      "qid": "72381d24-45b9-4a6c-976e-1ab83b755341",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasStudent]-(m0:Character {name: 'Stick'}),(n:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Milla Donovan'}) WITH DISTINCT n RETURN n.name, n.country_of_citizenship",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 39.5
+    },
+    {
+      "qid": "00c17466-b367-4a91-b076-5c0e8e0b6ba0",
+      "gold_cypher": "CALL { MATCH (n:Character)<-[r0:hasMother]-(m0:Character {name: 'Myrcella Baratheon'}) RETURN n, m0 as m UNION MATCH (n:Character)<-[r1:killedBy]-(m1:Character {name: 'Mace Tyrell'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)<-[r0:hasMother]-(m0:Character {name: 'Myrcella Baratheon'}) } OR EXISTS { MATCH (n:Character)<-[r1:killedBy]-(m1:Character {name: 'Mace Tyrell'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 61.65
+    },
+    {
+      "qid": "025bfb1d-1bb1-4978-84dd-dd5488e30bca",
+      "gold_cypher": "MATCH (n:Character {name: 'Betty Ross'}), (m0:Character {name: 'Ultimate Firestar'}) RETURN n.birth_name = m0.birth_name AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 40.43
+    },
+    {
+      "qid": "facbf2b5-292d-494d-9645-1018f8fe9a37",
+      "gold_cypher": "MATCH (n:Organization)<-[r1:memberOf]-(m1:Character {name: 'Jessica Drew'}) OPTIONAL MATCH (n:Organization)<-[r0:memberOf]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 26.41
+    },
+    {
+      "qid": "ea0512f3-9997-45dc-a7a6-81756c4a4106",
+      "gold_cypher": "MATCH (n:Organization)<-[r0:memberOf]-(m0:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Cyclops'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 28.7
+    },
+    {
+      "qid": "fd8b8e37-609a-47c5-bc11-eb3456ba46f8",
+      "gold_cypher": "MATCH (n:Character)-[r1:hasFather]->(m1:Character {name: 'Clancy Bouvier'}) OPTIONAL MATCH (n:Character)<-[r0:hasMother]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 28.2
+    },
+    {
+      "qid": "09d172d7-9970-42cc-86de-5b14da7420e7",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasSpouse]-(m0:Character),(n:Character)<-[r1:killedBy]-(m0:Character) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.95
+    },
+    {
+      "qid": "39b773ee-15d6-4eea-91e1-be8a562d86ad",
+      "gold_cypher": "MATCH (n:Location)<-[r0:bornIn]-(m0:Character)-[r1:memberOf]->(m1:Organization {name: 'Brotherhood Without Banners'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.46
+    },
+    {
+      "qid": "773bc77f-48d4-45d6-beda-1cde13b2c574",
+      "gold_cypher": "MATCH (n:Character)<-[r0:killedBy]-(m0:Character)-[r1:hasStudent]->(m1:Character {name: 'Yuno Gasai'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 24.16
+    },
+    {
+      "qid": "560aa50f-e4fc-49e3-827c-d752602642cd",
+      "gold_cypher": "MATCH (n:Location)<-[r0:bornIn]-(m0:Character)-[r1:killedBy]->(m1:Character {name: 'Jon Snow'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 22.47
+    },
+    {
+      "qid": "893b96db-f66c-48c1-8044-106c0927a5e5",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasFather]-(m0:Character)<-[r1:hasFather]-(m1:Character {name: 'Socks Heeler'}) WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Character)<-[r0:hasFather]-(m0:Character)<-[r1:hasFather]-(m1:Character {name: 'Socks Heeler'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 24.02
+    },
+    {
+      "qid": "bc6c7825-71dd-4c45-b0d8-58a34c0f8a43",
+      "gold_cypher": "MATCH (n:Location)<-[r0:bornIn]-(m0:Character),(n:Location)<-[r1:diedIn]-(m0:Character) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.85
+    },
+    {
+      "qid": "2db7aa77-beea-417c-beb4-f828bd60f67b",
+      "gold_cypher": "MATCH (n:Character)-[r0:fromUniverse]->(m0:FictionalUniverse)<-[r1:fromUniverse]-(m1:Character {name: 'Nanase'}) WITH DISTINCT n UNWIND n.occupation AS prop RETURN DISTINCT prop",
+      "sent": "MATCH (n:Character)-[r0:fromUniverse]->(m0:FictionalUniverse)<-[r1:fromUniverse]-(m1:Character {name: 'Nanase'}) WHERE id(r0) <> id(r1) WITH DISTINCT n UNWIND n.occupation AS prop RETURN DISTINCT prop",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 31.13
+    },
+    {
+      "qid": "2800c912-0b72-4ebb-a14c-e242351a946f",
+      "gold_cypher": "MATCH (n:Character)-[r0:killedBy]->(m0:Character {name: 'Ramsay Bolton'}),(n:Character)-[r1:hasMother]->(m1:Character {name: 'Catelyn Stark'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 28.08
+    },
+    {
+      "qid": "0fa1aba2-ae80-4b17-8a4b-18e8e8df3a14",
+      "gold_cypher": "CALL { MATCH (n:Character)<-[r0:killedBy]-(m0:Character {name: 'Demon King of Confusion'}) RETURN n, m0 as m UNION MATCH (n:Character)<-[r1:hasStudent]-(m1:Character {name: 'Xuanzang'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)<-[r0:killedBy]-(m0:Character {name: 'Demon King of Confusion'}) } OR EXISTS { MATCH (n:Character)<-[r1:hasStudent]-(m1:Character {name: 'Xuanzang'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 38.77
+    },
+    {
+      "qid": "2f1e9864-dbe7-4da4-8872-b05238d330a5",
+      "gold_cypher": "MATCH (n:Character)<-[r1:hasStudent]-(m1:Character {name: 'Stick'}) OPTIONAL MATCH (n:Character)-[r0:memberOf]->(m0:Organization) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 24.7
+    },
+    {
+      "qid": "bf384648-d5a7-46cb-a394-c8e6c8bad408",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasFather]->(m0:Character {name: 'Kevan Lannister'}),(n:Character)-[r1:diedIn]->(m1:Location {name: 'Great Sept of Baelor'}) WITH DISTINCT n RETURN n.name, n.occupation",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.12
+    },
+    {
+      "qid": "d0c68946-267c-4ff1-9924-2436779c3975",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasFather]-(m0:Character)-[r1:hasMother]->(m1:Character {name: 'Lady Wang'}) WITH DISTINCT n RETURN n.name, n.creator",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 23.62
+    },
+    {
+      "qid": "ab08b276-0b94-4185-9f17-b910dd0d0ac1",
+      "gold_cypher": "MATCH (n:Character)<-[r0:killedBy]-(m0:Character {name: 'Takao Hiyama'}),(n:Character)<-[r1:hasStudent]-(m1:Character {name: 'Takao Hiyama'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 29.06
+    },
+    {
+      "qid": "14df2301-8fc2-4602-8ae4-924fc87e57df",
+      "gold_cypher": "MATCH (n:FictionalUniverse)<-[r0:fromUniverse]-(m0:Organization {name: 'Sinister Six'}) WITH DISTINCT n RETURN n.name, n.inception_year",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.14
+    },
+    {
+      "qid": "127a06e4-2a6f-4ed7-96d6-12ae7686a941",
+      "gold_cypher": "MATCH (n:Character)-[r0:killedBy]->(m0:Character {name: 'Cao Hong'}) WITH DISTINCT n UNWIND n.country_of_citizenship AS prop RETURN DISTINCT prop",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 22.14
+    },
+    {
+      "qid": "2a8cdda7-bc21-45d9-9b32-f21bf88d28d0",
+      "gold_cypher": "MATCH (n:Character)-[r0:diedIn]->(m0:Location),(n:Character)-[r1:bornIn]->(m0:Location) WITH DISTINCT n RETURN count(DISTINCT n.creator)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.48
+    },
+    {
+      "qid": "0bdcb028-9278-49a6-9c62-62326e580b73",
+      "gold_cypher": "MATCH (n:Character)-[r1:killedBy]->(m1:Character {name: 'Arya Stark'}) OPTIONAL MATCH (n:Character)<-[r0:hasFather]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 32.58
+    },
+    {
+      "qid": "d8ffb6e2-f062-4d63-bdbe-03f1cf1b2641",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasSpouse]-(m0:Character {name: 'Trixie Heeler'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.03
+    },
+    {
+      "qid": "7065849e-5efb-4817-9ed2-99b49cafed69",
+      "gold_cypher": "MATCH (n:Character)<-[r1:hasStudent]-(m1:Character {name: 'Takao Hiyama'}) OPTIONAL MATCH (n:Character)<-[r0:killedBy]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 25.26
+    },
+    {
+      "qid": "075d3701-4c76-442a-94fa-8b5a818b9bc5",
+      "gold_cypher": "MATCH (n:Character)-[r0:killedBy]->(m0:Character),(n:Character)-[r1:hasSpouse]->(m0:Character) WITH DISTINCT n WHERE NOT 'Han' IN n.country_of_citizenship RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 31.08
+    },
+    {
+      "qid": "1d454724-b7b5-4fc0-83ca-925fc6236713",
+      "gold_cypher": "MATCH (n:Character)-[r0:killedBy]->(m0:Character),(n:Character)-[r1:hasSpouse]->(m0:Character) WITH DISTINCT n WHERE NOT 'war chief' IN n.occupation RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 32.21
+    },
+    {
+      "qid": "d76a50ab-f1e8-4fd9-832c-75cd330ac46e",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasMother]->(m0:Character) WITH DISTINCT n RETURN DISTINCT n.birth_name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.5
+    },
+    {
+      "qid": "ddce10b1-1c13-4a82-984f-4a30f83396b9",
+      "gold_cypher": "MATCH (n:Character)-[r1:bornIn]->(m1:Location {name: 'King\\'s Landing'}) OPTIONAL MATCH (n:Character)<-[r0:hasMother]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.33
+    },
+    {
+      "qid": "c7ab146f-580e-4bfb-a012-a8f0ffcb1925",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasSpouse]->(m0:Character) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 30.05
+    },
+    {
+      "qid": "aafe2749-e09a-4a64-8860-325cc3a633e6",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasStudent]-(m0:Character {name: 'Cai Yong'}) WITH DISTINCT n RETURN n.name, n.occupation",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.3
+    },
+    {
+      "qid": "7305f0b4-37e2-4546-bf0f-d221262d27e8",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:killedBy]->(m0:Character {name: 'Gregor Clegane'}) RETURN n, m0 as m UNION MATCH (n:Character)-[r1:bornIn]->(m1:Location {name: 'Dragonstone'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:killedBy]->(m0:Character {name: 'Gregor Clegane'}) } OR EXISTS { MATCH (n:Character)-[r1:bornIn]->(m1:Location {name: 'Dragonstone'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 31.66
+    },
+    {
+      "qid": "359424c7-8109-465e-9af1-ab5fba0836bd",
+      "gold_cypher": "MATCH (n:Character)-[r0:memberOf]->(m0:Organization) WITH DISTINCT n RETURN DISTINCT n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.65
+    },
+    {
+      "qid": "7fc792c7-f1f9-413b-bb66-763297414f06",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasMother]->(m0:Character {name: 'Lulubelle Loon'}) WITH DISTINCT n RETURN DISTINCT n.creator",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.52
+    },
+    {
+      "qid": "7aa7f558-2c97-4d7e-b2bc-881726a4ac59",
+      "gold_cypher": "MATCH (n:Character)-[r0:killedBy]->(m0:Character {name: 'Stannis Baratheon'}),(n:Character)-[r1:hasFather]->(m1:Character {name: 'Stannis Baratheon'}) WITH DISTINCT n RETURN n.name, n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 17.06
+    },
+    {
+      "qid": "32abbc76-7307-45f3-9539-5f8e10323230",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:diedIn]->(m0:Location {name: 'King\\'s Landing'}) RETURN n, m0 as m UNION MATCH (n:Character)-[r1:hasFather]->(m1:Character {name: 'Steffon Baratheon'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:diedIn]->(m0:Location {name: 'King\\'s Landing'}) } OR EXISTS { MATCH (n:Character)-[r1:hasFather]->(m1:Character {name: 'Steffon Baratheon'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 24.55
+    },
+    {
+      "qid": "da6f872a-5775-4f80-aa58-d2d96425708e",
+      "gold_cypher": "MATCH (n:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Marvel Universe'}) OPTIONAL MATCH (n:Character)<-[r0:killedBy]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 38.14
+    },
+    {
+      "qid": "799cd3a0-0b73-4b59-a36f-373f5c5b65e4",
+      "gold_cypher": "MATCH (n:Location)<-[r0:diedIn]-(m0:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'World of Ice and Fire'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.81
+    },
+    {
+      "qid": "7971b568-2912-420a-a1ad-c82b2560a7c6",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:memberOf]->(m0:Organization {name: 'Avengers'}) RETURN n, m0 as m UNION MATCH (n:Character)-[r1:hasSpouse]->(m1:Character {name: 'Viper'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:memberOf]->(m0:Organization {name: 'Avengers'}) } OR EXISTS { MATCH (n:Character)-[r1:hasSpouse]->(m1:Character {name: 'Viper'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 28.05
+    },
+    {
+      "qid": "d50ae51c-c3d5-4d8d-859c-26333de681ac",
+      "gold_cypher": "MATCH (n:Location)<-[r0:diedIn]-(m0:Character)-[r1:memberOf]->(m1:Organization {name: 'Brotherhood Without Banners'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.79
+    },
+    {
+      "qid": "6817eedb-cb5f-4c62-b652-2cd058f138b5",
+      "gold_cypher": "MATCH (n:Location)<-[r0:basedIn]-(m0:Organization {name: 'Night\\'s Watch'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.94
+    },
+    {
+      "qid": "197a8a64-9c77-4d0d-bf13-df25e7b4727e",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasFather]->(m0:Character),(n:Character)-[r1:killedBy]->(m0:Character) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.95
+    },
+    {
+      "qid": "4eb5c2b3-36f6-4acf-9479-b7fc5fcc233d",
+      "gold_cypher": "MATCH (n:Character)-[r1:bornIn]->(m1:Location {name: 'Dragonstone'}) OPTIONAL MATCH (n:Character)<-[r0:hasMother]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.24
+    },
+    {
+      "qid": "f20db99e-9f19-4fc6-878d-20c27d47341e",
+      "gold_cypher": "MATCH (n:Character)-[r1:diedIn]->(m1:Location {name: 'Dorne'}) OPTIONAL MATCH (n:Character)<-[r0:hasMother]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.07
+    },
+    {
+      "qid": "9c603952-4f3e-4352-82ce-13b8ff626372",
+      "gold_cypher": "MATCH (n:Character)-[r0:killedBy]->(m0:Character {name: 'Bian Hong'}),(n:Character)-[r1:hasSpouse]->(m1:Character {name: 'Lady Xu'}) WITH DISTINCT n RETURN n.name, n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.89
+    },
+    {
+      "qid": "7c84e66f-3534-4c94-b20c-fd2b13743938",
+      "gold_cypher": "MATCH (n:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Bambi universe'}) OPTIONAL MATCH (n:Character)<-[r0:hasMother]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 23.08
+    },
+    {
+      "qid": "6d1ebd7d-3963-44e4-9244-9e1b0b9d9281",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasMother]-(m0:Character)<-[r1:killedBy]-(m1:Character {name: 'Lancel Lannister'}) WITH DISTINCT n RETURN n.name, n.country_of_citizenship",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 25.48
+    },
+    {
+      "qid": "6fef3d99-ab39-40b8-9c70-21cfba9e9d22",
+      "gold_cypher": "MATCH (n:Character)-[r0:killedBy]->(m0:Character),(n:Character)-[r1:hasFather]->(m0:Character) WITH DISTINCT n RETURN n.name, n.occupation",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 17.63
+    },
+    {
+      "qid": "ea560118-3422-46b7-a0d5-3ba3b0ff4ec8",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasStudent]->(m0:Character)<-[r1:killedBy]-(m1:Character {name: 'Baigujing'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.61
+    },
+    {
+      "qid": "b0694919-729f-43bf-899a-d7ee4d77684d",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasFather]->(m0:Character)-[r1:hasFather]->(m1:Character {name: 'Cao Song'}) WITH DISTINCT n RETURN DISTINCT n.gender",
+      "sent": "MATCH (n:Character)-[r0:hasFather]->(m0:Character)-[r1:hasFather]->(m1:Character {name: 'Cao Song'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN DISTINCT n.gender",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 22.53
+    },
+    {
+      "qid": "ae00427b-b727-40a1-ae7f-d2b21d7ba7ef",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasStudent]->(m0:Character)-[r1:bornIn]->(m1:Location {name: 'Mount Huaguo'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.93
+    },
+    {
+      "qid": "a2ab1b68-3012-4e78-97c8-4012b471ee35",
+      "gold_cypher": "MATCH (n:Organization)<-[r0:memberOf]-(m0:Character)<-[r1:hasStudent]-(m1:Character {name: 'Stick'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 27.05
+    },
+    {
+      "qid": "7b102e7e-625b-4681-9ea0-6b3264280606",
+      "gold_cypher": "MATCH (n:Character)-[r1:memberOf]->(m1:Organization {name: 'Heroes for Hire'}) OPTIONAL MATCH (n:Character)<-[r0:hasStudent]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.91
+    },
+    {
+      "qid": "74bfec6c-3598-455f-928d-f69af6ab5206",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasFather]->(m0:Character)<-[r1:killedBy]-(m1:Character {name: 'Euron Greyjoy'}) WITH DISTINCT n RETURN DISTINCT n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 24.88
+    },
+    {
+      "qid": "c6fa40c8-272b-4add-a715-a9bf23c57525",
+      "gold_cypher": "MATCH (n:Organization)<-[r0:memberOf]-(m0:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Scarlet Witch'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 26.26
+    },
+    {
+      "qid": "67121023-1f7c-4609-8bfb-7d727026671b",
+      "gold_cypher": "MATCH (n:Character)<-[r1:hasStudent]-(m1:Character {name: 'Xuanzang'}) OPTIONAL MATCH (n:Character)<-[r0:hasStudent]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.75
+    },
+    {
+      "qid": "335a8e5b-e84e-48ff-bcfc-dd076742b25c",
+      "gold_cypher": "MATCH (n:Organization)-[r0:basedIn]->(m0:Location {name: 'New New York'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.04
+    },
+    {
+      "qid": "e102bb8d-ba38-4286-89d8-d45b3e884012",
+      "gold_cypher": "CALL { MATCH (n:Character)<-[r0:killedBy]-(m0:Character {name: 'Loras Tyrell'}) RETURN n, m0 as m UNION MATCH (n:Character)<-[r1:hasMother]-(m1:Character {name: 'Tommen Baratheon'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)<-[r0:killedBy]-(m0:Character {name: 'Loras Tyrell'}) } OR EXISTS { MATCH (n:Character)<-[r1:hasMother]-(m1:Character {name: 'Tommen Baratheon'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 28.52
+    },
+    {
+      "qid": "adb430ce-d226-4607-a724-d97c21e94df2",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasMother]-(m0:Character) WITH DISTINCT n WHERE 'geneticist' IN n.occupation RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.24
+    },
+    {
+      "qid": "f0b85281-9d4b-4804-b774-1185f1ea466b",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasMother]->(m0:Character {name: 'Cersei Lannister'}),(n:Character)-[r1:killedBy]->(m1:Character {name: 'Ellaria Sand'}) WITH DISTINCT n RETURN n.name, n.country_of_citizenship",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.99
+    },
+    {
+      "qid": "28d846af-fa4c-43d4-aaf4-3f5b30c9b17f",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasMother]-(m0:Character)-[r1:killedBy]->(m1:Character {name: 'Stannis Baratheon'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.27
+    },
+    {
+      "qid": "146e59c8-f352-4106-95c3-0f4a58817b00",
+      "gold_cypher": "MATCH (n:Character)<-[r0:killedBy]-(m0:Character)-[r1:hasFather]->(m1:Character {name: 'Rhaegar Targaryen'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 17.48
+    },
+    {
+      "qid": "9d6b52f2-d152-4e78-b4dd-73d8a70b3075",
+      "gold_cypher": "MATCH (n:Character)-[r0:memberOf]->(m0:Organization {name: 'X-Factor'}),(n:Character)-[r1:memberOf]->(m1:Organization {name: 'Fallen Angels'}) WITH DISTINCT n WHERE 'thief' IN n.occupation RETURN n.name",
+      "sent": "MATCH (n:Character)-[r0:memberOf]->(m0:Organization {name: 'X-Factor'}),(n:Character)-[r1:memberOf]->(m1:Organization {name: 'Fallen Angels'}) WHERE id(r0) <> id(r1) WITH DISTINCT n WHERE 'thief' IN n.occupation RETURN n.name",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.27
+    },
+    {
+      "qid": "e1c72b12-3030-4e8e-a670-d55772680113",
+      "gold_cypher": "MATCH (n:Location)<-[r0:basedIn]-(m0:Organization {name: 'Planet Express'}),(n:Location)<-[r1:bornIn]-(m1:Character {name: 'Leela'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 18.0
+    },
+    {
+      "qid": "c540c788-57c0-42a0-add0-498688baf958",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasStudent]->(m0:Character)<-[r1:hasStudent]-(m1:Character {name: 'Xuanzang'}) WITH DISTINCT n RETURN n.name, n.birth_name",
+      "sent": "MATCH (n:Character)-[r0:hasStudent]->(m0:Character)<-[r1:hasStudent]-(m1:Character {name: 'Xuanzang'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name, n.birth_name",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.03
+    },
+    {
+      "qid": "d17121c1-6577-4d89-92f7-bc135c8099aa",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasMother]-(m0:Character)-[r1:memberOf]->(m1:Organization {name: 'Defenders'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.25
+    },
+    {
+      "qid": "cb66aa60-706d-438f-ab38-145d9254b54b",
+      "gold_cypher": "CALL { MATCH (n:FictionalUniverse)<-[r0:fromUniverse]-(m0:Character {name: 'Maha Yogi'}) RETURN n, m0 as m UNION MATCH (n:FictionalUniverse)<-[r1:fromUniverse]-(m1:Organization {name: 'MI-13'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:FictionalUniverse) WHERE EXISTS { MATCH (n:FictionalUniverse)<-[r0:fromUniverse]-(m0:Character {name: 'Maha Yogi'}) } OR EXISTS { MATCH (n:FictionalUniverse)<-[r1:fromUniverse]-(m1:Organization {name: 'MI-13'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 22.44
+    },
+    {
+      "qid": "0654411c-5e76-4da2-9f15-6d2ace86d93f",
+      "gold_cypher": "MATCH (n:Organization)-[r0:basedIn]->(m0:Location {name: 'Kirky Hassary'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.07
+    },
+    {
+      "qid": "1df29512-c6e9-4076-b12b-3d733febc868",
+      "gold_cypher": "MATCH (n:Character)-[r1:memberOf]->(m1:Organization {name: 'Kingsguard'}) OPTIONAL MATCH (n:Character)<-[r0:killedBy]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.58
+    },
+    {
+      "qid": "2b9a5e3f-9902-4bd1-8eb1-7c00167734a0",
+      "gold_cypher": "MATCH (n:Character)-[r0:killedBy]->(m0:Character)-[r1:killedBy]->(m1:Character {name: 'Jaime Lannister'}) WITH DISTINCT n UNWIND n.occupation AS prop RETURN DISTINCT prop",
+      "sent": "MATCH (n:Character)-[r0:killedBy]->(m0:Character)-[r1:killedBy]->(m1:Character {name: 'Jaime Lannister'}) WHERE id(r0) <> id(r1) WITH DISTINCT n UNWIND n.occupation AS prop RETURN DISTINCT prop",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.61
+    },
+    {
+      "qid": "71fd7826-a492-489b-b00e-cb3e02fd2db5",
+      "gold_cypher": "MATCH (n:Organization)-[r0:basedIn]->(m0:Location)<-[r1:diedIn]-(m1:Character {name: 'Jon Snow'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 18.36
+    },
+    {
+      "qid": "eb7c8d06-042a-406b-acdf-d20085cad988",
+      "gold_cypher": "MATCH (n:Location)<-[r0:basedIn]-(m0:Organization)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'World of Ice and Fire'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.22
+    },
+    {
+      "qid": "d4984506-70e5-49dc-ac2c-dfd88763e6c9",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasMother]->(m0:Character {name: 'Lady Wu'}),(n:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Lady Wang'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.37
+    },
+    {
+      "qid": "8de6f40e-42c3-4d01-becd-5e72ed10fffa",
+      "gold_cypher": "MATCH (n:Character)-[r0:killedBy]->(m0:Character) WITH DISTINCT n RETURN DISTINCT n.creator",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.94
+    },
+    {
+      "qid": "a2a5ac5a-bf86-4331-994e-e17ad5ca356a",
+      "gold_cypher": "MATCH (n:Character)-[r1:killedBy]->(m1:Character {name: 'Gan Ning'}) OPTIONAL MATCH (n:Character)<-[r0:hasFather]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.32
+    },
+    {
+      "qid": "b846ab1a-0d05-4efd-baec-7645ec718048",
+      "gold_cypher": "MATCH (n:Location)<-[r0:bornIn]-(m0:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Renly Baratheon'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 15.48
+    },
+    {
+      "qid": "de10f3bb-755e-465f-9f03-cf84d0c36d55",
+      "gold_cypher": "MATCH (n:Organization)<-[r0:memberOf]-(m0:Character)-[r1:bornIn]->(m1:Location {name: 'Asgard'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.74
+    },
+    {
+      "qid": "5ed19b70-ee31-4177-aee2-1463d3076ddc",
+      "gold_cypher": "MATCH (n:Location)<-[r0:diedIn]-(m0:Character)-[r1:hasFather]->(m1:Character {name: 'Maekar I Targaryen'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.53
+    },
+    {
+      "qid": "5f5c2113-753a-42a3-b474-d45ef2014732",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasStudent]-(m0:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Future Diary universe'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.59
+    },
+    {
+      "qid": "d5f95ecc-c522-4ec6-be6e-e2ef1d745b54",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasMother]-(m0:Character)<-[r1:hasStudent]-(m1:Character {name: 'Stick'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.1
+    },
+    {
+      "qid": "bbc64d8a-5372-4c61-ac3b-ee2b56c5d522",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasMother]-(m0:Character)-[r1:hasFather]->(m1:Character {name: 'Liu Biao'}) WITH DISTINCT n RETURN n.name, n.birth_name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.25
+    },
+    {
+      "qid": "1901cf47-d89b-4bc3-bc39-306208288e17",
+      "gold_cypher": "MATCH (n:Location)<-[r0:bornIn]-(m0:Character {name: 'Ygritte'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.33
+    },
+    {
+      "qid": "a98ac8ca-2488-4b88-b03f-cf6e476b6218",
+      "gold_cypher": "MATCH (n:Character)-[r0:diedIn]->(m0:Location)<-[r1:bornIn]-(m1:Character {name: 'Liu Shan'}) WITH DISTINCT n RETURN n.name, n.creator",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.45
+    },
+    {
+      "qid": "160b8a6f-dc6b-43d3-aeb7-7ebf09bea69b",
+      "gold_cypher": "MATCH (n:Character)<-[r0:killedBy]-(m0:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'The Romance of the Three Kingdoms universe'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.37
+    },
+    {
+      "qid": "127f4f83-d824-48e7-80be-41db300333cf",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasMother]-(m0:Character)<-[r1:hasFather]-(m1:Character {name: 'Liu Xuan'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.94
+    },
+    {
+      "qid": "8fd2bcd1-50d1-4193-938a-326fb83cf2b8",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasStudent]->(m0:Character),(n:Character)-[r1:killedBy]->(m0:Character) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.17
+    },
+    {
+      "qid": "2a7531ea-4141-41a9-9d79-ccbdb67a0d6c",
+      "gold_cypher": "MATCH (n:Character)-[r1:memberOf]->(m1:Organization {name: 'Cabal'}) OPTIONAL MATCH (n:Character)-[r0:memberOf]->(m0:Organization) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.53
+    },
+    {
+      "qid": "5beda893-cd5d-477b-aca0-188fe6e63556",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasMother]->(m0:Character {name: 'Lady Wu'}),(n:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'The Romance of the Three Kingdoms universe'}) WITH DISTINCT n RETURN n.name, n.birth_name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 15.68
+    },
+    {
+      "qid": "a7b7b894-5209-4295-972f-7144e745aa48",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:hasFather]->(m0:Character {name: 'Magus'}) RETURN n, m0 as m UNION MATCH (n:Character)-[r1:memberOf]->(m1:Organization {name: 'New Mutants'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:hasFather]->(m0:Character {name: 'Magus'}) } OR EXISTS { MATCH (n:Character)-[r1:memberOf]->(m1:Organization {name: 'New Mutants'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.15
+    },
+    {
+      "qid": "c3b0d6f8-f7a4-4edc-a027-1716ee9bd647",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasFather]-(m0:Character),(n:Character)<-[r1:killedBy]-(m0:Character) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.39
+    },
+    {
+      "qid": "14f6e643-456e-45f8-be3a-3a195f13f4c4",
+      "gold_cypher": "MATCH (n:Character {name: 'Feral'}), (m0:Character {name: 'Nightcrawler'}) RETURN n.birth_name = m0.birth_name AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.11
+    },
+    {
+      "qid": "bd06629b-c699-42f1-91d3-866ac3f34d36",
+      "gold_cypher": "MATCH (n:Character)<-[r0:killedBy]-(m0:Character {name: 'Jiao Bing'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.29
+    },
+    {
+      "qid": "241a4e0f-7836-4ad8-8a24-d3222826017e",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:diedIn]->(m0:Location {name: 'Westeros'}) RETURN n, m0 as m UNION MATCH (n:Character)-[r1:hasMother]->(m1:Character {name: 'Melessa Tarly'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:diedIn]->(m0:Location {name: 'Westeros'}) } OR EXISTS { MATCH (n:Character)-[r1:hasMother]->(m1:Character {name: 'Melessa Tarly'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 20.27
+    },
+    {
+      "qid": "c8fdd8f6-bb90-4040-b37c-7583ae325d6e",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasFather]-(m0:Character) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 15.54
+    },
+    {
+      "qid": "454effca-2525-4631-b4a8-8e38fdffb7cf",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasMother]->(m0:Character {name: 'Minisa Tully'}),(n:Character)-[r1:bornIn]->(m1:Location {name: 'Riverrun'}) WITH DISTINCT n RETURN DISTINCT n.creator",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 15.97
+    },
+    {
+      "qid": "bad0dc2c-bad3-4eff-9d35-4508d6e6f476",
+      "gold_cypher": "MATCH (n:FictionalUniverse)<-[r0:fromUniverse]-(m0:Character {name: 'Cao Wenshu'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.09
+    },
+    {
+      "qid": "1283fa34-82bb-4c54-b1a3-aa4520611a36",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasStudent]-(m0:Character) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.48
+    },
+    {
+      "qid": "c8b2abc5-49de-494d-96c3-51f005af15c5",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasSpouse]-(m0:Character {name: 'Trixie Heeler'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.82
+    },
+    {
+      "qid": "24cc9025-19da-4f70-9586-330d1e35ac4f",
+      "gold_cypher": "MATCH (n:Character)-[r0:bornIn]->(m0:Location {name: 'King\\'s Landing'}),(n:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Alysanne Targaryen'}) WITH DISTINCT n RETURN n.name, n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.8
+    },
+    {
+      "qid": "d4d23d57-a338-4356-ba69-b4fc88af1191",
+      "gold_cypher": "MATCH (n:Location)<-[r0:basedIn]-(m0:Organization)<-[r1:memberOf]-(m1:Character {name: 'Samwell Tarly'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.53
+    },
+    {
+      "qid": "d9e3b160-a3fa-4da1-9ee0-335f69ed384d",
+      "gold_cypher": "MATCH (n:Character)<-[r0:killedBy]-(m0:Character) WITH DISTINCT n WHERE NOT 'terrorist' IN n.occupation RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 18.41
+    },
+    {
+      "qid": "5287e50c-c999-431d-bde8-d4db88be889a",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasSpouse]->(m0:Character {name: 'Mystique'}) WITH DISTINCT n RETURN n.name, n.creator",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.37
+    },
+    {
+      "qid": "743ec4f1-da62-4231-8d87-179984362622",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasStudent]-(m0:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Journey to the West universe'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.62
+    },
+    {
+      "qid": "bb687968-e32c-464c-9619-c7ac3ba10ed4",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasSpouse]->(m0:Character),(n:Character)-[r1:killedBy]->(m0:Character) WITH DISTINCT n RETURN n.name, n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.59
+    },
+    {
+      "qid": "9be25d8e-67fc-4194-b8f3-27023d506d07",
+      "gold_cypher": "MATCH (n:Character)-[r0:bornIn]->(m0:Location {name: 'Metropolis'}) WITH DISTINCT n RETURN n.name, n.birth_name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.74
+    },
+    {
+      "qid": "fdbcbdf4-d1e2-41fd-8990-49682420a131",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:hasSpouse]->(m0:Character {name: 'Guo Guifei'}) RETURN n, m0 as m UNION MATCH (n:Character)<-[r1:hasFather]-(m1:Character {name: 'Cao Lin'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:hasSpouse]->(m0:Character {name: 'Guo Guifei'}) } OR EXISTS { MATCH (n:Character)<-[r1:hasFather]-(m1:Character {name: 'Cao Lin'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 24.22
+    },
+    {
+      "qid": "36368662-1b97-4a46-a367-147da98a1b44",
+      "gold_cypher": "MATCH (n:Location)<-[r0:bornIn]-(m0:Character)-[r1:diedIn]->(m1:Location {name: 'Dorne'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.24
+    },
+    {
+      "qid": "ea4bcc71-4a4a-4158-8620-489cab5d0d30",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasFather]-(m0:Character)-[r1:bornIn]->(m1:Location {name: 'The Riverlands'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.6
+    },
+    {
+      "qid": "40d4ba4c-fd83-480a-ac75-28ce10cf8a1a",
+      "gold_cypher": "MATCH (n:Character)-[r1:diedIn]->(m1:Location {name: 'Twins'}) OPTIONAL MATCH (n:Character)-[r0:memberOf]->(m0:Organization) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.07
+    },
+    {
+      "qid": "017fdb80-d699-44f6-a520-25d3d8dbd76c",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasFather]->(m0:Character {name: 'Baron Strucker'}),(n:Character)-[r1:memberOf]->(m1:Organization {name: 'Thunderbolts'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.75
+    },
+    {
+      "qid": "bda7e832-edaf-4b74-b699-455ca4e6e052",
+      "gold_cypher": "MATCH (n:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Marvel Universe'}) OPTIONAL MATCH (n:Character)<-[r0:hasStudent]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 32.62
+    },
+    {
+      "qid": "2931ed14-cb38-41eb-90cc-7085fd9ea9fa",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:memberOf]->(m0:Organization {name: 'Brotherhood of Mutants'}) RETURN n, m0 as m UNION MATCH (n:Character)-[r1:memberOf]->(m1:Organization {name: 'X-Men'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:memberOf]->(m0:Organization {name: 'Brotherhood of Mutants'}) } OR EXISTS { MATCH (n:Character)-[r1:memberOf]->(m1:Organization {name: 'X-Men'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.52
+    },
+    {
+      "qid": "02f75164-8d47-4710-80b0-1c308af90bc1",
+      "gold_cypher": "MATCH (n:Location)<-[r0:diedIn]-(m0:Character)-[r1:killedBy]->(m1:Character {name: 'Huang Zhong'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.59
+    },
+    {
+      "qid": "02ec5a2b-6a04-4c5e-8c3f-945b6c84c32a",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasMother]-(m0:Character) WITH DISTINCT n UNWIND n.country_of_citizenship AS prop RETURN DISTINCT prop",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.56
+    },
+    {
+      "qid": "fc1ea19c-4a5b-45d9-9adf-19747ef82c36",
+      "gold_cypher": "MATCH (n:Character)<-[r0:killedBy]-(m0:Character)-[r1:hasSpouse]->(m1:Character {name: 'Jeyne Westerling'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.72
+    },
+    {
+      "qid": "c8448d31-e132-44c3-b70a-40b43b1254a0",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasStudent]->(m0:Character)-[r1:hasSpouse]->(m1:Character {name: 'Milla Donovan'}) WITH DISTINCT n RETURN n.name, n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.39
+    },
+    {
+      "qid": "5a703e5c-8b2e-4d91-99c7-c99746ab9b94",
+      "gold_cypher": "MATCH (n:Location)<-[r0:bornIn]-(m0:Character) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.93
+    },
+    {
+      "qid": "63146250-5247-4974-823e-dbc3371415f6",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasMother]-(m0:Character {name: 'Tommen Baratheon'}),(n:Character)<-[r1:killedBy]-(m1:Character {name: 'Kevan Lannister'}) WITH DISTINCT n RETURN n.name, n.creator",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.5
+    },
+    {
+      "qid": "9987a0e1-1b1e-4130-881c-1c78355aef08",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasStudent]->(m0:Character {name: 'Yuno Gasai'}) WITH DISTINCT n RETURN n.name, n.occupation",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.47
+    },
+    {
+      "qid": "92026828-267d-485d-8a87-b9b5845c8908",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasSpouse]->(m0:Character {name: 'Alerie Tyrell'}),(n:Character)-[r1:killedBy]->(m1:Character {name: 'Cersei Lannister'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.64
+    },
+    {
+      "qid": "1c41ea65-7e24-4855-8030-e6f74c5b787a",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasMother]-(m0:Character {name: 'Celeste Cuckoo'}) WITH DISTINCT n RETURN n.name, n.country_of_citizenship",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.28
+    },
+    {
+      "qid": "4e5f5761-5c3a-417c-87db-4fa509c89c59",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:bornIn]->(m0:Location {name: 'King\\'s Landing'}) RETURN n, m0 as m UNION MATCH (n:Character)-[r1:hasSpouse]->(m1:Character {name: 'Alysanne Targaryen'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:bornIn]->(m0:Location {name: 'King\\'s Landing'}) } OR EXISTS { MATCH (n:Character)-[r1:hasSpouse]->(m1:Character {name: 'Alysanne Targaryen'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 24.54
+    },
+    {
+      "qid": "8d5697bd-5617-45c8-a084-c5eac24977ef",
+      "gold_cypher": "MATCH (n:FictionalUniverse)<-[r0:fromUniverse]-(m0:Character {name: 'Lance Hunter'}) WITH DISTINCT n RETURN n.name, n.inception_year",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.32
+    },
+    {
+      "qid": "0f9a6d6e-e581-449a-9380-17a330274f35",
+      "gold_cypher": "MATCH (n:Character)-[r1:hasMother]->(m1:Character {name: 'Joanna Lannister'}) OPTIONAL MATCH (n:Character)<-[r0:killedBy]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.66
+    },
+    {
+      "qid": "84b90659-1ec7-43c8-92da-f1b8130a0bbd",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasSpouse]-(m0:Character)<-[r1:hasStudent]-(m1:Character {name: 'Stick'}) WITH DISTINCT n RETURN n.name, n.country_of_citizenship",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 20.04
+    },
+    {
+      "qid": "5ed05ae2-67c0-4cd5-b3ba-40a2d61c14b1",
+      "gold_cypher": "MATCH (n:Location)<-[r0:basedIn]-(m0:Organization)<-[r1:memberOf]-(m1:Character {name: 'Eddison Tollett'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.93
+    },
+    {
+      "qid": "5f6f4a9f-884d-4f1b-a279-18c3450c807c",
+      "gold_cypher": "MATCH (n:FictionalUniverse)<-[r0:fromUniverse]-(m0:Character)<-[r1:hasStudent]-(m1:Character {name: 'Guan Yin'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.87
+    },
+    {
+      "qid": "d43468fd-1d27-40f3-88bc-8d007df90ea6",
+      "gold_cypher": "MATCH (n:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Bluey universe'}) OPTIONAL MATCH (n:Character)<-[r0:hasFather]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.52
+    },
+    {
+      "qid": "2300f800-633e-4b25-a465-74b133638cfe",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:hasMother]->(m0:Character {name: 'Lady Wang'}) RETURN n, m0 as m UNION MATCH (n:Character)-[r1:hasSpouse]->(m1:Character {name: 'Lady He'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:hasMother]->(m0:Character {name: 'Lady Wang'}) } OR EXISTS { MATCH (n:Character)-[r1:hasSpouse]->(m1:Character {name: 'Lady He'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 44.17
+    },
+    {
+      "qid": "03e8a960-4d7c-4a81-9db8-75e5d417c81b",
+      "gold_cypher": "MATCH (n:Character)-[r1:memberOf]->(m1:Organization {name: 'X-Men'}) OPTIONAL MATCH (n:Character)<-[r0:hasMother]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 23.47
+    },
+    {
+      "qid": "41483491-9bb0-42ff-9465-f0531338044d",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasStudent]-(m0:Character) WITH DISTINCT n RETURN n.name, n.birth_name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 23.76
+    },
+    {
+      "qid": "c5fb1974-a47e-48ad-9811-64b52843cbb0",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasStudent]-(m0:Character)-[r1:hasStudent]->(m1:Character {name: 'Zhu Bajie'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "sent": "MATCH (n:Character)<-[r0:hasStudent]-(m0:Character)-[r1:hasStudent]->(m1:Character {name: 'Zhu Bajie'}) WHERE id(r0) <> id(r1) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 32.34
+    },
+    {
+      "qid": "ae14794f-64bb-4f46-8ea7-6eab35b73d10",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasSpouse]-(m0:Character),(n:Character)<-[r1:killedBy]-(m0:Character) WITH DISTINCT n RETURN DISTINCT n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 25.2
+    },
+    {
+      "qid": "1bdc8f7e-3027-492f-8605-4a530adc0d8d",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:hasMother]->(m0:Character {name: 'Cassana Baratheon'}) RETURN n, m0 as m UNION MATCH (n:Character)<-[r1:killedBy]-(m1:Character {name: 'Mance Rayder'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:hasMother]->(m0:Character {name: 'Cassana Baratheon'}) } OR EXISTS { MATCH (n:Character)<-[r1:killedBy]-(m1:Character {name: 'Mance Rayder'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 61.45
+    },
+    {
+      "qid": "e4d228a0-da0c-42f4-b175-afe24673db8b",
+      "gold_cypher": "MATCH (n:Character)-[r0:diedIn]->(m0:Location) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.81
+    },
+    {
+      "qid": "cacc052e-1269-4cd6-aaee-090ccfe0df00",
+      "gold_cypher": "MATCH (n:Character)-[r1:memberOf]->(m1:Organization {name: 'Lethal Legion'}) OPTIONAL MATCH (n:Character)<-[r0:hasMother]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 24.66
+    },
+    {
+      "qid": "0de58903-9088-48f4-96bb-93295f6aa1a1",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:hasFather]->(m0:Character {name: 'Yog-Sothoth'}) RETURN n, m0 as m UNION MATCH (n:Character)<-[r1:hasFather]-(m1:Character {name: 'Cthulhu'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:hasFather]->(m0:Character {name: 'Yog-Sothoth'}) } OR EXISTS { MATCH (n:Character)<-[r1:hasFather]-(m1:Character {name: 'Cthulhu'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 46.19
+    },
+    {
+      "qid": "fe477213-9ae0-44bb-bd31-a32dd9f7365b",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasMother]->(m0:Character) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 28.31
+    },
+    {
+      "qid": "0ef659d6-71d9-4892-8c13-95b573551568",
+      "gold_cypher": "MATCH (n:FictionalUniverse)<-[r0:fromUniverse]-(m0:Character)-[r1:hasSpouse]->(m1:Character {name: 'Daimon Hellstrom'}) WITH DISTINCT n RETURN n.name, n.inception_year",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.16
+    },
+    {
+      "qid": "ee96c44b-7d20-4f65-96b8-5e15d52a0529",
+      "gold_cypher": "MATCH (n:Character)-[r1:bornIn]->(m1:Location {name: 'Dragonstone'}) OPTIONAL MATCH (n:Character)<-[r0:hasFather]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.25
+    },
+    {
+      "qid": "01a163d5-0d9a-4988-ad47-117fe3579d97",
+      "gold_cypher": "MATCH (n:Character)-[r1:hasMother]->(m1:Character {name: 'Jean Grey'}) OPTIONAL MATCH (n:Character)-[r0:memberOf]->(m0:Organization) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 32.99
+    },
+    {
+      "qid": "058d1185-51b4-4006-b0b3-2df5f824c594",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasMother]->(m0:Character)-[r1:hasSpouse]->(m1:Character {name: 'Stripe Heeler'}) WITH DISTINCT n RETURN DISTINCT n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 29.47
+    },
+    {
+      "qid": "c710d5e0-183e-4deb-ae3b-bf5bc83bc266",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasStudent]-(m0:Character),(n:Character)<-[r1:killedBy]-(m0:Character) WITH DISTINCT n RETURN n.name, n.creator",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 33.13
+    },
+    {
+      "qid": "c0e43c25-feb1-4b9c-aea1-a8284a6392e1",
+      "gold_cypher": "MATCH (n:Character) WITH DISTINCT n RETURN count(DISTINCT n.gender)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.35
+    },
+    {
+      "qid": "97d308ed-4510-4fb7-8c7a-ad43b11a6d45",
+      "gold_cypher": "MATCH (n:FictionalUniverse)<-[r0:fromUniverse]-(m0:Character)-[r1:hasStudent]->(m1:Character {name: 'Yukiteru Amano'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 28.42
+    },
+    {
+      "qid": "d086f967-d370-4fd5-be4a-913ab4671ac1",
+      "gold_cypher": "MATCH (n:Character)-[r0:bornIn]->(m0:Location),(n:Character)-[r1:diedIn]->(m0:Location) WITH DISTINCT n RETURN DISTINCT n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.9
+    },
+    {
+      "qid": "afbe7ad1-6e50-4488-857c-d259f16b8b1d",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasStudent]->(m0:Character)-[r1:hasSpouse]->(m1:Character {name: 'Milla Donovan'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 24.47
+    },
+    {
+      "qid": "27622291-d50f-4c03-acb7-efe14589e888",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasStudent]->(m0:Character)-[r1:bornIn]->(m1:Location {name: 'Mount Huaguo'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.66
+    },
+    {
+      "qid": "6849bdbb-3fcc-49f0-8849-4380cffdb175",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasMother]-(m0:Character)-[r1:killedBy]->(m1:Character {name: 'Cersei Lannister'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 23.39
+    },
+    {
+      "qid": "3a7dd820-8f67-4e4b-b103-3d812542f468",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:memberOf]->(m0:Organization {name: 'Hellfire Club'}) RETURN n, m0 as m UNION MATCH (n:Character)-[r1:hasFather]->(m1:Character {name: 'Jacob Shaw'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:memberOf]->(m0:Organization {name: 'Hellfire Club'}) } OR EXISTS { MATCH (n:Character)-[r1:hasFather]->(m1:Character {name: 'Jacob Shaw'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 33.18
+    },
+    {
+      "qid": "2eaf55b4-1420-4910-9afc-7c9d827f0df7",
+      "gold_cypher": "MATCH (n:Organization)-[r0:fromUniverse]->(m0:FictionalUniverse {name: 'Known Space'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.73
+    },
+    {
+      "qid": "fe8278df-0e77-4658-822d-8f188a2afe38",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasStudent]->(m0:Character) WITH DISTINCT n RETURN count(DISTINCT n.gender)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.01
+    },
+    {
+      "qid": "599f3166-6c9e-4e23-8bdc-3077405fd757",
+      "gold_cypher": "MATCH (n:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Journey to the West universe'}) OPTIONAL MATCH (n:Character)<-[r0:hasStudent]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 27.71
+    },
+    {
+      "qid": "d50301a7-94fc-4361-aff4-6ba7a5f5a6b9",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:hasMother]->(m0:Character {name: 'Lady Wang'}) RETURN n, m0 as m UNION MATCH (n:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Lady He'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:hasMother]->(m0:Character {name: 'Lady Wang'}) } OR EXISTS { MATCH (n:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Lady He'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 43.7
+    },
+    {
+      "qid": "e85f415c-3a0a-4ec3-a5c5-a46d0d34b543",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasStudent]->(m0:Character) WITH DISTINCT n RETURN count(DISTINCT n.birth_name)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.72
+    },
+    {
+      "qid": "9bb1fbe3-f3b9-40c0-b4b8-8fb02aa518b7",
+      "gold_cypher": "MATCH (n:Organization) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 18.91
+    },
+    {
+      "qid": "e7a0e810-65c8-4672-947c-861400d8a7ef",
+      "gold_cypher": "MATCH (n:Organization)-[r0:fromUniverse]->(m0:FictionalUniverse {name: 'Marvel Universe'}),(n:Organization)<-[r1:memberOf]-(m1:Character {name: 'Kamala Khan'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 22.98
+    },
+    {
+      "qid": "d5554f22-cf6d-4219-ac4f-e1fd3e2b2ca9",
+      "gold_cypher": "MATCH (n:Character)-[r1:hasFather]->(m1:Character {name: 'Li Jing'}) OPTIONAL MATCH (n:Character)<-[r0:hasStudent]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 24.66
+    },
+    {
+      "qid": "5d204b48-5ce0-4d51-a664-bd868789bce2",
+      "gold_cypher": "MATCH (n:Character)-[r0:memberOf]->(m0:Organization {name: 'X-Men'}),(n:Character)<-[r1:hasMother]-(m1:Character {name: 'Wolfsbane'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 22.28
+    },
+    {
+      "qid": "512acdb6-f473-4290-9817-680de705c3e2",
+      "gold_cypher": "MATCH (n:Character)-[r1:diedIn]->(m1:Location {name: 'Great Sept of Baelor'}) OPTIONAL MATCH (n:Character)-[r0:memberOf]->(m0:Organization) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.54
+    },
+    {
+      "qid": "7f539f60-4b6f-4d96-8aad-eeb0b04bbe45",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasSpouse]-(m0:Character)<-[r1:hasFather]-(m1:Character {name: 'Cao Zhang'}) WITH DISTINCT n RETURN n.name, n.occupation",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.88
+    },
+    {
+      "qid": "f100e27b-e0a1-41d8-988d-8cc76bfd78d8",
+      "gold_cypher": "CALL { MATCH (n:FictionalUniverse)<-[r0:fromUniverse]-(m0:Character {name: 'Stryfe'}) RETURN n, m0 as m UNION MATCH (n:FictionalUniverse)<-[r1:fromUniverse]-(m1:Character {name: 'Hope Summers'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:FictionalUniverse) WHERE EXISTS { MATCH (n:FictionalUniverse)<-[r0:fromUniverse]-(m0:Character {name: 'Stryfe'}) } OR EXISTS { MATCH (n:FictionalUniverse)<-[r1:fromUniverse]-(m1:Character {name: 'Hope Summers'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 30.77
+    },
+    {
+      "qid": "10ae08c7-a70d-4e61-81ae-85692cec09f8",
+      "gold_cypher": "MATCH (n:Character)-[r0:fromUniverse]->(m0:FictionalUniverse {name: 'World of Ice and Fire'}),(n:Character)-[r1:diedIn]->(m1:Location {name: 'Dragonstone'}) WITH DISTINCT n WHERE 'warrior' IN n.occupation RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.24
+    },
+    {
+      "qid": "4a9d6bd9-fcbb-45ee-a95f-3fec1b8de314",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasSpouse]-(m0:Character {name: 'Milla Donovan'}),(n:Character)<-[r1:hasStudent]-(m1:Character {name: 'Stick'}) WITH DISTINCT n RETURN n.name, n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 25.85
+    },
+    {
+      "qid": "e3f2bf68-1e45-4cdf-851f-8bf9a8a1c8a7",
+      "gold_cypher": "MATCH (n:Character)-[r0:memberOf]->(m0:Organization {name: 'Wild Pack'}) WITH DISTINCT n WHERE 'Symkaria' IN n.country_of_citizenship RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.99
+    },
+    {
+      "qid": "a6e41c65-e65f-4bc7-a3ef-a80a0ce2bbfa",
+      "gold_cypher": "MATCH (n:Character)-[r0:memberOf]->(m0:Organization)-[r1:basedIn]->(m1:Location {name: 'Kirky Hassary'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.0
+    },
+    {
+      "qid": "bbc1ee55-528b-4bc3-9e8a-6b5fa0377c93",
+      "gold_cypher": "MATCH (n:Organization)-[r0:fromUniverse]->(m0:FictionalUniverse)<-[r1:fromUniverse]-(m1:Character {name: 'Shallan Davar'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "sent": "MATCH (n:Organization)-[r0:fromUniverse]->(m0:FictionalUniverse)<-[r1:fromUniverse]-(m1:Character {name: 'Shallan Davar'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 25.55
+    },
+    {
+      "qid": "b3235e14-99b4-49bf-8d9e-d69c33d3fca0",
+      "gold_cypher": "MATCH (n:Character)<-[r0:killedBy]-(m0:Character),(n:Character)<-[r1:hasStudent]-(m0:Character) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 20.41
+    },
+    {
+      "qid": "110eb4c3-c692-4ac4-9e00-9e1381e99e1c",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:memberOf]->(m0:Organization {name: 'Brotherhood Without Banners'}) RETURN n, m0 as m UNION MATCH (n:Character)-[r1:bornIn]->(m1:Location {name: 'King\\'s Landing'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:memberOf]->(m0:Organization {name: 'Brotherhood Without Banners'}) } OR EXISTS { MATCH (n:Character)-[r1:bornIn]->(m1:Location {name: 'King\\'s Landing'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 22.4
+    },
+    {
+      "qid": "be44226e-0ce6-4b9d-8638-aa24d63d4531",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasStudent]->(m0:Character {name: 'Zhu Bajie'}) WITH DISTINCT n RETURN n.name, n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.69
+    },
+    {
+      "qid": "ca5940f8-4b39-4c54-b9da-79b108c0163c",
+      "gold_cypher": "MATCH (n:Location)<-[r0:bornIn]-(m0:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Earth-167'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.2
+    },
+    {
+      "qid": "7e8a54df-6d96-47f4-b988-7e784bb18572",
+      "gold_cypher": "MATCH (n:Character)<-[r0:killedBy]-(m0:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Cosmere'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.2
+    },
+    {
+      "qid": "1112cd83-cc47-4b29-a890-268b3ec54fe3",
+      "gold_cypher": "MATCH (n:Character)-[r1:bornIn]->(m1:Location {name: 'Riverrun'}) OPTIONAL MATCH (n:Character)<-[r0:killedBy]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.21
+    },
+    {
+      "qid": "6a90777b-5fad-4361-acb4-c46f3bfd5794",
+      "gold_cypher": "MATCH (n:Character)<-[r0:killedBy]-(m0:Character {name: 'Lü Xiang'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.26
+    },
+    {
+      "qid": "6888fb15-f155-4820-9f9a-0740f3fda88d",
+      "gold_cypher": "MATCH (n:Character)-[r0:memberOf]->(m0:Organization {name: 'Night\\'s Watch'}),(n:Character)-[r1:diedIn]->(m1:Location {name: 'Beyond the Wall'}) WITH DISTINCT n RETURN DISTINCT n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.44
+    },
+    {
+      "qid": "12a7f822-9177-435e-a36d-ec7f76a462c6",
+      "gold_cypher": "MATCH (n:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Marvel Universe'}) OPTIONAL MATCH (n:Character)-[r0:hasStudent]->(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 56.15
+    },
+    {
+      "qid": "ca5ab01f-8f64-48bc-b703-11dc21d93a9f",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasFather]-(m0:Character)-[r1:memberOf]->(m1:Organization {name: 'Future Foundation'}) WITH DISTINCT n UNWIND n.country_of_citizenship AS prop RETURN DISTINCT prop",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.61
+    },
+    {
+      "qid": "326dcba2-8057-4f17-a749-268078571f43",
+      "gold_cypher": "MATCH (n:Character)<-[r0:killedBy]-(m0:Character)-[r1:bornIn]->(m1:Location {name: 'Winterfell'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.78
+    },
+    {
+      "qid": "0bfb0a41-cbdd-402e-bcdb-7938893973e9",
+      "gold_cypher": "MATCH (n:Character)-[r0:killedBy]->(m0:Character {name: 'Liao Hua'}) WITH DISTINCT n RETURN count(DISTINCT n.creator)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.3
+    },
+    {
+      "qid": "0da94da2-5d51-43b0-a8d9-2c13a695176a",
+      "gold_cypher": "MATCH (n:Organization)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Cosmere'}) OPTIONAL MATCH (n:Organization)<-[r0:memberOf]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 17.21
+    },
+    {
+      "qid": "60a5f1b8-09e1-4c2e-b667-ea078a4fe937",
+      "gold_cypher": "MATCH (n:Character)-[r1:hasMother]->(m1:Character {name: 'Rhaella Targaryen'}) OPTIONAL MATCH (n:Character)<-[r0:hasFather]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 26.15
+    },
+    {
+      "qid": "8a908fe9-d69f-4a23-82a0-ec221116df52",
+      "gold_cypher": "MATCH (n:FictionalUniverse {name: 'Known Space'}), (m0:FictionalUniverse {name: 'Ultimate Universe'}) RETURN CASE WHEN n.inception_year > m0.inception_year THEN n.name ELSE m0.name END AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 25.58
+    },
+    {
+      "qid": "8672e6ed-73e8-4ff6-bd7c-262f194a623d",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasFather]->(m0:Character {name: 'Grandfather of the Troublemaker Street children'}),(n:Character)-[r1:hasMother]->(m1:Character {name: 'Grandmother of the Troublemaker Street children'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 24.37
+    },
+    {
+      "qid": "176961be-3e12-4254-a167-e62e30a25e56",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:bornIn]->(m0:Location {name: 'Riverrun'}) RETURN n, m0 as m UNION MATCH (n:Character)-[r1:diedIn]->(m1:Location {name: 'Winterfell'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:bornIn]->(m0:Location {name: 'Riverrun'}) } OR EXISTS { MATCH (n:Character)-[r1:diedIn]->(m1:Location {name: 'Winterfell'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 23.65
+    },
+    {
+      "qid": "f825ccbb-f67b-41a7-9d39-c65cd4e5876f",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:bornIn]->(m0:Location {name: 'King\\'s Landing'}) RETURN n, m0 as m UNION MATCH (n:Character)<-[r1:hasFather]-(m1:Character {name: 'Aerys II Targaryen'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:bornIn]->(m0:Location {name: 'King\\'s Landing'}) } OR EXISTS { MATCH (n:Character)<-[r1:hasFather]-(m1:Character {name: 'Aerys II Targaryen'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 30.75
+    },
+    {
+      "qid": "5b0dc615-e676-4603-bf00-86c9a446bdb1",
+      "gold_cypher": "MATCH (n:FictionalUniverse) WITH DISTINCT n RETURN n.name, n.inception_year",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 15.23
+    },
+    {
+      "qid": "77433ace-0f56-420d-bb55-7b5ea90f9dc0",
+      "gold_cypher": "MATCH (n:Location)<-[r0:bornIn]-(m0:Character {name: 'Snake'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.89
+    },
+    {
+      "qid": "96775e2e-7f2b-46b8-af84-a9e489e46072",
+      "gold_cypher": "MATCH (n:Location)<-[r0:diedIn]-(m0:Character)<-[r1:killedBy]-(m1:Character {name: 'Lysa Arryn'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 18.06
+    },
+    {
+      "qid": "39583118-e09c-4862-8712-fa44983386e5",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasFather]-(m0:Character) WITH DISTINCT n WHERE 'United States of America' IN n.country_of_citizenship RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 26.77
+    },
+    {
+      "qid": "e40876f0-0191-4d81-9de4-878564c7983e",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:diedIn]->(m0:Location {name: 'Chang\\'an'}) RETURN n, m0 as m UNION MATCH (n:Character)-[r1:hasStudent]->(m1:Character {name: 'Gu Yong'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:diedIn]->(m0:Location {name: 'Chang\\'an'}) } OR EXISTS { MATCH (n:Character)-[r1:hasStudent]->(m1:Character {name: 'Gu Yong'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 50.25
+    },
+    {
+      "qid": "1e96876f-cd9a-4031-9f7d-e8a7d341a8e0",
+      "gold_cypher": "MATCH (n:Character)-[r1:memberOf]->(m1:Organization {name: 'Marauders'}) OPTIONAL MATCH (n:Character)<-[r0:killedBy]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 18.8
+    },
+    {
+      "qid": "dd71c7fc-c4a9-46a6-a262-b531b016baff",
+      "gold_cypher": "MATCH (n:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Futuramaverse'}) OPTIONAL MATCH (n:Character)-[r0:memberOf]->(m0:Organization) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 22.88
+    },
+    {
+      "qid": "dee807d3-4950-4fad-a7a7-10daaeb1d299",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasMother]->(m0:Character {name: 'Scarlet Witch'}) WITH DISTINCT n UNWIND n.occupation AS prop RETURN DISTINCT prop",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 23.03
+    },
+    {
+      "qid": "b9c5ef09-b8e8-4f9e-b090-3ab374312f66",
+      "gold_cypher": "MATCH (n:Location)<-[r0:diedIn]-(m0:Character {name: 'Li Qiu'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.19
+    },
+    {
+      "qid": "0e78c2ff-875f-4ac0-88a3-cf7ceab0dec2",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasFather]->(m0:Character {name: 'Bandit Heeler'}) WITH DISTINCT n RETURN DISTINCT n.creator",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.04
+    },
+    {
+      "qid": "36b9df76-ecbb-4b1e-af87-cb0107379e7f",
+      "gold_cypher": "MATCH (n:Character)<-[r0:killedBy]-(m0:Character),(n:Character)<-[r1:hasStudent]-(m0:Character) WITH DISTINCT n RETURN n.name, n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 17.56
+    },
+    {
+      "qid": "8f864053-f6f8-4bc8-9b5b-bce2fa915abc",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasStudent]-(m0:Character {name: 'Guan Yin'}) WITH DISTINCT n RETURN n.name, n.birth_name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 15.0
+    },
+    {
+      "qid": "793d39b0-6b46-48a1-8aef-aefa252a64a2",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasSpouse]->(m0:Character {name: 'Lady Li'}),(n:Character)<-[r1:killedBy]-(m1:Character {name: 'Zhong Jin'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 24.31
+    },
+    {
+      "qid": "aa219cbf-2a9e-49e9-aebf-038aa8496e7a",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasSpouse]->(m0:Character {name: 'Mystique'}) WITH DISTINCT n RETURN n.name, n.occupation",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.78
+    },
+    {
+      "qid": "35c87df9-0418-4574-a7ec-4ecbb1b1ed7c",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasStudent]->(m0:Character)<-[r1:killedBy]-(m1:Character {name: 'Six-Eared Macaque'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 17.19
+    },
+    {
+      "qid": "3d679949-de8d-4429-a6da-1ee8e3c1e701",
+      "gold_cypher": "MATCH (n:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Cthulhu Mythos'}) OPTIONAL MATCH (n:Character)<-[r0:hasFather]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 17.22
+    },
+    {
+      "qid": "dcf6f2ac-7916-47e2-bd1d-ad530dcafc86",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasFather]->(m0:Character {name: 'J. Jonah Jameson'}) WITH DISTINCT n WHERE NOT 'aircraft pilot' IN n.occupation RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.36
+    },
+    {
+      "qid": "c41a19d4-95f2-4668-bbe9-e0b528b27eed",
+      "gold_cypher": "MATCH (n:Character)<-[r0:killedBy]-(m0:Character)-[r1:memberOf]->(m1:Organization {name: 'Excalibur'}) WITH DISTINCT n RETURN n.name, n.birth_name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.84
+    },
+    {
+      "qid": "8755338c-31bc-4a88-a729-751d50f43b3f",
+      "gold_cypher": "MATCH (n:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'World of Ice and Fire'}) OPTIONAL MATCH (n:Character)<-[r0:hasMother]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 15.76
+    },
+    {
+      "qid": "875e72cf-3643-4dd5-a5f7-03f95d700d1c",
+      "gold_cypher": "MATCH (n:FictionalUniverse {name: 'Known Space'}), (m0:FictionalUniverse {name: 'Ultimate Universe'}) RETURN n.inception_year - m0.inception_year AS answer",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.58
+    },
+    {
+      "qid": "8adcc9bf-513b-4b01-b2b7-e0bb11268883",
+      "gold_cypher": "MATCH (n:Character)-[r1:diedIn]->(m1:Location {name: 'Jingzhou'}) OPTIONAL MATCH (n:Character)<-[r0:hasMother]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.67
+    },
+    {
+      "qid": "3273de86-a1a7-4ec1-bb1e-7f2b5f06ab31",
+      "gold_cypher": "MATCH (n:Character)-[r0:killedBy]->(m0:Character),(n:Character)-[r1:hasFather]->(m0:Character) WITH DISTINCT n RETURN n.name, n.birth_name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.86
+    },
+    {
+      "qid": "c82feac7-d2dc-4bea-97b4-11b498c6f96d",
+      "gold_cypher": "MATCH (n:Character)-[r1:bornIn]->(m1:Location {name: 'The Stormlands'}) OPTIONAL MATCH (n:Character)-[r0:memberOf]->(m0:Organization) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.21
+    },
+    {
+      "qid": "3e9e6064-908c-4535-93ad-9fc6ddbeec43",
+      "gold_cypher": "MATCH (n:Character)-[r1:memberOf]->(m1:Organization {name: 'Maggia'}) OPTIONAL MATCH (n:Character)<-[r0:hasFather]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.72
+    },
+    {
+      "qid": "ec713ad6-915f-49fb-a485-cac62a4306d9",
+      "gold_cypher": "MATCH (n:Location)<-[r0:diedIn]-(m0:Character)-[r1:memberOf]->(m1:Organization {name: 'Brotherhood Without Banners'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.31
+    },
+    {
+      "qid": "c5dc5f5e-68d1-497e-9d38-05e52d0b00fb",
+      "gold_cypher": "MATCH (n:Character)-[r0:bornIn]->(m0:Location {name: 'Metropolis'}) WITH DISTINCT n RETURN n.name, n.occupation",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.91
+    },
+    {
+      "qid": "96313a4a-75b5-44af-a4f2-4e333edfd36c",
+      "gold_cypher": "MATCH (n:Character)-[r1:killedBy]->(m1:Character {name: 'Tyrion Lannister'}) OPTIONAL MATCH (n:Character)<-[r0:hasMother]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.2
+    },
+    {
+      "qid": "56478a07-d4c1-4e61-a49f-4d18ea7735cb",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasStudent]->(m0:Character {name: 'Daredevil'}),(n:Character)-[r1:hasStudent]->(m1:Character {name: 'Elektra'}) WITH DISTINCT n RETURN n.name, n.gender",
+      "sent": "MATCH (n:Character)-[r0:hasStudent]->(m0:Character {name: 'Daredevil'}),(n:Character)-[r1:hasStudent]->(m1:Character {name: 'Elektra'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name, n.gender",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.38
+    },
+    {
+      "qid": "9463bb29-dac8-443e-936a-0a5595badf78",
+      "gold_cypher": "CALL { MATCH (n:Character)<-[r0:hasFather]-(m0:Character {name: 'Rhaenys Targaryen'}) RETURN n, m0 as m UNION MATCH (n:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Elia Martell'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)<-[r0:hasFather]-(m0:Character {name: 'Rhaenys Targaryen'}) } OR EXISTS { MATCH (n:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Elia Martell'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.31
+    },
+    {
+      "qid": "2ce37ae6-7021-485d-8469-84c4af112e77",
+      "gold_cypher": "MATCH (n:Character)<-[r0:killedBy]-(m0:Character) WITH DISTINCT n UNWIND n.country_of_citizenship AS prop RETURN DISTINCT prop",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.75
+    },
+    {
+      "qid": "0cc2d1f0-be7b-4a38-a06e-102d0debdd99",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasSpouse]->(m0:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Åsa-Nisse universe'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.54
+    },
+    {
+      "qid": "b14b1a53-19a7-427e-8896-7bbf25406a6c",
+      "gold_cypher": "MATCH (n:Character {name: 'Druig'}) WITH DISTINCT n RETURN n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.0
+    },
+    {
+      "qid": "e39188d9-4d60-4a37-a9e0-d03518e5e20a",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:hasSpouse]->(m0:Character {name: 'Casey Coot'}) RETURN n, m0 as m UNION MATCH (n:Character)<-[r1:hasMother]-(m1:Character {name: 'Cuthbert Coot'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:hasSpouse]->(m0:Character {name: 'Casey Coot'}) } OR EXISTS { MATCH (n:Character)<-[r1:hasMother]-(m1:Character {name: 'Cuthbert Coot'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 27.28
+    },
+    {
+      "qid": "cff30cb5-5723-4f52-8645-d83eccc707d6",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:memberOf]->(m0:Organization {name: 'Dark X-Men'}) RETURN n, m0 as m UNION MATCH (n:Character)<-[r1:hasMother]-(m1:Character {name: 'Celeste Cuckoo'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:memberOf]->(m0:Organization {name: 'Dark X-Men'}) } OR EXISTS { MATCH (n:Character)<-[r1:hasMother]-(m1:Character {name: 'Celeste Cuckoo'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.06
+    },
+    {
+      "qid": "f36317b6-a582-4843-8599-e7ff4a8bcc48",
+      "gold_cypher": "CALL { MATCH (n:FictionalUniverse)<-[r0:fromUniverse]-(m0:Organization {name: 'Grapplers'}) RETURN n, m0 as m UNION MATCH (n:FictionalUniverse)<-[r1:fromUniverse]-(m1:Organization {name: 'Mys-Tech'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:FictionalUniverse) WHERE EXISTS { MATCH (n:FictionalUniverse)<-[r0:fromUniverse]-(m0:Organization {name: 'Grapplers'}) } OR EXISTS { MATCH (n:FictionalUniverse)<-[r1:fromUniverse]-(m1:Organization {name: 'Mys-Tech'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.12
+    },
+    {
+      "qid": "7dc85f40-87e2-4b1d-bbcc-987a8f2fd9b5",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasStudent]->(m0:Character {name: 'Zhu Bajie'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.42
+    },
+    {
+      "qid": "7dd7f1e5-b41c-4b28-846e-5bf8b91370d7",
+      "gold_cypher": "MATCH (n:Character)-[r0:memberOf]->(m0:Organization)-[r1:basedIn]->(m1:Location {name: 'Wall'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.9
+    },
+    {
+      "qid": "f0950157-8ee8-447c-83b7-f08f263799fd",
+      "gold_cypher": "MATCH (n:Character)-[r0:killedBy]->(m0:Character),(n:Character)-[r1:hasStudent]->(m0:Character) WITH DISTINCT n RETURN n.name, n.country_of_citizenship",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.89
+    },
+    {
+      "qid": "7979db49-8539-4c86-9acf-5a30679696e9",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasStudent]-(m0:Character {name: 'Cai Yong'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.26
+    },
+    {
+      "qid": "e3cf221a-5cc5-4cec-b780-f78ad821e152",
+      "gold_cypher": "MATCH (n:Character)-[r1:hasStudent]->(m1:Character {name: 'Sun Wukong'}) OPTIONAL MATCH (n:Character)-[r0:hasStudent]->(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.01
+    },
+    {
+      "qid": "347b00be-3a36-43cf-a853-a16a0016f9a3",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasStudent]->(m0:Character {name: 'Muzha'}),(n:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Journey to the West universe'}) WITH DISTINCT n RETURN n.name, n.creator",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 15.76
+    },
+    {
+      "qid": "9dd39cf9-2d27-40c3-bcc6-b5ced818ff59",
+      "gold_cypher": "MATCH (n:Character)-[r0:memberOf]->(m0:Organization)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Donald Duck universe'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.12
+    },
+    {
+      "qid": "a3af7beb-803a-41bc-b032-5a0abd34cb85",
+      "gold_cypher": "MATCH (n:Location)<-[r0:bornIn]-(m0:Character)-[r1:memberOf]->(m1:Organization {name: 'Night\\'s Watch'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.16
+    },
+    {
+      "qid": "ab4b3364-ddbd-4b19-a2b4-b309349ae047",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasFather]-(m0:Character)-[r1:memberOf]->(m1:Organization {name: 'The Second Sons'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.13
+    },
+    {
+      "qid": "4760d85a-ff57-4be7-92d2-99ad65f4f53c",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasStudent]->(m0:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Journey to the West universe'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.42
+    },
+    {
+      "qid": "0108109d-2e4d-4719-a6af-a13ff1292010",
+      "gold_cypher": "MATCH (n:Location)<-[r0:basedIn]-(m0:Organization) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.79
+    },
+    {
+      "qid": "6d34ada8-6241-4cf0-9ec8-bf5d06549583",
+      "gold_cypher": "MATCH (n:Organization)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'World of Ice and Fire'}) OPTIONAL MATCH (n:Organization)<-[r0:memberOf]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.23
+    },
+    {
+      "qid": "84d12938-1c6c-4268-a5d3-d10ddda231f4",
+      "gold_cypher": "MATCH (n:Character)-[r0:fromUniverse]->(m0:FictionalUniverse {name: 'Journey to the West universe'}),(n:Character)-[r1:hasStudent]->(m1:Character {name: 'Muzha'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 17.16
+    },
+    {
+      "qid": "2b0d3dcc-1842-4410-aa70-74712907eb34",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasStudent]->(m0:Character {name: 'Yuno Gasai'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.74
+    },
+    {
+      "qid": "c41220e8-71cb-4361-8671-e2974494364f",
+      "gold_cypher": "MATCH (n:Character)-[r0:fromUniverse]->(m0:FictionalUniverse {name: 'Future Diary universe'}),(n:Character)<-[r1:hasStudent]-(m1:Character {name: 'Takao Hiyama'}) WITH DISTINCT n WHERE 'serial killer' IN n.occupation RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.84
+    },
+    {
+      "qid": "e17375b6-af03-4866-8d42-6e824098acbd",
+      "gold_cypher": "MATCH (n:Character)-[r0:fromUniverse]->(m0:FictionalUniverse {name: 'Earth-167'}),(n:Character)-[r1:bornIn]->(m1:Location {name: 'Krypton'}) WITH DISTINCT n WHERE NOT 'murderer' IN n.occupation RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.77
+    },
+    {
+      "qid": "dcfd6e27-da6c-404e-abf6-7be9a7f9f573",
+      "gold_cypher": "MATCH (n:Organization)<-[r0:memberOf]-(m0:Character)<-[r1:killedBy]-(m1:Character {name: 'Karen Page'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 17.33
+    },
+    {
+      "qid": "f95bd793-a03e-4889-8a4b-2d87775b2f7f",
+      "gold_cypher": "MATCH (n:Character)-[r0:diedIn]->(m0:Location {name: 'Winterfell'}),(n:Character)<-[r1:killedBy]-(m1:Character {name: 'Alester Florent'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.6
+    },
+    {
+      "qid": "b023bea6-7bc6-4785-9d24-f3cb296aebb9",
+      "gold_cypher": "MATCH (n:Location)<-[r0:bornIn]-(m0:Character),(n:Location)<-[r1:diedIn]-(m0:Character) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.18
+    },
+    {
+      "qid": "30f2712a-db80-48bc-9819-7503ee04a122",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasSpouse]-(m0:Character)-[r1:hasMother]->(m1:Character {name: 'Maggie Murdock'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.72
+    },
+    {
+      "qid": "3b235741-4930-43c3-9b66-9676df194188",
+      "gold_cypher": "MATCH (n:Character)-[r0:memberOf]->(m0:Organization) WITH DISTINCT n RETURN count(DISTINCT n.gender)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.94
+    },
+    {
+      "qid": "8bb41372-4a2d-465e-8a28-103a159b702f",
+      "gold_cypher": "MATCH (n:Character)-[r1:memberOf]->(m1:Organization {name: 'Defenders'}) OPTIONAL MATCH (n:Character)<-[r0:hasStudent]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.89
+    },
+    {
+      "qid": "e565045a-4823-4b9a-ab58-3f0995e2ce56",
+      "gold_cypher": "MATCH (n:Character)-[r0:memberOf]->(m0:Organization {name: 'Wild Pack'}) WITH DISTINCT n RETURN count(DISTINCT n.creator)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.49
+    },
+    {
+      "qid": "207d7f3c-20b6-47cb-a7cd-b7b601ee5397",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasFather]-(m0:Character {name: 'Rhaelle Targaryen'}),(n:Character)<-[r1:hasFather]-(m1:Character {name: 'Shaera Targaryen'}) WITH DISTINCT n RETURN n.name, n.country_of_citizenship",
+      "sent": "MATCH (n:Character)<-[r0:hasFather]-(m0:Character {name: 'Rhaelle Targaryen'}),(n:Character)<-[r1:hasFather]-(m1:Character {name: 'Shaera Targaryen'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name, n.country_of_citizenship",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.77
+    },
+    {
+      "qid": "cf9c5d69-1dc0-4cea-a312-e3bb6efa5a64",
+      "gold_cypher": "MATCH (n:Character)-[r0:diedIn]->(m0:Location {name: 'Heilong River'}) WITH DISTINCT n RETURN n.name, n.country_of_citizenship",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.02
+    },
+    {
+      "qid": "c59e9f77-9354-49e3-957c-3e023eb87b6c",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasMother]->(m0:Character)-[r1:memberOf]->(m1:Organization {name: 'Dark X-Men'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.34
+    },
+    {
+      "qid": "f5ad7999-0ef0-48d1-8fd5-0abff4316927",
+      "gold_cypher": "MATCH (n:Character)-[r1:killedBy]->(m1:Character {name: 'Petyr Baelish'}) OPTIONAL MATCH (n:Character)<-[r0:hasMother]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.14
+    },
+    {
+      "qid": "10d74e82-a5d8-489a-99af-5e36c83073c4",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasStudent]-(m0:Character {name: 'Guan Yin'}) WITH DISTINCT n RETURN n.name, n.country_of_citizenship",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.34
+    },
+    {
+      "qid": "6ae20ffc-ea3e-4016-b23b-f5ef993a143d",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasStudent]->(m0:Character),(n:Character)-[r1:killedBy]->(m0:Character) WITH DISTINCT n RETURN n.name, n.occupation",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.3
+    },
+    {
+      "qid": "c8f31910-1dae-4962-9be0-fc5b9cdd45fa",
+      "gold_cypher": "MATCH (n:Location)<-[r0:diedIn]-(m0:Character)-[r1:hasSpouse]->(m1:Character {name: 'Stannis Baratheon'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.08
+    },
+    {
+      "qid": "769ea215-8d10-456b-8a03-7b7baa8cb342",
+      "gold_cypher": "MATCH (n:Character)<-[r0:killedBy]-(m0:Character {name: 'Jiao Bing'}) WITH DISTINCT n RETURN n.name, n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.52
+    },
+    {
+      "qid": "5de23824-9382-4dea-8292-92065688b8e9",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasFather]->(m0:Character),(n:Character)-[r1:killedBy]->(m0:Character) WITH DISTINCT n RETURN n.name, n.country_of_citizenship",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.38
+    },
+    {
+      "qid": "dd1c9715-d580-4c63-b929-9aa1f913ac86",
+      "gold_cypher": "MATCH (n:Character)-[r0:fromUniverse]->(m0:FictionalUniverse {name: 'World of Ice and Fire'}),(n:Character)-[r1:killedBy]->(m1:Character {name: 'Ellaria Sand'}) WITH DISTINCT n RETURN count(DISTINCT n.gender)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.1
+    },
+    {
+      "qid": "368bde79-3826-436e-ba45-45ba067deea8",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasFather]-(m0:Character)<-[r1:killedBy]-(m1:Character {name: 'Euron Greyjoy'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.33
+    },
+    {
+      "qid": "94a73b37-7e11-4b26-ab7f-cfcd5719aade",
+      "gold_cypher": "MATCH (n:Organization)<-[r0:memberOf]-(m0:Character)<-[r1:hasStudent]-(m1:Character {name: 'Stick'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.96
+    },
+    {
+      "qid": "71da344b-a0e3-4866-8274-b47009ca35fc",
+      "gold_cypher": "MATCH (n:Character)-[r0:diedIn]->(m0:Location {name: 'Chang\\'an'}),(n:Character)-[r1:hasStudent]->(m1:Character {name: 'Gu Yong'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.39
+    },
+    {
+      "qid": "1bdef171-1f79-4e70-860f-abc154f8baa9",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasSpouse]->(m0:Character {name: 'Trixie Heeler'}) WITH DISTINCT n RETURN n.name, n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.41
+    },
+    {
+      "qid": "2817af09-4399-4db4-afdc-ed8abb314858",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasFather]-(m0:Character),(n:Character)<-[r1:killedBy]-(m0:Character) WITH DISTINCT n RETURN n.name, n.birth_name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 15.08
+    },
+    {
+      "qid": "722fc123-4ef7-4b83-b38f-18ea2d45c0d7",
+      "gold_cypher": "MATCH (n:Character)-[r0:diedIn]->(m0:Location {name: 'Highgarden'}),(n:Character)-[r1:hasSpouse]->(m1:Character {name: 'Luthor Tyrell'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.21
+    },
+    {
+      "qid": "fa166d06-6c80-41e6-b208-cb8f4e28140a",
+      "gold_cypher": "MATCH (n:Location)<-[r0:diedIn]-(m0:Character) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.39
+    },
+    {
+      "qid": "74957e3f-5311-4798-bd29-4748cebcec8a",
+      "gold_cypher": "MATCH (n:Character)-[r0:memberOf]->(m0:Organization {name: 'Weapon X'}),(n:Character)<-[r1:hasFather]-(m1:Character {name: 'Jimmy Hudson'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.21
+    },
+    {
+      "qid": "f4282866-a897-4c9a-b7e5-ab822822a3be",
+      "gold_cypher": "MATCH (n:Organization)-[r0:fromUniverse]->(m0:FictionalUniverse)<-[r1:fromUniverse]-(m1:Organization {name: 'Infinity Watch'}) WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Organization)-[r0:fromUniverse]->(m0:FictionalUniverse)<-[r1:fromUniverse]-(m1:Organization {name: 'Infinity Watch'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 6.91
+    },
+    {
+      "qid": "8bbeb5b7-9295-4175-b78e-054e99ca7767",
+      "gold_cypher": "MATCH (n:Character)-[r1:diedIn]->(m1:Location {name: 'Twins'}) OPTIONAL MATCH (n:Character)<-[r0:killedBy]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.53
+    },
+    {
+      "qid": "4341d8e4-1436-4928-beec-191e3d3da669",
+      "gold_cypher": "CALL { MATCH (n:Character)<-[r0:hasStudent]-(m0:Character {name: 'Stick'}) RETURN n, m0 as m UNION MATCH (n:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Milla Donovan'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)<-[r0:hasStudent]-(m0:Character {name: 'Stick'}) } OR EXISTS { MATCH (n:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Milla Donovan'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 23.65
+    },
+    {
+      "qid": "c5fd47f1-ad30-42d6-94ed-5e603c53eb2a",
+      "gold_cypher": "MATCH (n:Character)<-[r0:killedBy]-(m0:Character)-[r1:hasMother]->(m1:Character {name: 'Lady of House Sunderly'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.27
+    },
+    {
+      "qid": "fc41dc23-f991-40e1-b156-625c18fc48a5",
+      "gold_cypher": "MATCH (n:Location) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.66
+    },
+    {
+      "qid": "6a4e7878-8a92-4d4a-b1b3-03f74c85ce38",
+      "gold_cypher": "MATCH (n:Organization)-[r0:basedIn]->(m0:Location {name: 'Kirky Hassary'}),(n:Organization)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'World of Ice and Fire'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.5
+    },
+    {
+      "qid": "75487975-4100-4ed0-bc1b-c5dde0bcf230",
+      "gold_cypher": "MATCH (n:Character)<-[r0:killedBy]-(m0:Character {name: 'Joffrey Baratheon'}),(n:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Lysa Arryn'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.22
+    },
+    {
+      "qid": "3d55452a-465f-4b90-8e4b-f08a7cf966f8",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:hasFather]->(m0:Character {name: 'Aerys II Targaryen'}) RETURN n, m0 as m UNION MATCH (n:Character)-[r1:bornIn]->(m1:Location {name: 'Dragonstone'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:hasFather]->(m0:Character {name: 'Aerys II Targaryen'}) } OR EXISTS { MATCH (n:Character)-[r1:bornIn]->(m1:Location {name: 'Dragonstone'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.8
+    },
+    {
+      "qid": "9e71801c-1083-4ce9-b96f-91978e4547b2",
+      "gold_cypher": "MATCH (n:Location)<-[r0:basedIn]-(m0:Organization {name: 'Planet Express'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.73
+    },
+    {
+      "qid": "dd7d356f-2fd1-457e-9801-5daeca175cbf",
+      "gold_cypher": "MATCH (n:Character)-[r0:killedBy]->(m0:Character {name: 'Petyr Baelish'}),(n:Character)<-[r1:hasMother]-(m1:Character {name: 'Robert Arryn'}) WITH DISTINCT n RETURN n.name, n.birth_name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.83
+    },
+    {
+      "qid": "1ccf031e-cd10-4993-9281-8c0ed53afb51",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasSpouse]->(m0:Character {name: 'Cyclops'}),(n:Character)<-[r1:hasMother]-(m1:Character {name: 'Nate Grey'}) WITH DISTINCT n RETURN n.name, n.birth_name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 16.67
+    },
+    {
+      "qid": "d28e737f-8396-4a61-b4fa-46a1cb785e2c",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasSpouse]->(m0:Character) WITH DISTINCT n RETURN DISTINCT n.creator",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.1
+    },
+    {
+      "qid": "d3af8686-338a-47cb-b886-9b5744063432",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:diedIn]->(m0:Location {name: 'Kirky Hassary'}) RETURN n, m0 as m UNION MATCH (n:Character)-[r1:bornIn]->(m1:Location {name: 'Tower of Joy'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:diedIn]->(m0:Location {name: 'Kirky Hassary'}) } OR EXISTS { MATCH (n:Character)-[r1:bornIn]->(m1:Location {name: 'Tower of Joy'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 18.13
+    },
+    {
+      "qid": "0035a8ec-c55b-47a5-9429-ca74b117f86f",
+      "gold_cypher": "MATCH (n:Character)-[r1:hasMother]->(m1:Character {name: 'Downy O\\'Drake'}) OPTIONAL MATCH (n:Character)<-[r0:hasFather]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.01
+    },
+    {
+      "qid": "ea1ef42a-6e3f-48e7-a815-c5921fc7f53f",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasFather]-(m0:Character)-[r1:killedBy]->(m1:Character {name: 'Ramsay Bolton'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 11.22
+    },
+    {
+      "qid": "06ff52f2-e056-41a1-9349-0f9b0315f9fd",
+      "gold_cypher": "MATCH (n:Character)-[r0:diedIn]->(m0:Location {name: 'Yuqing Guan'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 3.12
+    },
+    {
+      "qid": "551ae641-2f37-423d-a682-0d06719b74df",
+      "gold_cypher": "MATCH (n:Character)-[r0:bornIn]->(m0:Location {name: 'Oldtown'}),(n:Character)-[r1:hasMother]->(m1:Character {name: 'Rhea Florent'}) WITH DISTINCT n RETURN n.name, n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.13
+    },
+    {
+      "qid": "757192d8-8957-491a-b908-ae8b92dfa812",
+      "gold_cypher": "MATCH (n:Character)-[r1:memberOf]->(m1:Organization {name: 'Mandarin\\'s Minions'}) OPTIONAL MATCH (n:Character)-[r0:memberOf]->(m0:Organization) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.02
+    },
+    {
+      "qid": "31de122b-70a2-492e-8d8f-f9494801a798",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasFather]-(m0:Character)-[r1:bornIn]->(m1:Location {name: 'Pyke'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.9
+    },
+    {
+      "qid": "e9123579-c4c2-4768-b125-de247ff47ecf",
+      "gold_cypher": "MATCH (n:Character)-[r0:killedBy]->(m0:Character)-[r1:hasFather]->(m1:Character {name: 'Jaehaerys II Targaryen'}) WITH DISTINCT n RETURN n.name, n.occupation",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.57
+    },
+    {
+      "qid": "112ed42f-cf08-4f5d-8c82-4767df9035ec",
+      "gold_cypher": "MATCH (n:Character)-[r0:fromUniverse]->(m0:FictionalUniverse {name: 'World of Ice and Fire'}),(n:Character)-[r1:hasSpouse]->(m1:Character {name: 'Robb Stark'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.72
+    },
+    {
+      "qid": "2ed382b8-2a28-4c95-b467-dde2083a4e76",
+      "gold_cypher": "MATCH (n:Organization)<-[r0:memberOf]-(m0:Character)-[r1:memberOf]->(m1:Organization {name: 'The Assembly of Evil'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "sent": "MATCH (n:Organization)<-[r0:memberOf]-(m0:Character)-[r1:memberOf]->(m1:Organization {name: 'The Assembly of Evil'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.16
+    },
+    {
+      "qid": "c65d78a8-1614-4863-be45-49fd653098a1",
+      "gold_cypher": "MATCH (n:Character)<-[r0:killedBy]-(m0:Character),(n:Character)<-[r1:hasFather]-(m0:Character) WITH DISTINCT n RETURN n.name, n.occupation",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 17.78
+    },
+    {
+      "qid": "da367e1e-ff15-443d-9e3e-f88f9c887854",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasFather]->(m0:Character {name: 'J. Jonah Jameson'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 9.74
+    },
+    {
+      "qid": "f15bd0fd-c218-44fc-9b9d-a2f0c9d9d0bf",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasFather]-(m0:Character {name: 'Mattie Franklin'}) WITH DISTINCT n RETURN n.name, n.country_of_citizenship",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.1
+    },
+    {
+      "qid": "2015614e-3893-4c2f-9cac-7e14edf3fa05",
+      "gold_cypher": "MATCH (n:Character)-[r1:diedIn]->(m1:Location {name: 'Yiling'}) OPTIONAL MATCH (n:Character)<-[r0:killedBy]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.98
+    },
+    {
+      "qid": "6f517796-d8af-4caa-a6da-300ff91d9dfb",
+      "gold_cypher": "MATCH (n:Character)-[r1:diedIn]->(m1:Location {name: 'Xuzhou'}) OPTIONAL MATCH (n:Character)<-[r0:hasFather]-(m0:Character) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.84
+    },
+    {
+      "qid": "a4b1e84e-4e03-49bd-8b3d-92c69f079dc1",
+      "gold_cypher": "MATCH (n:Character)-[r0:memberOf]->(m0:Organization)<-[r1:memberOf]-(m1:Character {name: 'Matsu\\'o Tsurayaba'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "sent": "MATCH (n:Character)-[r0:memberOf]->(m0:Organization)<-[r1:memberOf]-(m1:Character {name: 'Matsu\\'o Tsurayaba'}) WHERE id(r0) <> id(r1) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 17.63
+    },
+    {
+      "qid": "82126fe1-62c6-41b6-895a-78e35b803e70",
+      "gold_cypher": "MATCH (n:Character)-[r0:killedBy]->(m0:Character {name: 'Bian Hong'}),(n:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Lady Xu'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 23.34
+    },
+    {
+      "qid": "e6a0701a-a70e-4670-9d5f-db9de0486986",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasMother]-(m0:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Lady He'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 15.97
+    },
+    {
+      "qid": "d9b33125-8ab6-4e0c-8609-e37d41d367e7",
+      "gold_cypher": "MATCH (n:Character)-[r0:fromUniverse]->(m0:FictionalUniverse {name: 'Forest universe'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.32
+    },
+    {
+      "qid": "fa1aad77-5c18-4cad-95f1-efa31f2e3d9f",
+      "gold_cypher": "MATCH (n:Character)-[r1:fromUniverse]->(m1:FictionalUniverse {name: 'Marvel Universe'}) OPTIONAL MATCH (n:Character)-[r0:memberOf]->(m0:Organization) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 44.98
+    },
+    {
+      "qid": "f23c22ab-5ccf-4d00-a23d-b4cdf621df2c",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasFather]-(m0:Character)-[r1:diedIn]->(m1:Location {name: 'The North'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.92
+    },
+    {
+      "qid": "bb29b8f9-3ca2-441a-8072-65864b38e8cd",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasStudent]-(m0:Character)-[r1:killedBy]->(m1:Character {name: 'Yuno Gasai'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 10.66
+    },
+    {
+      "qid": "54ebd630-30f2-4da4-997c-02a9d37ad463",
+      "gold_cypher": "CALL { MATCH (n:Character)<-[r0:hasFather]-(m0:Character {name: 'Zhao Guang'}) RETURN n, m0 as m UNION MATCH (n:Character)<-[r1:killedBy]-(m1:Character {name: 'Su Yong'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)<-[r0:hasFather]-(m0:Character {name: 'Zhao Guang'}) } OR EXISTS { MATCH (n:Character)<-[r1:killedBy]-(m1:Character {name: 'Su Yong'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 19.05
+    },
+    {
+      "qid": "613c3cf2-bf94-494a-a46a-06034c68f052",
+      "gold_cypher": "MATCH (n:Location)<-[r0:diedIn]-(m0:Character {name: 'Mu Shun'}),(n:Location)<-[r1:diedIn]-(m1:Character {name: 'Geng Ji'}) WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Location)<-[r0:diedIn]-(m0:Character {name: 'Mu Shun'}),(n:Location)<-[r1:diedIn]-(m1:Character {name: 'Geng Ji'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 14.18
+    },
+    {
+      "qid": "23b251e2-4da0-49da-9905-4ec40f6fac87",
+      "gold_cypher": "MATCH (n:Character)-[r0:killedBy]->(m0:Character {name: 'Liao Hua'}) WITH DISTINCT n WHERE 'Han' IN n.country_of_citizenship RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.22
+    },
+    {
+      "qid": "2230d9b2-2c07-4d05-acba-8e594d790ff8",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasSpouse]->(m0:Character),(n:Character)-[r1:killedBy]->(m0:Character) WITH DISTINCT n RETURN DISTINCT n.creator",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.44
+    },
+    {
+      "qid": "67866ef6-da98-4689-b70f-57b6c86111bc",
+      "gold_cypher": "MATCH (n:Location)<-[r0:bornIn]-(m0:Character) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.04
+    },
+    {
+      "qid": "49037d3b-0640-417a-a12a-39dfa4f51406",
+      "gold_cypher": "MATCH (n:Organization)<-[r0:memberOf]-(m0:Character)-[r1:memberOf]->(m1:Organization {name: 'X-Force'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "sent": "MATCH (n:Organization)<-[r0:memberOf]-(m0:Character)-[r1:memberOf]->(m1:Organization {name: 'X-Force'}) WHERE id(r0) <> id(r1) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 7.27
+    },
+    {
+      "qid": "ff75ccbf-df97-4172-8bee-cf539d44b8f1",
+      "gold_cypher": "MATCH (n:Organization)-[r0:fromUniverse]->(m0:FictionalUniverse {name: 'Rosario + Vampire universe'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.84
+    },
+    {
+      "qid": "f1f8601e-1a17-49e1-99c7-d5dffe1b2fac",
+      "gold_cypher": "MATCH (n:Character)-[r0:killedBy]->(m0:Character {name: 'Sun Lin'}),(n:Character)<-[r1:hasFather]-(m1:Character {name: 'Empress Quan'}) WITH DISTINCT n RETURN n.name, n.gender",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 12.98
+    },
+    {
+      "qid": "cb182e51-a406-416c-adca-7d071c71727e",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:killedBy]->(m0:Character {name: 'Burglar'}) RETURN n, m0 as m UNION MATCH (n:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Aunt May'}) RETURN n, m1 as m } WITH DISTINCT n RETURN count(n)",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:killedBy]->(m0:Character {name: 'Burglar'}) } OR EXISTS { MATCH (n:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Aunt May'}) } WITH DISTINCT n RETURN count(n)",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.05
+    },
+    {
+      "qid": "0773f12e-6c40-470e-a221-b9216387c76c",
+      "gold_cypher": "MATCH (n:Character)-[r0:bornIn]->(m0:Location {name: 'Xandar'}),(n:Character)-[r1:memberOf]->(m1:Organization {name: 'Nova Corps'}) WITH DISTINCT n RETURN count(DISTINCT n.gender)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.92
+    },
+    {
+      "qid": "ef119b8c-e442-4086-b8c5-dda9ee5a61e6",
+      "gold_cypher": "MATCH (n:Location)<-[r0:bornIn]-(m0:Character {name: 'Rhaenys Targaryen'}),(n:Location)<-[r1:bornIn]-(m1:Character {name: 'Aegon III Targaryen'}) WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Location)<-[r0:bornIn]-(m0:Character {name: 'Rhaenys Targaryen'}),(n:Location)<-[r1:bornIn]-(m1:Character {name: 'Aegon III Targaryen'}) WHERE id(r0) <> id(r1) WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "relationship_uniqueness"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 15.9
+    },
+    {
+      "qid": "b9d69ffb-3608-452e-97c9-feda61c06024",
+      "gold_cypher": "MATCH (n:Character)<-[r0:hasMother]-(m0:Character {name: 'Dwight Conrad'}),(n:Character)<-[r1:hasSpouse]-(m1:Character {name: 'Hermes Conrad'}) WITH DISTINCT n RETURN n.name, n.creator",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 13.68
+    },
+    {
+      "qid": "1a67d9a3-785b-48a1-bf49-a637d42dde78",
+      "gold_cypher": "MATCH (n:Character)-[r0:bornIn]->(m0:Location {name: 'Twins'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 2.26
+    },
+    {
+      "qid": "5d5a1832-e1dc-4491-8343-5ef9c66bee41",
+      "gold_cypher": "MATCH (n:Character)-[r0:bornIn]->(m0:Location {name: 'Riverrun'}),(n:Character)-[r1:killedBy]->(m1:Character {name: 'Petyr Baelish'}) WITH DISTINCT n RETURN n.name",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 4.23
+    },
+    {
+      "qid": "ab1720b7-a2f9-4e62-905b-f971b2add39c",
+      "gold_cypher": "MATCH (n:Character)-[r0:hasFather]->(m0:Character) WITH DISTINCT n UNWIND n.country_of_citizenship AS prop RETURN DISTINCT prop",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 8.52
+    },
+    {
+      "qid": "acec8b03-e286-4b79-9192-5bcda301b94a",
+      "gold_cypher": "CALL { MATCH (n:Character)-[r0:hasSpouse]->(m0:Character {name: 'Shiklah'}) RETURN n, m0 as m UNION MATCH (n:Character)-[r1:memberOf]->(m1:Organization {name: 'Mercs for Money'}) RETURN n, m1 as m } WITH DISTINCT n RETURN n.name",
+      "sent": "MATCH (n:Character) WHERE EXISTS { MATCH (n:Character)-[r0:hasSpouse]->(m0:Character {name: 'Shiklah'}) } OR EXISTS { MATCH (n:Character)-[r1:memberOf]->(m1:Organization {name: 'Mercs for Money'}) } WITH DISTINCT n RETURN n.name",
+      "rewrites": [
+        "call_union_to_exists"
+      ],
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 21.41
+    },
+    {
+      "qid": "460e4bd4-f2ae-4ad9-a43a-4123bfef5179",
+      "gold_cypher": "MATCH (n:Location)<-[r0:basedIn]-(m0:Organization) WITH DISTINCT n RETURN count(DISTINCT n)",
+      "status": "match",
+      "execution_accuracy": 1.0,
+      "latency_ms": 5.45
+    }
+  ],
+  "nl": {
+    "model-only": [
+      {
+        "qid": "6817eedb-cb5f-4c62-b652-2cd058f138b5",
+        "pred_cypher": "MATCH (o:Organization)-[:basedIn]->(l:Location) WHERE o.name = \"Night's Watch\" RETURN count(l)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 5.71
+      },
+      {
+        "qid": "058d1185-51b4-4006-b0b3-2df5f824c594",
+        "pred_cypher": "MATCH (c:Character)-[:hasMother]->(m:Character)-[:hasSpouse]->(s:Character) WHERE s.name = 'Stripe Heeler' RETURN DISTINCT c.gender",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 15.35
+      },
+      {
+        "qid": "c540c788-57c0-42a0-add0-498688baf958",
+        "pred_cypher": "MATCH (p1:Character)-[:hasStudent]->(p2:Character)-[:hasStudent]->(p3:Character) WHERE p3.name = 'Xuanzang' RETURN p1.name, p1.birth_name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 13.65,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "722fc123-4ef7-4b83-b38f-18ea2d45c0d7",
+        "pred_cypher": "MATCH (c:Character)-[:diedIn]->(l:Location {name: 'Highgarden'}), (c)-[:hasSpouse]->(s:Character {name: 'Luthor Tyrell'}) RETURN c.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 8.52
+      },
+      {
+        "qid": "cac64b27-c60f-40fa-a445-6ee4c0439748",
+        "pred_cypher": "MATCH (c:Character)-[:fromUniverse]->(f:FictionalUniverse) WHERE f.name = 'Future Diary' OPTIONAL MATCH (c)-[:killedBy]->(victim:Character) RETURN c.name, COUNT(victim)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 8.26,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "3a7dd820-8f67-4e4b-b103-3d812542f468",
+        "pred_cypher": "MATCH (c:Character) WHERE (c)-[:memberOf]->(:Organization {name: 'Hellfire Club'}) OR (c)-[:hasFather]->(:Character {name: 'Jacob Shaw'}) RETURN count(DISTINCT c.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 40.66
+      },
+      {
+        "qid": "d28e737f-8396-4a61-b4fa-46a1cb785e2c",
+        "pred_cypher": "MATCH (c:Character)-[:hasSpouse]->(:Character) RETURN DISTINCT c.creator",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.48
+      },
+      {
+        "qid": "aa219cbf-2a9e-49e9-aebf-038aa8496e7a",
+        "pred_cypher": "MATCH (c:Character)-[:hasSpouse]->(m:Character) WHERE m.name = 'Mystique' RETURN c.name, c.occupation",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 7.78
+      },
+      {
+        "qid": "207d7f3c-20b6-47cb-a7cd-b7b601ee5397",
+        "pred_cypher": "MATCH (father:Character)-[:hasFather]->(rhaelle:Character {name: \"Rhaelle Targaryen\"}), (father)-[:hasFather]->(shaera:Character {name: \"Shaera Targaryen\"}) RETURN father.name, father.country_of_citizenship",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 15.64,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "9463bb29-dac8-443e-936a-0a5595badf78",
+        "pred_cypher": "MATCH (c:Character)-[:hasFather|hasSpouse]->(target:Character) WHERE target.name IN [\"Rhaenys Targaryen\", \"Elia Martell\"] RETURN count(DISTINCT c)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 21.49,
+        "rows": 1,
+        "sample": [
+          {
+            "COUNT(DISTINCT c._ID)": 2
+          }
+        ]
+      },
+      {
+        "qid": "146e59c8-f352-4106-95c3-0f4a58817b00",
+        "pred_cypher": "MATCH (killer:Character)-[:killedBy]->(child:Character)-[:hasFather]->(rhaegar:Character {name: \"Rhaegar Targaryen\"}) RETURN killer.name, count(DISTINCT child)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 28.13,
+        "rows": 3,
+        "sample": [
+          {
+            "killer.name": "Mance Rayder",
+            "COUNT(DISTINCT child._ID)": 1
+          },
+          {
+            "killer.name": "Janos Slynt",
+            "COUNT(DISTINCT child._ID)": 1
+          },
+          {
+            "killer.name": "Daenerys Targaryen",
+            "COUNT(DISTINCT child._ID)": 1
+          }
+        ]
+      },
+      {
+        "qid": "799cd3a0-0b73-4b59-a36f-373f5c5b65e4",
+        "pred_cypher": "MATCH (c:Character)-[:diedIn]->(l:Location) WHERE EXISTS((c)-[:fromUniverse]->(:FictionalUniverse{name:'World of Ice and Fire'})) RETURN l.name, count(c)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "error",
+        "execution_accuracy": 0.0,
+        "latency_ms": 0.74,
+        "error": "RuntimeError: Parser exception: Invalid input <MATCH (c:Character)-[:diedIn]->(l:Location) WHERE EXISTS(>: expected rule oC_SingleQuery (line: 1, offset: 56)\n\"MATCH (c:Character)-[:diedIn]->(l:Location) WHERE EXISTS((c)-[:fromUniverse]->(:FictionalUniverse{name:'World of Ice and Fire'})) RETURN l.name, count(c)\"\n                                                         ^"
+      },
+      {
+        "qid": "c8448d31-e132-44c3-b70a-40b43b1254a0",
+        "pred_cypher": "MATCH (c:Character)-[:hasStudent]->(s:Character)-[:hasSpouse]->(m:Character) WHERE m.name = 'Milla Donovan' RETURN c.name, c.gender",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 15.84
+      },
+      {
+        "qid": "cacc052e-1269-4cd6-aaee-090ccfe0df00",
+        "pred_cypher": "MATCH (c:Character)-[:memberOf]->(o:Organization {name: 'Lethal Legion'}) OPTIONAL MATCH (mother:Character)-[:hasMother]->(c) RETURN c.name, count(mother)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 9.74
+      },
+      {
+        "qid": "6ae20ffc-ea3e-4016-b23b-f5ef993a143d",
+        "pred_cypher": "MATCH (c1:Character)-[:hasStudent]->(c2:Character)-[:killedBy]->(c1) RETURN c1.name, c1.occupation",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 13.7,
+        "rows": 2,
+        "sample": [
+          {
+            "c1.name": "Duncan MacLeod",
+            "c1.occupation": [
+              "abolitionist",
+              "adventurer",
+              "antiquarian seller",
+              "combat medic",
+              "soldier",
+              "spy",
+              "war correspondent",
+              "warrior"
+            ]
+          },
+          {
+            "c1.name": "Revan",
+            "c1.occupation": null
+          }
+        ]
+      },
+      {
+        "qid": "8bb41372-4a2d-465e-8a28-103a159b702f",
+        "pred_cypher": "MATCH (c:Character)-[:memberOf]->(o:Organization) WHERE o.name = 'Defenders' OPTIONAL MATCH (s:Character)-[:hasStudent]->(c) RETURN c.name, count(s)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 10.33
+      },
+      {
+        "qid": "75487975-4100-4ed0-bc1b-c5dde0bcf230",
+        "pred_cypher": "MATCH (killer:Character)-[:killedBy]->(victim:Character {name: \"Joffrey Baratheon\"}), (killer)-[:hasSpouse]->(spouse:Character {name: \"Lysa Arryn\"}) RETURN killer.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 16.57,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "5d204b48-5ce0-4d51-a664-bd868789bce2",
+        "pred_cypher": "MATCH (c:Character)-[:memberOf]->(o:Organization), (c)-[:hasMother]->(w:Character) WHERE o.name = 'X-Men' AND w.name = 'Wolfsbane' RETURN c.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 13.94,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "241a4e0f-7836-4ad8-8a24-d3222826017e",
+        "pred_cypher": "MATCH (c:Character) WHERE EXISTS((c)-[:diedIn]->(:Location{name:'Westeros'})) OR EXISTS((c)-[:hasMother]->(:Character{name:'Melessa Tarly'})) RETURN c.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "error",
+        "execution_accuracy": 0.0,
+        "latency_ms": 0.52,
+        "error": "RuntimeError: Parser exception: Invalid input <MATCH (c:Character) WHERE EXISTS(>: expected rule oC_SingleQuery (line: 1, offset: 32)\n\"MATCH (c:Character) WHERE EXISTS((c)-[:diedIn]->(:Location{name:'Westeros'})) OR EXISTS((c)-[:hasMother]->(:Character{name:'Melessa Tarly'})) RETURN c.name\"\n                                 ^"
+      },
+      {
+        "qid": "e6a0701a-a70e-4670-9d5f-db9de0486986",
+        "pred_cypher": "MATCH (ladyHe:Character {name: \"Lady He\"})-[:hasSpouse]->(spouse:Character)-[:hasMother]->(mother:Character) RETURN mother.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 16.25
+      },
+      {
+        "qid": "2230d9b2-2c07-4d05-acba-8e594d790ff8",
+        "pred_cypher": "MATCH (c1:Character)-[:hasSpouse]->(c2:Character), (c1)-[:killedBy]->(c2) RETURN DISTINCT c1.creator",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 10.48
+      },
+      {
+        "qid": "abf91710-d1c6-4b3e-9c9d-6d049ed4a591",
+        "pred_cypher": "MATCH (c:Character)-[:bornIn]->(l:Location), (c)-[:diedIn]->(l) RETURN DISTINCT c.creator",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 4.94
+      },
+      {
+        "qid": "d50ae51c-c3d5-4d8d-859c-26333de681ac",
+        "pred_cypher": "MATCH (o:Organization {name: \"Brotherhood Without Banners\"})<-[:memberOf]-(c:Character)-[:diedIn]->(l:Location) RETURN count(DISTINCT l.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.56
+      },
+      {
+        "qid": "d5554f22-cf6d-4219-ac4f-e1fd3e2b2ca9",
+        "pred_cypher": "MATCH (c:Character)-[:hasFather]->(f:Character {name: 'Li Jing'}) OPTIONAL MATCH (c)-[:hasStudent]->(teacher:Character) RETURN c.name, count(teacher)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 16.03,
+        "rows": 3,
+        "sample": [
+          {
+            "c.name": "Jinzha",
+            "COUNT(teacher._ID)": 0
+          },
+          {
+            "c.name": "Muzha",
+            "COUNT(teacher._ID)": 0
+          },
+          {
+            "c.name": "Nezha",
+            "COUNT(teacher._ID)": 0
+          }
+        ]
+      },
+      {
+        "qid": "551ae641-2f37-423d-a682-0d06719b74df",
+        "pred_cypher": "MATCH (c:Character)-[:bornIn]->(l:Location {name: \"Oldtown\"}), (c)-[:hasMother]->(m:Character {name: \"Rhea Florent\"}) RETURN c.name, c.gender",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 7.47
+      },
+      {
+        "qid": "2ed382b8-2a28-4c95-b467-dde2083a4e76",
+        "pred_cypher": "MATCH (c:Character)-[:memberOf]->(o:Organization), (c)-[:memberOf]->(a:Organization) WHERE a.name = 'The Assembly of Evil' RETURN count(DISTINCT o.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 5.66,
+        "rows": 1,
+        "sample": [
+          {
+            "COUNT(DISTINCT o.name)": 4
+          }
+        ]
+      },
+      {
+        "qid": "b023bea6-7bc6-4785-9d24-f3cb296aebb9",
+        "pred_cypher": "MATCH (c:Character)-[:bornIn]->(l:Location)<-[:diedIn]-(c2:Character) RETURN DISTINCT l.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 8.9,
+        "rows": 52,
+        "sample": [
+          {
+            "l.name": "Los Santos"
+          },
+          {
+            "l.name": "Xinye"
+          },
+          {
+            "l.name": "Star City"
+          }
+        ]
+      },
+      {
+        "qid": "1112cd83-cc47-4b29-a890-268b3ec54fe3",
+        "pred_cypher": "MATCH (c:Character)-[:bornIn]->(l:Location {name: \"Riverrun\"}) OPTIONAL MATCH (c)-[:killedBy]->(victim:Character) RETURN c.name, count(victim)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 7.46,
+        "rows": 6,
+        "sample": [
+          {
+            "c.name": "Robb Stark",
+            "COUNT(victim._ID)": 2
+          },
+          {
+            "c.name": "Brynden Tully",
+            "COUNT(victim._ID)": 0
+          },
+          {
+            "c.name": "Catelyn Stark",
+            "COUNT(victim._ID)": 1
+          }
+        ]
+      },
+      {
+        "qid": "5287e50c-c999-431d-bde8-d4db88be889a",
+        "pred_cypher": "MATCH (c:Character)-[:hasSpouse]->(mystique:Character {name: \"Mystique\"}) RETURN c.name, c.creator",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 10.97
+      },
+      {
+        "qid": "6a90777b-5fad-4361-acb4-c46f3bfd5794",
+        "pred_cypher": "MATCH (killer:Character)-[:killedBy]->(victim:Character {name: 'Lü Xiang'}) RETURN killer.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 10.5,
+        "rows": 0,
+        "sample": []
+      }
+    ],
+    "direction-corrected": [
+      {
+        "qid": "6817eedb-cb5f-4c62-b652-2cd058f138b5",
+        "pred_cypher": "MATCH (o:Organization)-[:basedIn]->(l:Location) WHERE o.name = \"Night's Watch\" RETURN count(l)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 4.0
+      },
+      {
+        "qid": "058d1185-51b4-4006-b0b3-2df5f824c594",
+        "pred_cypher": "MATCH (c:Character)-[:hasMother]->(m:Character)-[:hasSpouse]->(s:Character) WHERE s.name = 'Stripe Heeler' RETURN DISTINCT c.gender",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 18.42
+      },
+      {
+        "qid": "c540c788-57c0-42a0-add0-498688baf958",
+        "pred_cypher": "MATCH (p1:Character)-[:hasStudent]->(p2:Character)-[:hasStudent]->(p3:Character) WHERE p3.name = 'Xuanzang' RETURN p1.name, p1.birth_name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 18.06,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "722fc123-4ef7-4b83-b38f-18ea2d45c0d7",
+        "pred_cypher": "MATCH (c:Character)-[:diedIn]->(l:Location {name: 'Highgarden'}), (c)-[:hasSpouse]->(s:Character {name: 'Luthor Tyrell'}) RETURN c.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.03
+      },
+      {
+        "qid": "cac64b27-c60f-40fa-a445-6ee4c0439748",
+        "pred_cypher": "MATCH (c:Character)-[:fromUniverse]->(f:FictionalUniverse) WHERE f.name = 'Future Diary' OPTIONAL MATCH (c)-[:killedBy]->(victim:Character) RETURN c.name, COUNT(victim)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 7.25,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "3a7dd820-8f67-4e4b-b103-3d812542f468",
+        "pred_cypher": "MATCH (c:Character) WHERE (c)-[:memberOf]->(:Organization {name: 'Hellfire Club'}) OR (c)-[:hasFather]->(:Character {name: 'Jacob Shaw'}) RETURN count(DISTINCT c.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 36.51
+      },
+      {
+        "qid": "d28e737f-8396-4a61-b4fa-46a1cb785e2c",
+        "pred_cypher": "MATCH (c:Character)-[:hasSpouse]->(:Character) RETURN DISTINCT c.creator",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 13.64
+      },
+      {
+        "qid": "aa219cbf-2a9e-49e9-aebf-038aa8496e7a",
+        "pred_cypher": "MATCH (c:Character)-[:hasSpouse]->(m:Character) WHERE m.name = 'Mystique' RETURN c.name, c.occupation",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 15.1
+      },
+      {
+        "qid": "207d7f3c-20b6-47cb-a7cd-b7b601ee5397",
+        "pred_cypher": "MATCH (father:Character)-[:hasFather]->(rhaelle:Character {name: \"Rhaelle Targaryen\"}), (father)-[:hasFather]->(shaera:Character {name: \"Shaera Targaryen\"}) RETURN father.name, father.country_of_citizenship",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 23.54,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "9463bb29-dac8-443e-936a-0a5595badf78",
+        "pred_cypher": "MATCH (c:Character)-[:hasFather|hasSpouse]->(target:Character) WHERE target.name IN [\"Rhaenys Targaryen\", \"Elia Martell\"] RETURN count(DISTINCT c)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 17.43,
+        "rows": 1,
+        "sample": [
+          {
+            "COUNT(DISTINCT c._ID)": 2
+          }
+        ]
+      },
+      {
+        "qid": "146e59c8-f352-4106-95c3-0f4a58817b00",
+        "pred_cypher": "MATCH (killer:Character)-[:killedBy]->(child:Character)-[:hasFather]->(rhaegar:Character {name: \"Rhaegar Targaryen\"}) RETURN killer.name, count(DISTINCT child)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 20.27,
+        "rows": 3,
+        "sample": [
+          {
+            "killer.name": "Mance Rayder",
+            "COUNT(DISTINCT child._ID)": 1
+          },
+          {
+            "killer.name": "Janos Slynt",
+            "COUNT(DISTINCT child._ID)": 1
+          },
+          {
+            "killer.name": "Daenerys Targaryen",
+            "COUNT(DISTINCT child._ID)": 1
+          }
+        ]
+      },
+      {
+        "qid": "799cd3a0-0b73-4b59-a36f-373f5c5b65e4",
+        "pred_cypher": "MATCH (c:Character)-[:diedIn]->(l:Location) WHERE EXISTS((c)-[:fromUniverse]->(:FictionalUniverse{name:'World of Ice and Fire'})) RETURN l.name, count(c)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "error",
+        "execution_accuracy": 0.0,
+        "latency_ms": 0.61,
+        "error": "RuntimeError: Parser exception: Invalid input <MATCH (c:Character)-[:diedIn]->(l:Location) WHERE EXISTS(>: expected rule oC_SingleQuery (line: 1, offset: 56)\n\"MATCH (c:Character)-[:diedIn]->(l:Location) WHERE EXISTS((c)-[:fromUniverse]->(:FictionalUniverse{name:'World of Ice and Fire'})) RETURN l.name, count(c)\"\n                                                         ^"
+      },
+      {
+        "qid": "c8448d31-e132-44c3-b70a-40b43b1254a0",
+        "pred_cypher": "MATCH (c:Character)-[:hasStudent]->(s:Character)-[:hasSpouse]->(m:Character) WHERE m.name = 'Milla Donovan' RETURN c.name, c.gender",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 23.4
+      },
+      {
+        "qid": "cacc052e-1269-4cd6-aaee-090ccfe0df00",
+        "pred_cypher": "MATCH (c:Character)-[:memberOf]->(o:Organization {name: 'Lethal Legion'}) OPTIONAL MATCH (mother:Character)-[:hasMother]->(c) RETURN c.name, count(mother)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 17.75
+      },
+      {
+        "qid": "6ae20ffc-ea3e-4016-b23b-f5ef993a143d",
+        "pred_cypher": "MATCH (c1:Character)-[:hasStudent]->(c2:Character)-[:killedBy]->(c1) RETURN c1.name, c1.occupation",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 18.49,
+        "rows": 2,
+        "sample": [
+          {
+            "c1.name": "Revan",
+            "c1.occupation": null
+          },
+          {
+            "c1.name": "Duncan MacLeod",
+            "c1.occupation": [
+              "abolitionist",
+              "adventurer",
+              "antiquarian seller",
+              "combat medic",
+              "soldier",
+              "spy",
+              "war correspondent",
+              "warrior"
+            ]
+          }
+        ]
+      },
+      {
+        "qid": "8bb41372-4a2d-465e-8a28-103a159b702f",
+        "pred_cypher": "MATCH (c:Character)-[:memberOf]->(o:Organization) WHERE o.name = 'Defenders' OPTIONAL MATCH (s:Character)-[:hasStudent]->(c) RETURN c.name, count(s)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 15.76
+      },
+      {
+        "qid": "75487975-4100-4ed0-bc1b-c5dde0bcf230",
+        "pred_cypher": "MATCH (killer:Character)-[:killedBy]->(victim:Character {name: \"Joffrey Baratheon\"}), (killer)-[:hasSpouse]->(spouse:Character {name: \"Lysa Arryn\"}) RETURN killer.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 21.45,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "5d204b48-5ce0-4d51-a664-bd868789bce2",
+        "pred_cypher": "MATCH (c:Character)-[:memberOf]->(o:Organization), (c)-[:hasMother]->(w:Character) WHERE o.name = 'X-Men' AND w.name = 'Wolfsbane' RETURN c.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 11.7,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "241a4e0f-7836-4ad8-8a24-d3222826017e",
+        "pred_cypher": "MATCH (c:Character) WHERE EXISTS((c)-[:diedIn]->(:Location{name:'Westeros'})) OR EXISTS((c)-[:hasMother]->(:Character{name:'Melessa Tarly'})) RETURN c.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "error",
+        "execution_accuracy": 0.0,
+        "latency_ms": 0.69,
+        "error": "RuntimeError: Parser exception: Invalid input <MATCH (c:Character) WHERE EXISTS(>: expected rule oC_SingleQuery (line: 1, offset: 32)\n\"MATCH (c:Character) WHERE EXISTS((c)-[:diedIn]->(:Location{name:'Westeros'})) OR EXISTS((c)-[:hasMother]->(:Character{name:'Melessa Tarly'})) RETURN c.name\"\n                                 ^"
+      },
+      {
+        "qid": "e6a0701a-a70e-4670-9d5f-db9de0486986",
+        "pred_cypher": "MATCH (ladyHe:Character {name: \"Lady He\"})-[:hasSpouse]->(spouse:Character)-[:hasMother]->(mother:Character) RETURN mother.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 11.64
+      },
+      {
+        "qid": "2230d9b2-2c07-4d05-acba-8e594d790ff8",
+        "pred_cypher": "MATCH (c1:Character)-[:hasSpouse]->(c2:Character), (c1)-[:killedBy]->(c2) RETURN DISTINCT c1.creator",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 11.01
+      },
+      {
+        "qid": "abf91710-d1c6-4b3e-9c9d-6d049ed4a591",
+        "pred_cypher": "MATCH (c:Character)-[:bornIn]->(l:Location), (c)-[:diedIn]->(l) RETURN DISTINCT c.creator",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 5.97
+      },
+      {
+        "qid": "d50ae51c-c3d5-4d8d-859c-26333de681ac",
+        "pred_cypher": "MATCH (o:Organization {name: \"Brotherhood Without Banners\"})<-[:memberOf]-(c:Character)-[:diedIn]->(l:Location) RETURN count(DISTINCT l.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 5.58
+      },
+      {
+        "qid": "d5554f22-cf6d-4219-ac4f-e1fd3e2b2ca9",
+        "pred_cypher": "MATCH (c:Character)-[:hasFather]->(f:Character {name: 'Li Jing'}) OPTIONAL MATCH (c)-[:hasStudent]->(teacher:Character) RETURN c.name, count(teacher)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 16.46,
+        "rows": 3,
+        "sample": [
+          {
+            "c.name": "Jinzha",
+            "COUNT(teacher._ID)": 0
+          },
+          {
+            "c.name": "Muzha",
+            "COUNT(teacher._ID)": 0
+          },
+          {
+            "c.name": "Nezha",
+            "COUNT(teacher._ID)": 0
+          }
+        ]
+      },
+      {
+        "qid": "551ae641-2f37-423d-a682-0d06719b74df",
+        "pred_cypher": "MATCH (c:Character)-[:bornIn]->(l:Location {name: \"Oldtown\"}), (c)-[:hasMother]->(m:Character {name: \"Rhea Florent\"}) RETURN c.name, c.gender",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.49
+      },
+      {
+        "qid": "2ed382b8-2a28-4c95-b467-dde2083a4e76",
+        "pred_cypher": "MATCH (c:Character)-[:memberOf]->(o:Organization), (c)-[:memberOf]->(a:Organization) WHERE a.name = 'The Assembly of Evil' RETURN count(DISTINCT o.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 6.66,
+        "rows": 1,
+        "sample": [
+          {
+            "COUNT(DISTINCT o.name)": 4
+          }
+        ]
+      },
+      {
+        "qid": "b023bea6-7bc6-4785-9d24-f3cb296aebb9",
+        "pred_cypher": "MATCH (c:Character)-[:bornIn]->(l:Location)<-[:diedIn]-(c2:Character) RETURN DISTINCT l.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 8.36,
+        "rows": 52,
+        "sample": [
+          {
+            "l.name": "Star City"
+          },
+          {
+            "l.name": "Twins"
+          },
+          {
+            "l.name": "Xinye"
+          }
+        ]
+      },
+      {
+        "qid": "1112cd83-cc47-4b29-a890-268b3ec54fe3",
+        "pred_cypher": "MATCH (c:Character)-[:bornIn]->(l:Location {name: \"Riverrun\"}) OPTIONAL MATCH (c)-[:killedBy]->(victim:Character) RETURN c.name, count(victim)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 8.43,
+        "rows": 6,
+        "sample": [
+          {
+            "c.name": "Robb Stark",
+            "COUNT(victim._ID)": 2
+          },
+          {
+            "c.name": "Brynden Tully",
+            "COUNT(victim._ID)": 0
+          },
+          {
+            "c.name": "Catelyn Stark",
+            "COUNT(victim._ID)": 1
+          }
+        ]
+      },
+      {
+        "qid": "5287e50c-c999-431d-bde8-d4db88be889a",
+        "pred_cypher": "MATCH (c:Character)-[:hasSpouse]->(mystique:Character {name: \"Mystique\"}) RETURN c.name, c.creator",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 11.22
+      },
+      {
+        "qid": "6a90777b-5fad-4361-acb4-c46f3bfd5794",
+        "pred_cypher": "MATCH (killer:Character)-[:killedBy]->(victim:Character {name: 'Lü Xiang'}) RETURN killer.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 12.38,
+        "rows": 0,
+        "sample": []
+      }
+    ],
+    "pipeline": [
+      {
+        "qid": "6817eedb-cb5f-4c62-b652-2cd058f138b5",
+        "pred_cypher": "MATCH (o:Organization)-[:basedIn]->(l:Location) WHERE o.name = \"Night's Watch\" RETURN count(l)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 4.26
+      },
+      {
+        "qid": "058d1185-51b4-4006-b0b3-2df5f824c594",
+        "pred_cypher": "MATCH (c:Character)-[:hasMother]->(m:Character)-[:hasSpouse]->(s:Character {name: 'Stripe Heeler'}) RETURN DISTINCT c.gender",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 20.64
+      },
+      {
+        "qid": "c540c788-57c0-42a0-add0-498688baf958",
+        "pred_cypher": "MATCH (c1:Character)-[:hasStudent]->(c2:Character), (c3:Character)-[:hasStudent]->(c2:Character) WHERE c3.name = 'Xuanzang' RETURN c1.name, c1.birth_name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 16.25,
+        "rows": 4,
+        "sample": [
+          {
+            "c1.name": "Xuanzang",
+            "c1.birth_name": null
+          },
+          {
+            "c1.name": "Subhuti",
+            "c1.birth_name": null
+          },
+          {
+            "c1.name": "Xuanzang",
+            "c1.birth_name": null
+          }
+        ]
+      },
+      {
+        "qid": "722fc123-4ef7-4b83-b38f-18ea2d45c0d7",
+        "pred_cypher": "MATCH (c:Character)-[:diedIn]->(l:Location {name: 'Highgarden'}), (c)-[:hasSpouse]->(s:Character {name: 'Luthor Tyrell'}) RETURN c.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.05
+      },
+      {
+        "qid": "cac64b27-c60f-40fa-a445-6ee4c0439748",
+        "pred_cypher": "MATCH (c:Character)-[:fromUniverse]->(f:FictionalUniverse) WHERE f.name = 'Future Diary' OPTIONAL MATCH (killer:Character)-[:killedBy]->(c) RETURN c.name, COUNT(killer)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 7.67,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "3a7dd820-8f67-4e4b-b103-3d812542f468",
+        "pred_cypher": "MATCH (c:Character) WHERE (c)-[:memberOf]->(:Organization {name: 'Hellfire Club'}) OR (c)-[:hasFather]->(:Character {name: 'Jacob Shaw'}) RETURN count(DISTINCT c.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 34.95
+      },
+      {
+        "qid": "d28e737f-8396-4a61-b4fa-46a1cb785e2c",
+        "pred_cypher": "MATCH (c:Character)-[:hasSpouse]->(:Character) RETURN DISTINCT c.creator",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 9.58
+      },
+      {
+        "qid": "aa219cbf-2a9e-49e9-aebf-038aa8496e7a",
+        "pred_cypher": "MATCH (c1:Character)-[:hasSpouse]->(c2:Character) WHERE c2.name = 'Mystique' RETURN c1.name, c1.occupation",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 15.79
+      },
+      {
+        "qid": "207d7f3c-20b6-47cb-a7cd-b7b601ee5397",
+        "pred_cypher": "MATCH (father:Character)-[:hasFather]->(rhaelle:Character {name: 'Rhaelle Targaryen'}), (father)-[:hasFather]->(shaera:Character {name: 'Shaera Targaryen'}) RETURN father.name, father.country_of_citizenship",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 25.84,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "9463bb29-dac8-443e-936a-0a5595badf78",
+        "pred_cypher": "MATCH (c:Character)-[:hasFather]->(:Character {name: 'Rhaenys Targaryen'}) RETURN count(DISTINCT c) UNION ALL MATCH (c:Character)-[:hasSpouse]->(:Character {name: 'Elia Martell'}) RETURN count(DISTINCT c)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 29.88,
+        "rows": 2,
+        "sample": [
+          {
+            "COUNT(DISTINCT c._ID)": 0
+          },
+          {
+            "COUNT(DISTINCT c._ID)": 1
+          }
+        ]
+      },
+      {
+        "qid": "146e59c8-f352-4106-95c3-0f4a58817b00",
+        "pred_cypher": "MATCH (killer:Character)-[:killedBy]->(child:Character)-[:hasFather]->(rhaegar:Character {name: \"Rhaegar Targaryen\"}) RETURN killer.name, count(DISTINCT child)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 16.19,
+        "rows": 3,
+        "sample": [
+          {
+            "killer.name": "Mance Rayder",
+            "COUNT(DISTINCT child._ID)": 1
+          },
+          {
+            "killer.name": "Janos Slynt",
+            "COUNT(DISTINCT child._ID)": 1
+          },
+          {
+            "killer.name": "Daenerys Targaryen",
+            "COUNT(DISTINCT child._ID)": 1
+          }
+        ]
+      },
+      {
+        "qid": "799cd3a0-0b73-4b59-a36f-373f5c5b65e4",
+        "pred_cypher": "MATCH (c:Character)-[:diedIn]->(l:Location) WHERE (c)-[:fromUniverse]->(:FictionalUniverse {name: \"World of Ice and Fire\"}) RETURN l.name, count(c)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 19.61
+      },
+      {
+        "qid": "c8448d31-e132-44c3-b70a-40b43b1254a0",
+        "pred_cypher": "MATCH (c:Character)-[:hasStudent]->(s:Character)-[:hasSpouse]->(m:Character) WHERE m.name = 'Milla Donovan' RETURN c.name, c.gender",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 20.9
+      },
+      {
+        "qid": "cacc052e-1269-4cd6-aaee-090ccfe0df00",
+        "pred_cypher": "MATCH (c:Character)-[:memberOf]->(o:Organization {name: 'Lethal Legion'}) OPTIONAL MATCH (mother:Character)-[:hasMother]->(child:Character) WHERE mother.name = c.name RETURN c.name, count(child)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 23.46,
+        "rows": 8,
+        "sample": [
+          {
+            "c.name": "Tiger Shark",
+            "COUNT(child._ID)": 0
+          },
+          {
+            "c.name": "Wonder Man",
+            "COUNT(child._ID)": 0
+          },
+          {
+            "c.name": "Thundra",
+            "COUNT(child._ID)": 0
+          }
+        ]
+      },
+      {
+        "qid": "6ae20ffc-ea3e-4016-b23b-f5ef993a143d",
+        "pred_cypher": "MATCH (c1:Character)-[:hasStudent]->(c2:Character)-[:killedBy]->(c1) RETURN c1.name, c1.occupation",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 20.82,
+        "rows": 2,
+        "sample": [
+          {
+            "c1.name": "Duncan MacLeod",
+            "c1.occupation": [
+              "abolitionist",
+              "adventurer",
+              "antiquarian seller",
+              "combat medic",
+              "soldier",
+              "spy",
+              "war correspondent",
+              "warrior"
+            ]
+          },
+          {
+            "c1.name": "Revan",
+            "c1.occupation": null
+          }
+        ]
+      },
+      {
+        "qid": "8bb41372-4a2d-465e-8a28-103a159b702f",
+        "pred_cypher": "MATCH (c:Character)-[:memberOf]->(o:Organization {name: 'Defenders'}) OPTIONAL MATCH (c)<-[:hasStudent]-(s:Character) RETURN c.name, count(s)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 14.68
+      },
+      {
+        "qid": "75487975-4100-4ed0-bc1b-c5dde0bcf230",
+        "pred_cypher": "MATCH (killer:Character)-[:killedBy]->(victim:Character {name: 'Joffrey Baratheon'}), (spouse:Character {name: 'Lysa Arryn'})-[:hasSpouse]->(killer) RETURN DISTINCT killer.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 15.89,
+        "rows": 0,
+        "sample": []
+      },
+      {
+        "qid": "5d204b48-5ce0-4d51-a664-bd868789bce2",
+        "pred_cypher": "MATCH (c:Character)-[:memberOf]->(o:Organization), (mother:Character)-[:hasMother]->(c:Character) WHERE o.name = 'X-Men' AND mother.name = 'Wolfsbane' RETURN c.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 18.31
+      },
+      {
+        "qid": "241a4e0f-7836-4ad8-8a24-d3222826017e",
+        "pred_cypher": "MATCH (c:Character) WHERE EXISTS((c)-[:diedIn]->(:Location{name:'Westeros'})) OR EXISTS((c)-[:hasMother]->(:Character{name:'Melessa Tarly'})) RETURN c.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "error",
+        "execution_accuracy": 0.0,
+        "latency_ms": 0.39,
+        "error": "RuntimeError: Parser exception: Invalid input <MATCH (c:Character) WHERE EXISTS(>: expected rule oC_SingleQuery (line: 1, offset: 32)\n\"MATCH (c:Character) WHERE EXISTS((c)-[:diedIn]->(:Location{name:'Westeros'})) OR EXISTS((c)-[:hasMother]->(:Character{name:'Melessa Tarly'})) RETURN c.name\"\n                                 ^"
+      },
+      {
+        "qid": "e6a0701a-a70e-4670-9d5f-db9de0486986",
+        "pred_cypher": "MATCH (ladyHe:Character {name: \"Lady He\"})-[:hasSpouse]->(spouse:Character)-[:hasMother]->(mother:Character) RETURN mother.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 12.86
+      },
+      {
+        "qid": "2230d9b2-2c07-4d05-acba-8e594d790ff8",
+        "pred_cypher": "MATCH (c1:Character)-[:hasSpouse]->(c2:Character), (c1)-[:killedBy]->(c2) RETURN DISTINCT c1.creator",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 11.7
+      },
+      {
+        "qid": "abf91710-d1c6-4b3e-9c9d-6d049ed4a591",
+        "pred_cypher": "MATCH (c:Character)-[:bornIn]->(l:Location)<-[:diedIn]-(c) RETURN DISTINCT c.creator",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 5.09
+      },
+      {
+        "qid": "d50ae51c-c3d5-4d8d-859c-26333de681ac",
+        "pred_cypher": "MATCH (o:Organization {name: \"Brotherhood Without Banners\"})<-[:memberOf]-(c:Character)-[:diedIn]->(l:Location) RETURN count(DISTINCT l.name)",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 4.87
+      },
+      {
+        "qid": "d5554f22-cf6d-4219-ac4f-e1fd3e2b2ca9",
+        "pred_cypher": "MATCH (father:Character {name: 'Li Jing'})<-[:hasFather]-(child:Character) OPTIONAL MATCH (child)-[:hasStudent*0..]->(teacher:Character) RETURN child.name, count(DISTINCT teacher)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 21.01,
+        "rows": 3,
+        "sample": [
+          {
+            "child.name": "Jinzha",
+            "COUNT(DISTINCT teacher._ID)": 1
+          },
+          {
+            "child.name": "Muzha",
+            "COUNT(DISTINCT teacher._ID)": 1
+          },
+          {
+            "child.name": "Nezha",
+            "COUNT(DISTINCT teacher._ID)": 1
+          }
+        ]
+      },
+      {
+        "qid": "551ae641-2f37-423d-a682-0d06719b74df",
+        "pred_cypher": "MATCH (c:Character)-[:bornIn]->(l:Location {name: 'Oldtown'}), (c)-[:hasMother]->(m:Character {name: 'Rhea Florent'}) RETURN c.name, c.gender",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 6.22
+      },
+      {
+        "qid": "2ed382b8-2a28-4c95-b467-dde2083a4e76",
+        "pred_cypher": "MATCH (c:Character)-[:memberOf]->(o:Organization) WHERE c.name IN ['The Assembly of Evil'] RETURN count(DISTINCT o.name)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 13.72,
+        "rows": 1,
+        "sample": [
+          {
+            "COUNT(DISTINCT o.name)": 0
+          }
+        ]
+      },
+      {
+        "qid": "b023bea6-7bc6-4785-9d24-f3cb296aebb9",
+        "pred_cypher": "MATCH (c:Character)-[:bornIn]->(l:Location)<-[:diedIn]-(c) RETURN DISTINCT l.name",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 9.32
+      },
+      {
+        "qid": "1112cd83-cc47-4b29-a890-268b3ec54fe3",
+        "pred_cypher": "MATCH (c:Character)-[:bornIn]->(l:Location {name: 'Riverrun'}) OPTIONAL MATCH (c)-[:killedBy]->(victim:Character) RETURN c.name, count(victim)",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 9.64,
+        "rows": 6,
+        "sample": [
+          {
+            "c.name": "Robb Stark",
+            "COUNT(victim._ID)": 2
+          },
+          {
+            "c.name": "Brynden Tully",
+            "COUNT(victim._ID)": 0
+          },
+          {
+            "c.name": "Catelyn Stark",
+            "COUNT(victim._ID)": 1
+          }
+        ]
+      },
+      {
+        "qid": "5287e50c-c999-431d-bde8-d4db88be889a",
+        "pred_cypher": "MATCH (c:Character)-[:hasSpouse]->(s:Character {name: 'Mystique'}) RETURN c.name, c.creator",
+        "gql_core_execution_accuracy": 1.0,
+        "status": "match",
+        "execution_accuracy": 1.0,
+        "latency_ms": 9.77
+      },
+      {
+        "qid": "6a90777b-5fad-4361-acb4-c46f3bfd5794",
+        "pred_cypher": "MATCH (killer:Character)-[:killedBy]->(victim:Character) WHERE victim.name = 'Lü Xiang' RETURN killer.name",
+        "gql_core_execution_accuracy": 0.0,
+        "status": "mismatch",
+        "execution_accuracy": 0.0,
+        "latency_ms": 10.64,
+        "rows": 0,
+        "sample": []
+      }
+    ]
+  },
+  "gql_core_front_end": "0.2.0a4"
+}

@@ -1,0 +1,836 @@
+{
+  "gql_core_reference": "benchmark/results/cypherbench_engine_parity.json",
+  "backends": {
+    "ladybug": {
+      "version": "0.24.1",
+      "graphs": [
+        "nba",
+        "flight_accident",
+        "fictional_character",
+        "company",
+        "geography",
+        "movie",
+        "politics"
+      ],
+      "questions": 2348,
+      "strict": 0.8045,
+      "semantic": 0.8245,
+      "status_counts": {
+        "error": 321,
+        "match": 1889,
+        "mismatch": 138
+      },
+      "tie_only_mismatches": 47,
+      "error_classes": {
+        "CALL { } subquery not supported": 310,
+        "property access on a date (n.date.year)": 11
+      },
+      "non_tie_mismatches": 91,
+      "non_tie_mismatch_examples": [
+        {
+          "qid": "dc90d247-c0f6-4411-904a-33c6da3058ce",
+          "gold_cypher": "MATCH (n:Player)-[r0:draftedBy]->(m0:Team)<-[r1:draftedBy]-(m1:Player {name: 'James Ray'}) WITH DISTINCT n RETURN n.name ORDER BY n.date_of_birth DESC",
+          "sample": [
+            {
+              "n.name": "Jamal Murray"
+            },
+            {
+              "n.name": "Malik Beasley"
+            },
+            {
+              "n.name": "Donovan Mitchell"
+            }
+          ]
+        },
+        {
+          "qid": "169efd3d-5147-4a6e-98c3-826eef355b3a",
+          "gold_cypher": "MATCH (n:Player)-[r0:receivesAward]->(m0:Award)<-[r1:receivesAward]-(m1:Player {name: 'Buddy Hield'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+          "sample": [
+            {
+              "n.name": "Andrew Bogut",
+              "num": 1
+            },
+            {
+              "n.name": "Jalen Brunson",
+              "num": 1
+            },
+            {
+              "n.name": "Doug McDermott",
+              "num": 1
+            }
+          ]
+        },
+        {
+          "qid": "bca2820b-7edb-4322-ba52-8bc894d4839e",
+          "gold_cypher": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player)-[r1:playsPosition]->(m1:Position {name: 'power forward'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+          "sample": [
+            {
+              "n.name": "point guard",
+              "num": 5
+            },
+            {
+              "n.name": "point forward",
+              "num": 1
+            },
+            {
+              "n.name": "shooting guard",
+              "num": 2
+            }
+          ]
+        },
+        {
+          "qid": "c960408d-76ca-492c-88d0-ea4088ea4e7b",
+          "gold_cypher": "MATCH (n:Division)-[r0:partOfConference]->(m0:Conference)<-[r1:partOfConference]-(m1:Division {name: 'Central Division'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+          "sample": [
+            {
+              "COUNT(DISTINCT n._ID)": 3
+            }
+          ]
+        },
+        {
+          "qid": "4cbfd81b-f7d7-42df-b67a-9b3fc942c36f",
+          "gold_cypher": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player)-[r1:playsPosition]->(m1:Position {name: 'power forward'}) WITH DISTINCT n RETURN count(DISTINCT n)",
+          "sample": [
+            {
+              "COUNT(DISTINCT n._ID)": 7
+            }
+          ]
+        },
+        {
+          "qid": "6ca84420-ea44-44aa-b31f-d373bf45f0ae",
+          "gold_cypher": "MATCH (n:Player)-[r0:playsFor]->(m0:Team)<-[r1:playsFor]-(m1:Player {name: 'Aron Baynes'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+          "sample": [
+            {
+              "n.name": "Jimmy King",
+              "num": 1
+            },
+            {
+              "n.name": "John Schweitz",
+              "num": 1
+            },
+            {
+              "n.name": "Danny Young",
+              "num": 1
+            }
+          ]
+        },
+        {
+          "qid": "737d13a2-ac2b-49ff-b517-2f83d1745cc3",
+          "gold_cypher": "MATCH (n:Award)<-[r0:receivesAward]-(m0:Player)-[r1:receivesAward]->(m1:Award {name: 'L\\'\u00c9quipe Champion of Champions'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+          "sample": [
+            {
+              "n.name": "Associated Press Athlete of the Year",
+              "num": 1
+            },
+            {
+              "n.name": "Oscar Robertson Trophy",
+              "num": 1
+            },
+            {
+              "n.name": "NBA All-Star Game Kobe Bryant Most Valuable Player Award",
+              "num": 1
+            }
+          ]
+        },
+        {
+          "qid": "50c09ddc-f73d-4f75-b73b-7c9afa53ff5e",
+          "gold_cypher": "MATCH (n:Position)<-[r0:playsPosition]-(m0:Player)-[r1:playsPosition]->(m1:Position {name: 'center'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+          "sample": [
+            {
+              "n.name": "point guard",
+              "num": 1
+            },
+            {
+              "n.name": "shooting guard",
+              "num": 1
+            },
+            {
+              "n.name": "center",
+              "num": 928
+            }
+          ]
+        },
+        {
+          "qid": "d94d0061-7000-4478-b913-15d833f73958",
+          "gold_cypher": "MATCH (n:Player)-[r0:playsPosition]->(m0:Position)<-[r1:playsPosition]-(m1:Player {name: 'Jack Stephens'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+          "sample": [
+            {
+              "n.name": "Chris Quinn",
+              "num": 1
+            },
+            {
+              "n.name": "Harvey Marlatt",
+              "num": 1
+            },
+            {
+              "n.name": "Tate George",
+              "num": 1
+            }
+          ]
+        },
+        {
+          "qid": "d775cbb0-4f5f-4217-b2f3-b8b0ae778a04",
+          "gold_cypher": "MATCH (n:Team)<-[r0:playsFor]-(m0:Player)-[r1:playsFor]->(m1:Team {name: 'Chicago Bulls'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+          "sample": [
+            {
+              "n.name": "Los Angeles Lakers",
+              "num": 48
+            },
+            {
+              "n.name": "Denver Nuggets",
+              "num": 24
+            },
+            {
+              "n.name": "Milwaukee Bucks",
+              "num": 63
+            }
+          ]
+        },
+        {
+          "qid": "7def5609-998a-4326-b7a4-f1dba4a57e30",
+          "gold_cypher": "MATCH (n:Venue)<-[r0:hasHomeVenue]-(m0:Team)-[r1:hasHomeVenue]->(m1:Venue {name: 'FedExForum'}) WITH DISTINCT n RETURN n.name",
+          "sample": [
+            {
+              "n.name": "FedExForum"
+            },
+            {
+              "n.name": "Pyramid Arena"
+            }
+          ]
+        },
+        {
+          "qid": "92ad9905-dbac-47b8-9d19-bab0ee2316fe",
+          "gold_cypher": "MATCH (n:Player)-[r0:playsPosition]->(m0:Position)<-[r1:playsPosition]-(m1:Player {name: 'Joel Kramer'}) WITH n, count(DISTINCT m0) AS num RETURN n.name, num",
+          "sample": [
+            {
+              "n.name": "Paul George",
+              "num": 1
+            },
+            {
+              "n.name": "Joe Ingles",
+              "num": 1
+            },
+            {
+              "n.name": "Tim James",
+              "num": 1
+            }
+          ]
+        }
+      ],
+      "vs_gql_core": {
+        "gql_ok/backend_fail": 421,
+        "gql_ok/backend_ok": 1880,
+        "gql_fail/backend_fail": 38,
+        "gql_fail/backend_ok": 9
+      },
+      "latency_where_both_correct": {
+        "queries": 1880,
+        "backend_median_ms": 14.04,
+        "backend_p90_ms": 75.17,
+        "backend_max_ms": 2203.59,
+        "gql_core_median_ms": 152.96,
+        "gql_core_p90_ms": 7253.3,
+        "gql_core_max_ms": 98281.64,
+        "speedup_median": 9.1,
+        "speedup_p10": 0.5,
+        "backend_slower_count": 370
+      },
+      "per_graph": {
+        "nba": {
+          "questions": 270,
+          "strict": 0.7963,
+          "semantic": 0.8111,
+          "errors": 33,
+          "timeouts": 0,
+          "gql_core_strict": 0.9815,
+          "median_ms": 6.01,
+          "gql_core_median_ms": 6.1,
+          "load_seconds": 3.29,
+          "nodes": 4327,
+          "edges": 18991,
+          "counts_match_source": true,
+          "load_stats": {
+            "properties_not_in_schema": 0,
+            "relations_with_undeclared_endpoints": 0
+          },
+          "rss_delta_mb": 101.7,
+          "on_disk_mb": 6.1
+        },
+        "flight_accident": {
+          "questions": 189,
+          "strict": 0.8466,
+          "semantic": 0.8624,
+          "errors": 22,
+          "timeouts": 0,
+          "gql_core_strict": 0.9894,
+          "median_ms": 3.75,
+          "gql_core_median_ms": 1.79,
+          "load_seconds": 2.01,
+          "nodes": 1683,
+          "edges": 2212,
+          "counts_match_source": true,
+          "load_stats": {
+            "properties_not_in_schema": 0,
+            "relations_with_undeclared_endpoints": 0
+          },
+          "rss_delta_mb": 85.2,
+          "on_disk_mb": 10.4
+        },
+        "fictional_character": {
+          "questions": 385,
+          "strict": 0.8649,
+          "semantic": 0.8649,
+          "errors": 45,
+          "timeouts": 0,
+          "gql_core_strict": 1.0,
+          "median_ms": 15.06,
+          "gql_core_median_ms": 157.96,
+          "load_seconds": 3.83,
+          "nodes": 28915,
+          "edges": 40548,
+          "counts_match_source": true,
+          "load_stats": {
+            "properties_not_in_schema": 0,
+            "relations_with_undeclared_endpoints": 0
+          },
+          "rss_delta_mb": 80.6,
+          "on_disk_mb": 16.7
+        },
+        "company": {
+          "questions": 347,
+          "strict": 0.7637,
+          "semantic": 0.8127,
+          "errors": 48,
+          "timeouts": 0,
+          "gql_core_strict": 0.9654,
+          "median_ms": 28.11,
+          "gql_core_median_ms": 847.06,
+          "load_seconds": 12.22,
+          "nodes": 581306,
+          "edges": 299581,
+          "counts_match_source": true,
+          "load_stats": {
+            "properties_not_in_schema": 0,
+            "relations_with_undeclared_endpoints": 0
+          },
+          "rss_delta_mb": -318.2,
+          "on_disk_mb": 85.7
+        },
+        "geography": {
+          "questions": 366,
+          "strict": 0.7869,
+          "semantic": 0.8005,
+          "errors": 55,
+          "timeouts": 0,
+          "gql_core_strict": 0.9836,
+          "median_ms": 19.18,
+          "gql_core_median_ms": 760.97,
+          "load_seconds": 16.41,
+          "nodes": 773489,
+          "edges": 903794,
+          "counts_match_source": true,
+          "load_stats": {
+            "properties_not_in_schema": 0,
+            "relations_with_undeclared_endpoints": 0
+          },
+          "rss_delta_mb": -891.3,
+          "on_disk_mb": 109.6
+        },
+        "movie": {
+          "questions": 401,
+          "strict": 0.7955,
+          "semantic": 0.8155,
+          "errors": 59,
+          "timeouts": 0,
+          "gql_core_strict": 0.9726,
+          "median_ms": 34.86,
+          "gql_core_median_ms": 2221.1,
+          "load_seconds": 25.82,
+          "nodes": 459393,
+          "edges": 1892202,
+          "counts_match_source": true,
+          "load_stats": {
+            "properties_not_in_schema": 0,
+            "relations_with_undeclared_endpoints": 0
+          },
+          "rss_delta_mb": -1418.7,
+          "on_disk_mb": 107.8
+        },
+        "politics": {
+          "questions": 390,
+          "strict": 0.7923,
+          "semantic": 0.8179,
+          "errors": 59,
+          "timeouts": 0,
+          "gql_core_strict": 0.9718,
+          "median_ms": 15.64,
+          "gql_core_median_ms": 527.32,
+          "load_seconds": 34.06,
+          "nodes": 885188,
+          "edges": 1548416,
+          "counts_match_source": true,
+          "load_stats": {
+            "properties_not_in_schema": 0,
+            "relations_with_undeclared_endpoints": 0
+          },
+          "rss_delta_mb": -1754.4,
+          "on_disk_mb": 166.1
+        }
+      },
+      "nl": {
+        "model-only": {
+          "questions": 210,
+          "backend": 0.5905,
+          "gql_core": 0.6143,
+          "agree": 195,
+          "backend_errors": {
+            "other syntax not supported": 8,
+            "property access on a date (n.date.year)": 5,
+            "unknown label, type or property": 1
+          }
+        },
+        "direction-corrected": {
+          "questions": 210,
+          "backend": 0.6286,
+          "gql_core": 0.6619,
+          "agree": 193,
+          "backend_errors": {
+            "other syntax not supported": 8,
+            "property access on a date (n.date.year)": 5,
+            "unknown label, type or property": 1
+          }
+        },
+        "pipeline": {
+          "questions": 210,
+          "backend": 0.7,
+          "gql_core": 0.7333,
+          "agree": 195,
+          "backend_errors": {
+            "other syntax not supported": 6,
+            "property access on a date (n.date.year)": 4,
+            "binder / type error": 1
+          }
+        }
+      }
+    },
+    "ladybug+rewrite": {
+      "version": "0.24.1",
+      "graphs": [
+        "nba",
+        "flight_accident",
+        "fictional_character",
+        "company",
+        "geography",
+        "movie",
+        "politics"
+      ],
+      "questions": 2348,
+      "strict": 0.9783,
+      "semantic": 1.0,
+      "status_counts": {
+        "match": 2297,
+        "mismatch": 51
+      },
+      "tie_only_mismatches": 51,
+      "error_classes": {},
+      "non_tie_mismatches": 0,
+      "non_tie_mismatch_examples": [],
+      "vs_gql_core": {
+        "gql_ok/backend_ok": 2286,
+        "gql_fail/backend_fail": 36,
+        "gql_fail/backend_ok": 11,
+        "gql_ok/backend_fail": 15
+      },
+      "latency_where_both_correct": {
+        "queries": 2286,
+        "backend_median_ms": 17.2,
+        "backend_p90_ms": 92.17,
+        "backend_max_ms": 2716.07,
+        "gql_core_median_ms": 178.12,
+        "gql_core_p90_ms": 7451.95,
+        "gql_core_max_ms": 98281.64,
+        "speedup_median": 9.2,
+        "speedup_p10": 0.4,
+        "backend_slower_count": 447
+      },
+      "per_graph": {
+        "nba": {
+          "questions": 270,
+          "strict": 0.9815,
+          "semantic": 1.0,
+          "errors": 0,
+          "timeouts": 0,
+          "gql_core_strict": 0.9815,
+          "median_ms": 11.13,
+          "gql_core_median_ms": 6.1,
+          "load_seconds": 3.41,
+          "nodes": 4327,
+          "edges": 18991,
+          "counts_match_source": true,
+          "load_stats": {
+            "properties_not_in_schema": 0,
+            "relations_with_undeclared_endpoints": 0
+          },
+          "rss_delta_mb": 107.4,
+          "on_disk_mb": 6.1
+        },
+        "flight_accident": {
+          "questions": 189,
+          "strict": 0.9841,
+          "semantic": 1.0,
+          "errors": 0,
+          "timeouts": 0,
+          "gql_core_strict": 0.9894,
+          "median_ms": 4.69,
+          "gql_core_median_ms": 1.79,
+          "load_seconds": 2.27,
+          "nodes": 1683,
+          "edges": 2212,
+          "counts_match_source": true,
+          "load_stats": {
+            "properties_not_in_schema": 0,
+            "relations_with_undeclared_endpoints": 0
+          },
+          "rss_delta_mb": 102.0,
+          "on_disk_mb": 10.4
+        },
+        "fictional_character": {
+          "questions": 385,
+          "strict": 1.0,
+          "semantic": 1.0,
+          "errors": 0,
+          "timeouts": 0,
+          "gql_core_strict": 1.0,
+          "median_ms": 15.76,
+          "gql_core_median_ms": 157.96,
+          "load_seconds": 4.76,
+          "nodes": 28915,
+          "edges": 40548,
+          "counts_match_source": true,
+          "load_stats": {
+            "properties_not_in_schema": 0,
+            "relations_with_undeclared_endpoints": 0
+          },
+          "rss_delta_mb": 77.0,
+          "on_disk_mb": 16.7
+        },
+        "company": {
+          "questions": 347,
+          "strict": 0.951,
+          "semantic": 1.0,
+          "errors": 0,
+          "timeouts": 0,
+          "gql_core_strict": 0.9654,
+          "median_ms": 38.89,
+          "gql_core_median_ms": 847.06,
+          "load_seconds": 12.25,
+          "nodes": 581306,
+          "edges": 299581,
+          "counts_match_source": true,
+          "load_stats": {
+            "properties_not_in_schema": 0,
+            "relations_with_undeclared_endpoints": 0
+          },
+          "rss_delta_mb": -309.3,
+          "on_disk_mb": 85.7
+        },
+        "geography": {
+          "questions": 366,
+          "strict": 0.9809,
+          "semantic": 1.0,
+          "errors": 0,
+          "timeouts": 0,
+          "gql_core_strict": 0.9836,
+          "median_ms": 23.05,
+          "gql_core_median_ms": 760.97,
+          "load_seconds": 16.46,
+          "nodes": 773489,
+          "edges": 903794,
+          "counts_match_source": true,
+          "load_stats": {
+            "properties_not_in_schema": 0,
+            "relations_with_undeclared_endpoints": 0
+          },
+          "rss_delta_mb": -884.7,
+          "on_disk_mb": 109.6
+        },
+        "movie": {
+          "questions": 401,
+          "strict": 0.98,
+          "semantic": 1.0,
+          "errors": 0,
+          "timeouts": 0,
+          "gql_core_strict": 0.9726,
+          "median_ms": 43.22,
+          "gql_core_median_ms": 2221.1,
+          "load_seconds": 27.67,
+          "nodes": 459393,
+          "edges": 1892202,
+          "counts_match_source": true,
+          "load_stats": {
+            "properties_not_in_schema": 0,
+            "relations_with_undeclared_endpoints": 0
+          },
+          "rss_delta_mb": -1379.5,
+          "on_disk_mb": 107.8
+        },
+        "politics": {
+          "questions": 390,
+          "strict": 0.9718,
+          "semantic": 1.0,
+          "errors": 0,
+          "timeouts": 0,
+          "gql_core_strict": 0.9718,
+          "median_ms": 21.63,
+          "gql_core_median_ms": 527.32,
+          "load_seconds": 33.85,
+          "nodes": 885188,
+          "edges": 1548416,
+          "counts_match_source": true,
+          "load_stats": {
+            "properties_not_in_schema": 0,
+            "relations_with_undeclared_endpoints": 0
+          },
+          "rss_delta_mb": -1726.3,
+          "on_disk_mb": 166.1
+        }
+      },
+      "nl": {
+        "model-only": {
+          "questions": 210,
+          "backend": 0.6,
+          "gql_core": 0.6143,
+          "agree": 197,
+          "backend_errors": {
+            "other syntax not supported": 8,
+            "unknown label, type or property": 1
+          }
+        },
+        "direction-corrected": {
+          "questions": 210,
+          "backend": 0.6476,
+          "gql_core": 0.6619,
+          "agree": 197,
+          "backend_errors": {
+            "other syntax not supported": 8,
+            "unknown label, type or property": 1
+          }
+        },
+        "pipeline": {
+          "questions": 210,
+          "backend": 0.719,
+          "gql_core": 0.7333,
+          "agree": 199,
+          "backend_errors": {
+            "other syntax not supported": 6,
+            "binder / type error": 1
+          }
+        }
+      }
+    },
+    "relate": {
+      "version": "1.7.0",
+      "graphs": [
+        "nba",
+        "flight_accident",
+        "fictional_character",
+        "company",
+        "geography",
+        "movie",
+        "politics"
+      ],
+      "questions": 2348,
+      "strict": 0.9842,
+      "semantic": 0.9991,
+      "status_counts": {
+        "match": 2311,
+        "mismatch": 37
+      },
+      "tie_only_mismatches": 35,
+      "error_classes": {},
+      "non_tie_mismatches": 2,
+      "non_tie_mismatch_examples": [
+        {
+          "qid": "23bcc7ef-1c73-401d-b8fc-3a224c33b35b",
+          "gold_cypher": "MATCH (n:Movie)-[r0:hasGenre]->(m0:Genre)<-[r1:hasGenre]-(m1:Movie {name: 'Jurassic Park'}) WITH DISTINCT n RETURN avg(n.global_box_office_usd)",
+          "sample": [
+            {
+              "avg(n.global_box_office_usd)": 303333867.68741524
+            }
+          ]
+        },
+        {
+          "qid": "0431ec1b-11b2-498d-b8de-b8a56c6883a3",
+          "gold_cypher": "MATCH (n:Movie)-[r0:producedBy]->(m0:ProductionCompany)<-[r1:producedBy]-(m1:Movie {name: 'The Bourne Supremacy'}) WITH DISTINCT n RETURN avg(n.global_box_office_usd)",
+          "sample": [
+            {
+              "avg(n.global_box_office_usd)": 288251722.4382022
+            }
+          ]
+        }
+      ],
+      "vs_gql_core": {
+        "gql_ok/backend_ok": 2282,
+        "gql_fail/backend_ok": 29,
+        "gql_fail/backend_fail": 18,
+        "gql_ok/backend_fail": 19
+      },
+      "latency_where_both_correct": {
+        "queries": 2282,
+        "backend_median_ms": 2.3,
+        "backend_p90_ms": 73.28,
+        "backend_max_ms": 14039.87,
+        "gql_core_median_ms": 178.48,
+        "gql_core_p90_ms": 7470.52,
+        "gql_core_max_ms": 98281.64,
+        "speedup_median": 20.1,
+        "speedup_p10": 1.6,
+        "backend_slower_count": 116
+      },
+      "per_graph": {
+        "nba": {
+          "questions": 270,
+          "strict": 0.9852,
+          "semantic": 1.0,
+          "errors": 0,
+          "timeouts": 0,
+          "gql_core_strict": 0.9815,
+          "median_ms": 1.25,
+          "gql_core_median_ms": 6.1,
+          "load_seconds": 3.07,
+          "nodes": 4327,
+          "edges": 18991,
+          "counts_match_source": true,
+          "load_stats": {},
+          "rss_delta_mb": 17.2,
+          "on_disk_mb": 5.9
+        },
+        "flight_accident": {
+          "questions": 189,
+          "strict": 0.9841,
+          "semantic": 1.0,
+          "errors": 0,
+          "timeouts": 0,
+          "gql_core_strict": 0.9894,
+          "median_ms": 1.69,
+          "gql_core_median_ms": 1.79,
+          "load_seconds": 0.95,
+          "nodes": 1683,
+          "edges": 2212,
+          "counts_match_source": true,
+          "load_stats": {},
+          "rss_delta_mb": 11.1,
+          "on_disk_mb": 1.1
+        },
+        "fictional_character": {
+          "questions": 385,
+          "strict": 1.0,
+          "semantic": 1.0,
+          "errors": 0,
+          "timeouts": 0,
+          "gql_core_strict": 1.0,
+          "median_ms": 2.01,
+          "gql_core_median_ms": 157.96,
+          "load_seconds": 6.13,
+          "nodes": 28915,
+          "edges": 40548,
+          "counts_match_source": true,
+          "load_stats": {},
+          "rss_delta_mb": 11.7,
+          "on_disk_mb": 15.3
+        },
+        "company": {
+          "questions": 347,
+          "strict": 0.9798,
+          "semantic": 1.0,
+          "errors": 0,
+          "timeouts": 0,
+          "gql_core_strict": 0.9654,
+          "median_ms": 5.73,
+          "gql_core_median_ms": 847.06,
+          "load_seconds": 77.97,
+          "nodes": 581306,
+          "edges": 299581,
+          "counts_match_source": true,
+          "load_stats": {},
+          "rss_delta_mb": -69.6,
+          "on_disk_mb": 38.2
+        },
+        "geography": {
+          "questions": 366,
+          "strict": 0.9836,
+          "semantic": 1.0,
+          "errors": 0,
+          "timeouts": 0,
+          "gql_core_strict": 0.9836,
+          "median_ms": 4.89,
+          "gql_core_median_ms": 760.97,
+          "load_seconds": 124.64,
+          "nodes": 773489,
+          "edges": 903794,
+          "counts_match_source": true,
+          "load_stats": {},
+          "rss_delta_mb": -383.9,
+          "on_disk_mb": 70.1
+        },
+        "movie": {
+          "questions": 401,
+          "strict": 0.98,
+          "semantic": 0.995,
+          "errors": 0,
+          "timeouts": 0,
+          "gql_core_strict": 0.9726,
+          "median_ms": 2.98,
+          "gql_core_median_ms": 2221.1,
+          "load_seconds": 232.12,
+          "nodes": 459393,
+          "edges": 1892202,
+          "counts_match_source": true,
+          "load_stats": {},
+          "rss_delta_mb": -685.1,
+          "on_disk_mb": 91.1
+        },
+        "politics": {
+          "questions": 390,
+          "strict": 0.9769,
+          "semantic": 1.0,
+          "errors": 0,
+          "timeouts": 0,
+          "gql_core_strict": 0.9718,
+          "median_ms": 3.67,
+          "gql_core_median_ms": 527.32,
+          "load_seconds": 249.28,
+          "nodes": 885188,
+          "edges": 1548416,
+          "counts_match_source": true,
+          "load_stats": {},
+          "rss_delta_mb": -714.2,
+          "on_disk_mb": 148.7
+        }
+      },
+      "nl": {
+        "model-only": {
+          "questions": 210,
+          "backend": 0.6333,
+          "gql_core": 0.6143,
+          "agree": 206,
+          "backend_errors": {}
+        },
+        "direction-corrected": {
+          "questions": 210,
+          "backend": 0.681,
+          "gql_core": 0.6619,
+          "agree": 206,
+          "backend_errors": {}
+        },
+        "pipeline": {
+          "questions": 210,
+          "backend": 0.7524,
+          "gql_core": 0.7333,
+          "agree": 206,
+          "backend_errors": {}
+        }
+      }
+    }
+  }
+}
